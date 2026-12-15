@@ -1,0 +1,53 @@
+{
+  "name": "magpie-quota",
+  "version": "1.4.2",
+  "description": "Magpie subscription quota: token volume per account, window and model, estimated from quota edges (ADR-0002). A page plus a local read-only service; no magpie source changes.",
+  "type": "module",
+  "main": "./src/host.mjs",
+  "exports": {
+    ".": "./src/host.mjs"
+  },
+  "keywords": [
+    "magpie-plugin",
+    "magpie-page"
+  ],
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.1"
+  },
+  "scripts": {
+    "test": "bun test",
+    "golden": "sh tools/golden.sh",
+    "estimate": "bun src/cli.mjs estimate",
+    "pack": "bun pm pack --destination out/",
+    "build:css": "tailwindcss -i page/tailwind.in.css -o page/app.css --minify && node tools/strip-external-urls.mjs"
+  },
+  "magpie": {
+    "page": {
+      "title": "Subscription quota",
+      "titles": {
+        "zh": "订阅额度"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "keepAlive": true,
+      "service": {
+        "port": 3497,
+        "option": "port"
+      }
+    },
+    "permissions": []
+  },
+  "files": [
+    "src",
+    "page",
+    "data",
+    "docs",
+    "README.md",
+    "package.json"
+  ],
+  "devDependencies": {
+    "daisyui": "4.12.23",
+    "tailwindcss": "3.4.17"
+  }
+}

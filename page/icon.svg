@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="subscription quota">
+  <rect x="4" y="8" width="56" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
+  <path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  <line x1="32" y1="42" x2="45" y2="29" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="42" r="3.5" fill="currentColor"/>
+  <line x1="14" y1="50" x2="50" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "reviewed_at": "2026-12-06",
+  "source": "评审四评（C1–C6 修正尚未进入估算器：5h 窗口代码级禁用、classes 分解、窗口级 reasons 合并、whole=null 不发误差带、keyset 的 period/对账缺口、重生成入库报告）。vendor-b/acc-1 的 do_not_compare 已按用户裁决 D-23 撤销：7 天额度 ×5 是换算口径（不是速率外推），窗口打到 100% 反而是该额度最干净的测量，质疑换算方式的理由不成立。 D-24（v0.3.0 口径改为含缓存）复核：本条不因换口径撤销——上沿仍来自单个离散实例，数字随口径放大但判断不变。",
+  "policy": "这些标注来自评审，不是估算器的输出。估算器给出的是它自己掌握的证据；标注说「这个数字拿去做对比会误导」。修正落地后按 --update 换基线并删掉对应条目。用户口径裁决（ADR-0002 §4.7 D-23）可以撤销一条标注：撤销就是删掉条目，不是把它改写成「看起来没问题」。",
+  "accounts": {
+    "vendor-d/acc-2": {
+      "level": "upper_bound_unusable",
+      "zh": "上界别用：区间上沿来自单个离散实例。只可看下界，点估计只作参考。",
+      "en": "Do not use the upper bound: it comes from a single dispersed instance. Use the lower bound; the point is a reference only."
+    }
+  }
+}

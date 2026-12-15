@@ -1,0 +1,57 @@
+/* v1.1.0 (A-22): ONLY global body, the .app container, the ⓘ popover bridge,
+ * data-layer type size and the --magpie-* theme bridge live here. Every card,
+ * badge, table, progress bar, stat and collapse visual is DaisyUI + Tailwind in
+ * the built page/app.css (A-21⑨ keeps this file free of component rules).
+ * A-22 ⑤: the old narrow-screen rule that squeezed the detail table to 10px and
+ * broke the clock text mid-word is GONE — the table scrolls in its own box. */
+:root {
+  --magpie-bg: var(--magpie-bg, #f6f7f9);
+  --magpie-card: var(--magpie-card, #ffffff);
+  --magpie-fg: var(--magpie-fg, #1d2330);
+  --magpie-muted: var(--magpie-muted, #5b6474);
+  --magpie-line: var(--magpie-line, #e3e6ec);
+  --magpie-accent: var(--magpie-accent, #2f6feb);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--magpie-bg);
+  color: var(--magpie-fg);
+  font: 14px/1.55 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+/* A-22 ①: the page container is max-w-6xl with 24px desktop padding. */
+.app { max-width: 72rem; margin: 0 auto; padding: 24px 20px 56px; }
+.cards { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+/* 12px secondary text in an opaque muted colour — never opacity tricks (A-22 ⑤). */
+.sub { color: var(--magpie-muted); font-size: 12px; line-height: 1.5; }
+[data-layer="2"], [data-layer="3"] { font-size: 0.875rem; }
+/* A-22: the 统计明细 fold is a DaisyUI `.collapse`, i.e. a GRID. An `auto`
+ * track is max-content-sized, so the 620px-wide detail table made the fold —
+ * and the page — wider than a 390px viewport even though the table scrolls.
+ * Pin the track to the container: the table then scrolls inside its own box. */
+details.tech.collapse { grid-template-columns: minmax(0, 1fr); }
+details.tech > summary { cursor: pointer; list-style: none; }
+details.tech > summary::-webkit-details-marker { display: none; }
+/* A-26 (v1.4.2): the account card is itself a DaisyUI `.collapse`, i.e. a GRID
+ * whose implicit column is max-content. At 390px that track came out wider than
+ * the card's padding box, so the detail blocks ran 5.6px past the right border
+ * (and one card 6.5px). Pin the track to the container — same fix as the fold. */
+div.collapse.acct { grid-template-columns: minmax(0, 1fr); }
+.info { position: relative; flex: none; }
+.info-btn { cursor: pointer; list-style: none; white-space: nowrap; }
+.info-btn::-webkit-details-marker { display: none; }
+.info-body {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 10;
+  width: min(92vw, 36rem); max-height: 70vh; overflow: auto;
+  background: var(--magpie-card); border: 1px solid var(--magpie-line);
+  border-radius: 12px; padding: 12px 14px;
+}
+@media (max-width: 640px) {
+  .app { padding: 16px 12px 40px; }
+  .info-body { position: static; width: auto; max-height: none; margin-top: 8px; }
+}
+/* A-22 ⑤: animations are shadow/colour transitions only, and a reader who asks
+ * for less motion gets none. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

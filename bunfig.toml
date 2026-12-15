@@ -1,0 +1,13 @@
+# Repository-level test configuration, so the command is just `bun test`.
+#
+# `bun test` starts every test with a 5 s deadline. `tests/host_runtime.test.js`
+# boots the real host entry against a fake magpie API: on a machine that is also
+# running the rest of the suite, two of its cases need 6-7 s and fail with
+# `this test timed out after 5000ms` — a green suite that depends on how loaded
+# the box is, and a `--timeout 30000` nobody remembers to type.
+#
+# bunfig has no `[test] timeout` key (verified on bun 1.4.5: it is parsed and
+# ignored), so the deadline is set from a preloaded module instead. Same effect
+# as `bun test --timeout 30000`, but it lives with the tests.
+[test]
+preload = ["./tests/setup.js"]

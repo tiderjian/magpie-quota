@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* A-21 / pixel-only theme mapping. magpie injects --magpie-* at runtime; the
+   fallbacks keep the panel readable with no theme host. This is variable
+   wiring, not a hand-written component style — the visuals live in DaisyUI. */
+:root {
+  /* A-22 THEME BRIDGE — DaisyUI 4 reads `--fallback-*` FIRST and only then
+   * falls back to `oklch(var(--p)/α)`; its own --p/--b1 slots hold oklch
+   * COMPONENTS, so a host that supplies a hex (what magpie does) cannot fill
+   * them: `oklch(#2f6feb/1)` is an invalid colour and the utility paints
+   * nothing — which is exactly how the usage bar's fill became invisible.
+   * These are the hooks that take whole colours, so the host palette lands in
+   * bg-base-100/200, border-base-300 and the progress fills without a single
+   * hand-written component rule. */
+  --fallback-b1: var(--magpie-card, #ffffff);
+  --fallback-b2: var(--magpie-bg, #f6f7f9);
+  --fallback-b3: var(--magpie-line, #e3e6ec);
+  --fallback-p: var(--magpie-accent, #2f6feb);
+  --fallback-pc: #ffffff;
+  --fallback-wa: var(--magpie-warn, #c77400);
+  --fallback-er: var(--magpie-danger, #d92d20);
+}
+
+/* DaisyUI's .loading uses an inline SVG whose xmlns contains 'http://'.
+   The panel never uses a spinner; disabling the component keeps app.css
+   literally free of any http:// token (delivery gate: zero hits). */

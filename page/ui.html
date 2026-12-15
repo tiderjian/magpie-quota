@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订阅额度（月 token 量）</title>
+  <!-- every address here is relative on purpose: in `magpie web` this page is
+       served through magpie's reverse proxy (`_magpie/service/`), which strips
+       the prefix and forwards the rest, so `/style.css` would resolve to the
+       GUI's own root and 404. tests/paths.test.js fails the build if a root
+       absolute path comes back. -->
+  <link rel="icon" href="icon.svg">
+  <!-- A-21: DaisyUI/Tailwind component CSS (built, committed, no node_modules at runtime) -->
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <p class="loading">正在读取本地服务…</p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

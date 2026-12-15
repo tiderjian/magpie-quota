@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订阅额度</title>
+  <!-- magpie serves the bridge beside every page's own files -->
+  <script src="_magpie/bridge.js"></script>
+  <style>
+    body { font: 14px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 2rem; color: #222; }
+    #msg { max-width: 46rem; font-weight: 600; }
+    #help { max-width: 46rem; margin-top: .6rem; }
+    #help p, #help li { margin: .35rem 0; }
+    code { background: rgba(0,0,0,.06); padding: .1em .35em; border-radius: 4px; }
+    .sub { color: #555; font-size: 12.5px; }
+    a { color: #0b62c4; }
+  </style>
+</head>
+<body>
+  <p id="msg">正在打开订阅额度面板…</p>
+  <!-- shown from the first paint, not after a timeout: this frame is the only
+       thing a user sees when the panel's service is down (in the desktop window
+       WebKit leaves a frame that navigated to a refused address on its old
+       document, with no error), so "nothing here" has to read as a sentence. -->
+  <div id="help">
+    <p><strong>打不开，或者一直停在这句话上？</strong><span id="where"></span></p>
+    <p id="why"></p>
+    <ul>
+      <li>端口被占就换一个（一行命令，详见插件的安装文档）：<code id="fix"></code></li>
+      <li>看谁占着这个端口：<code id="check"></code></li>
+    </ul>
+    <p id="shell"></p>
+    <p class="sub">说明文档：<code id="docs"></code>。这个页面只负责跳转；真正的面板由插件的本地服务提供，
+      读不到服务时它显示的是「没有数据」，不是 0。</p>
+  </div>
+  <script src="redirect.js"></script>
+</body>
+</html>

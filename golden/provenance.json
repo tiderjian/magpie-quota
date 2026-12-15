@@ -1,0 +1,33 @@
+{
+  "reference": {
+    "repo": "mqproto (Python prototype)",
+    "commit": "public-export",
+    "version": "0.4.3.1",
+    "style": "git archive of the commit, run in the image named below",
+    "image": "python:3.12-slim",
+    "command": "python -m mqproto run --snapshot /py/fixtures/synthetic-20260615/snapshot.json --json --out-dir /tmp/py"
+  },
+  "plugin": {
+    "repo": "magpie-quota (this repository)",
+    "version": "1.4.2",
+    "commit": "public-export",
+    "spec_commit": "public-export"
+  },
+  "snapshot": {
+    "path": "fixtures/synthetic-20260615/snapshot.json",
+    "sha256": "c2df31d3e86d009511f784e0a9cd4327c4b5d76781c74bbf89088693dcc6a0a5",
+    "collected_at": "2026-06-15T07:30:32.072466Z"
+  },
+  "report": {
+    "file": "golden/report-python.json",
+    "sha256": "50397344b990847acf0aa03be3ced2bcf6161715ea59ac6bd8d9f3256d189fac",
+    "bytes": 190040,
+    "tool_version": "0.4.3.1"
+  },
+  "headline": {
+    "vendor-a/acc-1": 977428979.3005,
+    "vendor-b/acc-1": 670031226.744185,
+    "vendor-d/acc-1": 5440666036.458333,
+    "vendor-d/acc-2": 3544833383.783784
+  }
+}

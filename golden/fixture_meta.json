@@ -1,0 +1,37 @@
+{
+  "collected_at": "2026-06-15T07:30:32.072466Z",
+  "endpoints": {
+    "accounts": 10,
+    "history": 8,
+    "pages": 167,
+    "quotas": 8,
+    "usage_rows_fetched": 83082,
+    "usage_rows_kept": 83082,
+    "usage_rows_reported": 83082
+  },
+  "gateway_base": "http://<gateway>/v1",
+  "gateway_version": "0.1.5559",
+  "js_port": {
+    "comparison": "tools/compare_json.py --rtol 0",
+    "result": "IDENTICAL",
+    "version": "1.4.2"
+  },
+  "redaction": "synthetic (see synthetic_note); accounts are provider/acc-N aliases",
+  "reference_implementation": {
+    "command": "PYTHONPATH=proto python3 -m mqproto run --snapshot fixture/snapshot.json --json --out-dir /tmp/py023",
+    "commit": "public-export",
+    "fixture_sha256": "c2df31d3e86d009511f784e0a9cd4327c4b5d76781c74bbf89088693dcc6a0a5",
+    "golden_report": "golden/report-python.json",
+    "golden_report_sha256_note": "regenerated from the synthetic fixture (proto v0.4.3.1)",
+    "repo": "mqproto (Python prototype)",
+    "version": "0.4.3.1"
+  },
+  "usage_range": {
+    "from": "2026-05-22T15:23:00.000000Z",
+    "period": "2026-05-22T23:23..2026-06-15T15:30",
+    "to": "2026-06-15T07:30:00.000000Z",
+    "tz": "UTC+08:00"
+  },
+  "synthetic": true,
+  "synthetic_note": "synthetic fixture for the public export: pins renamed vendor-a..e, row token fields x1.37 rounded, quota percentages unchanged, all timestamps shifted by one constant offset; not real usage"
+}

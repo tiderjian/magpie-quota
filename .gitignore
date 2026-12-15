@@ -1,0 +1,13 @@
+# local database and logs (0700 dir, 0600 files, never committed)
+*.db
+*.db-journal
+*.db-wal
+events.jsonl
+
+# generated evidence
+out/
+node_modules/
+
+# a copied snapshot or fixture: 23 MB of real usage, kept out of the repo
+fixture/
+snapshot*.json

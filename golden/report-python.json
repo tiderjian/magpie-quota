@@ -1,0 +1,6632 @@
+{
+  "accounts": [
+    {
+      "kind": "key",
+      "label_alias": "acc-1",
+      "on": true,
+      "pin": "vendor-a/acc-1",
+      "plan": null,
+      "provider": "vendor-a"
+    },
+    {
+      "kind": "account",
+      "label_alias": "acc-1",
+      "on": true,
+      "pin": "vendor-b/acc-1",
+      "plan": "M Plan Explore - 月度会员",
+      "provider": "vendor-b"
+    },
+    {
+      "kind": "key",
+      "label_alias": "acc-1",
+      "on": true,
+      "pin": "vendor-c/acc-1",
+      "plan": null,
+      "provider": "vendor-c"
+    },
+    {
+      "kind": "key",
+      "label_alias": "acc-1",
+      "on": true,
+      "pin": "vendor-c/acc-2",
+      "plan": null,
+      "provider": "vendor-c"
+    },
+    {
+      "kind": "key",
+      "label_alias": "acc-1",
+      "on": true,
+      "pin": "vendor-d/acc-1",
+      "plan": null,
+      "provider": "vendor-d"
+    },
+    {
+      "kind": "key",
+      "label_alias": "acc-2",
+      "on": true,
+      "pin": "vendor-d/acc-2",
+      "plan": null,
+      "provider": "vendor-d"
+    },
+    {
+      "kind": "account",
+      "label_alias": "acc-1",
+      "on": true,
+      "pin": "vendor-e/acc-1",
+      "plan": "Free plan",
+      "provider": "vendor-e"
+    },
+    {
+      "kind": "account",
+      "label_alias": "acc-2",
+      "on": true,
+      "pin": "vendor-e/acc-2",
+      "plan": "Free plan",
+      "provider": "vendor-e"
+    },
+    {
+      "kind": "account",
+      "label_alias": "acc-3",
+      "on": true,
+      "pin": "vendor-e/acc-3",
+      "plan": "Free plan",
+      "provider": "vendor-e"
+    },
+    {
+      "kind": "account",
+      "label_alias": "acc-4",
+      "on": true,
+      "pin": "vendor-e/acc-4",
+      "plan": "Free plan",
+      "provider": "vendor-e"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "account_without_quota_card",
+      "level": "info",
+      "pin": "vendor-c/acc-1"
+    },
+    {
+      "code": "account_without_quota_card",
+      "level": "info",
+      "pin": "vendor-c/acc-2"
+    },
+    {
+      "code": "history_unjoined",
+      "detail": "provider=vendor-b join=none",
+      "level": "warn"
+    },
+    {
+      "code": "history_unjoined",
+      "detail": "provider=vendor-d join=none",
+      "level": "warn"
+    },
+    {
+      "code": "history_unjoined_total",
+      "count": 2,
+      "detail": "history users with no account (stale/renamed); ignored",
+      "level": "info"
+    },
+    {
+      "code": "rows_unattributed",
+      "count": 13,
+      "detail": "no key id / label match; excluded from every account (magpie's UsageRenames map is not available to this tool)",
+      "level": "warn"
+    },
+    {
+      "code": "rows_attributed_sole",
+      "count": 12,
+      "detail": "row had neither a key id nor a matching label; attributed only because its provider has exactly one account",
+      "level": "warn"
+    },
+    {
+      "code": "rows_attributed_sole_tokens",
+      "count": 0,
+      "detail": "successful in+out tokens on sole-attributed rows",
+      "level": "info"
+    },
+    {
+      "code": "row_dedupe",
+      "count": 0,
+      "detail": "duplicate rows dropped across pages",
+      "level": "info"
+    },
+    {
+      "code": "log_starts_after_request",
+      "detail": "asked from 2026-05-22T15:23:00.000000Z, first row 2026-05-22T15:36:12.105295Z; windows starting before that are gated as coverage_short",
+      "level": "info"
+    },
+    {
+      "code": "cap_step_checked",
+      "detail": "3 step(s) of the same instance were large enough to be a lowered cap, but their tokens were ordinary for that instance: kept as consumption, not as `cap_changed`",
+      "level": "info",
+      "pin": "vendor-a/acc-1",
+      "window": "5 hours"
+    },
+    {
+      "code": "interval_edges_dropped",
+      "detail": "outside_log=132 no_tokens=3 (delta 0.017 unexplained)",
+      "level": "info",
+      "pin": "vendor-a/acc-1",
+      "window": "5 hours"
+    },
+    {
+      "code": "five_hour_window_excluded",
+      "detail": "a 5-hour reading is the current rate, not a month; no rhythm factor is ever applied (D-13)",
+      "level": "info",
+      "pin": "vendor-a/acc-1",
+      "window": "5 hours"
+    },
+    {
+      "code": "interval_edges_dropped",
+      "detail": "outside_log=150 no_tokens=2 (delta 0.002 unexplained)",
+      "level": "info",
+      "pin": "vendor-a/acc-1",
+      "window": "7 days"
+    },
+    {
+      "code": "normalisation_assumed",
+      "detail": "x5 is a rhythm assumption, not a vendor-declared month quota",
+      "level": "info",
+      "pin": "vendor-a/acc-1",
+      "window": "7 days"
+    },
+    {
+      "code": "model_exceeds_account",
+      "detail": "k3.1-pro: pure interval 992.67M/month > account 977.43M; withdrawn as a quota, the share 977.22M stands",
+      "level": "warn",
+      "pin": "vendor-a/acc-1"
+    },
+    {
+      "code": "sliding_window",
+      "detail": "the vendor's reset moves with the clock; no window instance exists, so no edge is attributed",
+      "level": "info",
+      "pin": "vendor-b/acc-1",
+      "window": "5 hours"
+    },
+    {
+      "code": "five_hour_window_excluded",
+      "detail": "a 5-hour reading is the current rate, not a month; no rhythm factor is ever applied (D-13)",
+      "level": "info",
+      "pin": "vendor-b/acc-1",
+      "window": "5 hours"
+    },
+    {
+      "code": "interval_edges_dropped",
+      "detail": "outside_log=0 no_tokens=7 (delta 0.140 unexplained)",
+      "level": "info",
+      "pin": "vendor-b/acc-1",
+      "window": "7 days"
+    },
+    {
+      "code": "window_saturated",
+      "detail": "window read at 100% used; dryRuns is not implemented, treat as a reference value",
+      "level": "info",
+      "pin": "vendor-b/acc-1",
+      "window": "7 days"
+    },
+    {
+      "code": "normalisation_assumed",
+      "detail": "x5 is a rhythm assumption, not a vendor-declared month quota",
+      "level": "info",
+      "pin": "vendor-b/acc-1",
+      "window": "7 days"
+    },
+    {
+      "code": "rate_unstable",
+      "detail": "first half 146830977.358491 vs second half 113408948.484848 (ratio 1.294704, >0.2)",
+      "level": "warn",
+      "pin": "vendor-b/acc-1",
+      "window": "7 days"
+    },
+    {
+      "code": "no_quota_card",
+      "level": "info",
+      "pin": "vendor-c/acc-1"
+    },
+    {
+      "code": "no_quota_card",
+      "level": "info",
+      "pin": "vendor-c/acc-2"
+    },
+    {
+      "code": "five_hour_window_excluded",
+      "detail": "a 5-hour reading is the current rate, not a month; no rhythm factor is ever applied (D-13)",
+      "level": "info",
+      "pin": "vendor-d/acc-1",
+      "window": "5 hours"
+    },
+    {
+      "code": "interval_edges_dropped",
+      "detail": "outside_log=27 no_tokens=0 (delta 0.000 unexplained)",
+      "level": "info",
+      "pin": "vendor-d/acc-1",
+      "window": "7 days"
+    },
+    {
+      "code": "normalisation_assumed",
+      "detail": "x5 is a rhythm assumption, not a vendor-declared month quota",
+      "level": "info",
+      "pin": "vendor-d/acc-1",
+      "window": "7 days"
+    },
+    {
+      "code": "interval_edges_dropped",
+      "detail": "outside_log=24 no_tokens=1 (delta 0.010 unexplained)",
+      "level": "info",
+      "pin": "vendor-d/acc-1",
+      "window": "Month"
+    },
+    {
+      "code": "rate_unstable",
+      "detail": "first half 4952330110.0 vs second half 5971465956.521739 (ratio 1.205789, >0.2)",
+      "level": "warn",
+      "pin": "vendor-d/acc-1",
+      "window": "Month"
+    },
+    {
+      "code": "window_conflict",
+      "detail": "ratio=2.4833 windows=7 days,Month",
+      "level": "warn",
+      "pin": "vendor-d/acc-1"
+    },
+    {
+      "code": "method_sensitivity_wide",
+      "detail": "the same data over the spans this window allows gives numbers the combination cannot reconcile (cv above the wide threshold); the number is reference-only and the disagreement is published on its own (D-30), it does not widen the band",
+      "level": "warn",
+      "pin": "vendor-d/acc-1"
+    },
+    {
+      "code": "model_batch_mix_differs",
+      "detail": "deepseek-v4-pro: edge batch 0.133% vs window 0.13% of tokens (>0.5%: the model is reference-only, not withdrawn)",
+      "level": "info",
+      "pin": "vendor-d/acc-1",
+      "window": "Month"
+    },
+    {
+      "code": "model_exceeds_account",
+      "detail": "deepseek-v4.1-flash: pure interval 7.12B/month > account 5.44B; withdrawn as a quota, the share 5.40B stands",
+      "level": "warn",
+      "pin": "vendor-d/acc-1"
+    },
+    {
+      "code": "model_batch_mix_differs",
+      "detail": "gemini-4-argon: edge batch 0.048% vs window 0.047% of tokens (>0.5%: the model is reference-only, not withdrawn)",
+      "level": "info",
+      "pin": "vendor-d/acc-1",
+      "window": "Month"
+    },
+    {
+      "code": "model_batch_mix_differs",
+      "detail": "glm-5.3: edge batch 0.512% vs window 0.502% of tokens (>0.5%: the model is reference-only, not withdrawn)",
+      "level": "info",
+      "pin": "vendor-d/acc-1",
+      "window": "Month"
+    },
+    {
+      "code": "model_batch_mix_differs",
+      "detail": "kimi-k3.1-pro: edge batch 0.111% vs window 0.109% of tokens (>0.5%: the model is reference-only, not withdrawn)",
+      "level": "info",
+      "pin": "vendor-d/acc-1",
+      "window": "Month"
+    },
+    {
+      "code": "interval_edges_dropped",
+      "detail": "outside_log=46 no_tokens=2 (delta 0.050 unexplained)",
+      "level": "info",
+      "pin": "vendor-d/acc-2",
+      "window": "5 hours"
+    },
+    {
+      "code": "five_hour_window_excluded",
+      "detail": "a 5-hour reading is the current rate, not a month; no rhythm factor is ever applied (D-13)",
+      "level": "info",
+      "pin": "vendor-d/acc-2",
+      "window": "5 hours"
+    },
+    {
+      "code": "interval_edges_dropped",
+      "detail": "outside_log=72 no_tokens=1 (delta 0.010 unexplained)",
+      "level": "info",
+      "pin": "vendor-d/acc-2",
+      "window": "7 days"
+    },
+    {
+      "code": "normalisation_assumed",
+      "detail": "x5 is a rhythm assumption, not a vendor-declared month quota",
+      "level": "info",
+      "pin": "vendor-d/acc-2",
+      "window": "7 days"
+    },
+    {
+      "code": "rate_unstable",
+      "detail": "first half 1521326410.0 vs second half 2204406139.473684 (ratio 1.449003, >0.2)",
+      "level": "warn",
+      "pin": "vendor-d/acc-2",
+      "window": "7 days"
+    },
+    {
+      "code": "interval_edges_dropped",
+      "detail": "outside_log=54 no_tokens=0 (delta 0.000 unexplained)",
+      "level": "info",
+      "pin": "vendor-d/acc-2",
+      "window": "Month"
+    },
+    {
+      "code": "rate_unstable",
+      "detail": "first half 2672166000.0 vs second half 4465982288.888889 (ratio 1.671297, >0.2)",
+      "level": "warn",
+      "pin": "vendor-d/acc-2",
+      "window": "Month"
+    },
+    {
+      "code": "window_conflict",
+      "detail": "ratio=2.4688 windows=7 days,Month",
+      "level": "warn",
+      "pin": "vendor-d/acc-2"
+    },
+    {
+      "code": "model_batch_mix_differs",
+      "detail": "deepseek-v4-pro: edge batch 1.029% vs window 0.859% of tokens (>0.5%: the model is reference-only, not withdrawn)",
+      "level": "info",
+      "pin": "vendor-d/acc-2",
+      "window": "Month"
+    },
+    {
+      "code": "model_batch_mix_differs",
+      "detail": "deepseek-v4.1-flash: edge batch 90.638% vs window 92.177% of tokens (>0.5%: the model is reference-only, not withdrawn)",
+      "level": "info",
+      "pin": "vendor-d/acc-2",
+      "window": "Month"
+    },
+    {
+      "code": "model_exceeds_account",
+      "detail": "deepseek-v4.1-flash: pure interval 8.86B/month > account 3.54B; withdrawn as a quota, the share 3.27B stands",
+      "level": "warn",
+      "pin": "vendor-d/acc-2"
+    },
+    {
+      "code": "model_batch_mix_differs",
+      "detail": "glm-5.3: edge batch 8.334% vs window 6.963% of tokens (>0.5%: the model is reference-only, not withdrawn)",
+      "level": "info",
+      "pin": "vendor-d/acc-2",
+      "window": "Month"
+    }
+  ],
+  "meta": {
+    "alt_tokens_basis": "tokens_io",
+    "basis_note": "口径 = in + out + cache_read + cache_write（含缓存读取/写入），不含 reasoning（它已含在 out 里，再加即重复计数）",
+    "collected_at": "2026-06-15T07:30:32.072466Z",
+    "config": {
+      "boundary_epsilon_fallback_seconds": 60.0,
+      "boundary_epsilon_min_requests": 10,
+      "calendar_equiv": {
+        "7 days": 4.285714285714286,
+        "Month": 1.0
+      },
+      "cap_cut_min_delta": 0.25,
+      "cap_cut_rate_ratio": 3.0,
+      "cap_cut_step_ratio": 4.0,
+      "conflict_threshold": 0.3,
+      "coverage_short_end_fraction": 0.02,
+      "coverage_short_fraction": 0.1,
+      "coverage_slack_seconds": 60,
+      "f_floor": 0.05,
+      "full_left_epsilon": 0.05,
+      "history_stale_seconds": 900,
+      "instance_band_min_instances": 2,
+      "instance_tolerance_seconds": 120,
+      "interval_cross_check_threshold": 0.2,
+      "interval_dominance": 0.95,
+      "interval_min_count": 5,
+      "interval_source_policy": "prefer_declared",
+      "interval_sum_delta_floor": 0.05,
+      "max_interval_seconds": 21600,
+      "min_calls": 20,
+      "model_over_account_tolerance": 0.001,
+      "model_weight": 1.0,
+      "model_weights": {},
+      "month_excluded_windows": [
+        "5 hours"
+      ],
+      "month_nominal_seconds": 2592000,
+      "pagination": "offset",
+      "primary_order": [
+        "Month",
+        "7 days",
+        "5 hours"
+      ],
+      "quantum": 0.005,
+      "sensitivity_cv_reference_only": 0.6,
+      "sensitivity_cv_wide": 0.3,
+      "short_window_gates": {
+        "7 days": {
+          "min_intervals": 5,
+          "sum_delta_min": 0.1
+        }
+      },
+      "sliding_close_fraction": 0.8,
+      "sliding_jitter_seconds": 5.0,
+      "sliding_tolerance_fraction": 0.01,
+      "stability_threshold": 0.2,
+      "stale_start_margin": 0.1,
+      "tokens_basis": "tokens_total",
+      "window_max_seconds": {
+        "5 hours": 18000,
+        "7 days": 604800,
+        "Month": 2678400
+      },
+      "window_per_month": {
+        "7 days": 5.0,
+        "Month": 1.0
+      }
+    },
+    "counts": {
+      "accounts": 10,
+      "accounts_estimable": 4,
+      "accounts_reference_only": 4,
+      "rows": 83082,
+      "rows_attributed": 83069,
+      "rows_by_pin_source": {
+        "key_id": 73955,
+        "label": 9102,
+        "none": 13,
+        "sole": 12
+      },
+      "rows_deduped": 0,
+      "rows_used": 83082,
+      "windows": 23,
+      "windows_interval_ok": 6,
+      "windows_ok": 6
+    },
+    "coverage": {
+      "requested_from": "2026-05-22T15:23:00.000000Z",
+      "requested_to": "2026-06-15T07:30:00.000000Z",
+      "rows_max_t": "2026-06-15T07:29:41.496280Z",
+      "rows_min_t": "2026-05-22T15:36:12.105295Z",
+      "tail_checked": true,
+      "tail_gap_seconds": 50.576,
+      "used_from": "2026-05-22T15:36:12.105295Z",
+      "used_through": "2026-06-15T07:29:41.496280Z"
+    },
+    "deprecated_fields": {
+      "config.tokens_basis=tokens_all": "tokens_total (D-24); tokens_io stays selectable for rollback and comparison",
+      "diagnostics code account_interval_conflict": "consistency_conflict",
+      "diagnostics code interval_conflict": "consistency_conflict (the old code was documented but never emitted)",
+      "diagnostics code model_cross_check_conflict": "model_four_way_conflict",
+      "models[].cross_check": "models[].four_way (the duplicate interval_method entry is gone)",
+      "models[].monthly_interval": "models[].monthly_share (same number); band is models[].monthly_share_low/_high",
+      "models[].monthly_interval_band_basis": "models[].monthly_share_band_basis",
+      "models[].tokens_all": "models[].tokens_total",
+      "monthly[].calendar_equiv_value": "monthly[].calendar_equiv_mult (it is the multiplier, not a value)",
+      "monthly[].cross_check": "monthly[].consistency (renamed in v0.2.2, schema now says so)",
+      "monthly[].sensitivity.band_high": "monthly[].sensitivity.ratio_median / ratio_extremes (same reason)",
+      "monthly[].sensitivity.band_low": "monthly[].sensitivity.ratio_median / ratio_extremes (the band is no longer the sensitivity union, D-30)",
+      "monthly[].sensitivity.ratio": "monthly[].sensitivity.ratio_median (the spans' point estimates) beside ratio_extremes (anchor positions); the old name quoted the extremes as if they were the answer (D-30)",
+      "request.rows_read_before_period": "request.rows_unique_before_period (it counts distinct rows after upserts, before the period filter)",
+      "windows[].attribution.tokens_io_by_pin_source": "windows[].attribution.tokens_total_by_pin_source (attribution is now measured in the headline basis)",
+      "windows[].attribution.tokens_io_share": "windows[].attribution.tokens_total_share",
+      "windows[].tokens_all": "windows[].tokens_total (in + out + cache_read + cache_write; reasoning is inside out, D-24)",
+      "windows[].tokens_non_success_all": "windows[].tokens_non_success_total",
+      "windows[].whole_all": "windows[].whole_total (same reason)",
+      "windows[].whole_all_high": "windows[].whole_total_high",
+      "windows[].whole_all_low": "windows[].whole_total_low"
+    },
+    "report_schema": "magpie-quota.report/4",
+    "request": {
+      "dup_cross_page": 0,
+      "dup_same_page": 0,
+      "history_days": 45.0,
+      "page_limit": 500,
+      "pages": 167,
+      "range": {
+        "from": "2026-05-22T15:23:00.000000Z",
+        "to": "2026-06-15T07:30:00.000000Z"
+      },
+      "rows_by_pin_source": {
+        "key_id": 73955,
+        "label": 9102,
+        "none": 13,
+        "sole": 12
+      },
+      "rows_deduped": 0,
+      "rows_fetched": 83082,
+      "rows_kept": 83082,
+      "rows_max_t": "2026-06-15T07:29:41.496280Z",
+      "rows_min_t": "2026-05-22T15:36:12.105295Z",
+      "total_reported": 83082
+    },
+    "snapshot_complete": true,
+    "snapshot_schema": "magpie-quota.snapshot/1",
+    "source": {
+      "base": "http://<gateway>/v1",
+      "name": "magpie",
+      "version": "0.1.5559"
+    },
+    "tokens_basis": "tokens_total",
+    "tool_version": "0.4.3.1"
+  },
+  "models": [
+    {
+      "account_monthly_quota": 977428979.3005,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 60324530.097548,
+        "monthly_share_high": 71771819.236166,
+        "monthly_share_low": 56066857.30037,
+        "share_pct": 99.66,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 615,
+      "flags": [
+        "model_exceeds_account"
+      ],
+      "four_way": {
+        "max_value": 977223173.923388,
+        "min_value": 975598337.292162,
+        "pure_interval_method": null,
+        "ratio": 1.001665,
+        "share_method": 977223173.923388,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 975598337.292162
+      },
+      "interval": {
+        "band_high": 214653771.617497,
+        "band_low": 182413288.402848,
+        "band_source": {
+          "boundary": [
+            182413288.402848,
+            214653771.617497
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 21.699,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 34,
+            "sum_delta": 0.3932,
+            "sum_tokens": 78063384
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-18T05:29:20Z",
+            "n": 34,
+            "sum_delta": 0.3932,
+            "sum_tokens": 78063384,
+            "whole": 198533530.010173
+          }
+        ],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": "k3.1-pro",
+        "n": 34,
+        "reasons": [],
+        "scope": "all_instances",
+        "stability": {
+          "first": {
+            "n": 17,
+            "rate": 229486032.74559203,
+            "sum_delta": 0.1588,
+            "sum_tokens": 36442382
+          },
+          "ratio": 1.292413,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 17,
+            "rate": 177564001.70648462,
+            "sum_delta": 0.2344,
+            "sum_tokens": 41621002
+          },
+          "split_at": "2026-06-13T14:07:25Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.3932,
+        "sum_tokens": 78063384,
+        "sum_tokens_by_model": {
+          "k3.1-pro": 78063384
+        },
+        "tokens_basis": "tokens_total",
+        "whole": 198533530.010173
+      },
+      "method": "share",
+      "model": "k3.1-pro",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 977223173.923388,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 1085308142.453551,
+      "monthly_share_low": 844325027.840253,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-a/acc-1",
+      "pure_interval_withdrawn": 992667650.050865,
+      "reasons": [
+        "normalisation_assumed",
+        "model_exceeds_account"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 99.979,
+      "status": "ok",
+      "tokens_io": 5070880,
+      "tokens_total": 82145380,
+      "weight": 1.0,
+      "window": "7 days"
+    },
+    {
+      "account_monthly_quota": 977428979.3005,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 205805.377112,
+        "monthly_share_high": 244859.368154,
+        "monthly_share_low": 191279.7446,
+        "share_pct": 0.34,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 9,
+      "flags": [],
+      "four_way": {
+        "max_value": 205805.377112,
+        "min_value": 205463.182898,
+        "pure_interval_method": null,
+        "ratio": 1.001665,
+        "share_method": 205805.377112,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 205463.182898
+      },
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "no_point_estimate",
+        "boundary_epsilon_seconds": 21.699,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 4,
+            "sum_delta": 0.0122,
+            "sum_tokens": 17300
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": true,
+          "sum_delta_ok": false
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-18T05:29:20Z",
+            "n": 4,
+            "sum_delta": 0.0122,
+            "sum_tokens": 17300,
+            "whole": 1418032.786885
+          }
+        ],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": "kimi-for-coding-highspeed",
+        "n": 4,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals"
+        ],
+        "scope": "all_instances",
+        "stability": {
+          "first": {
+            "n": 2,
+            "rate": 1410425.531914897,
+            "sum_delta": 0.0094,
+            "sum_tokens": 13258
+          },
+          "ratio": 1.023501,
+          "role": "stability",
+          "second": {
+            "n": 2,
+            "rate": 1443571.4285714228,
+            "sum_delta": 0.0028,
+            "sum_tokens": 4042
+          },
+          "split_at": "2026-06-14T15:12:58Z",
+          "threshold": 0.2,
+          "verdict": "stable"
+        },
+        "sum_delta": 0.0122,
+        "sum_tokens": 17300,
+        "sum_tokens_by_model": {
+          "kimi-for-coding-highspeed": 17300
+        },
+        "tokens_basis": "tokens_total",
+        "whole": null
+      },
+      "method": "share",
+      "model": "kimi-for-coding-highspeed",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 205805.377112,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 228568.312234,
+      "monthly_share_low": 177816.731527,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-a/acc-1",
+      "pure_interval_withdrawn": null,
+      "reasons": [
+        "normalisation_assumed"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 0.021,
+      "status": "ok",
+      "tokens_io": 17300,
+      "tokens_total": 17300,
+      "weight": 1.0,
+      "window": "7 days"
+    },
+    {
+      "account_monthly_quota": 670031226.744185,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 27659296.51163,
+        "monthly_share_high": 28419005.813955,
+        "monthly_share_low": 26899587.2093,
+        "share_pct": 100.0,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 641,
+      "flags": [],
+      "four_way": {
+        "max_value": 670031226.744185,
+        "min_value": 576226855.0,
+        "pure_interval_method": 670031226.744185,
+        "ratio": 1.162791,
+        "share_method": 670031226.744185,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 576226855.0
+      },
+      "interval": {
+        "band_high": 143474230.232558,
+        "band_low": 124538260.465116,
+        "band_source": {
+          "boundary": [
+            124538260.465116,
+            143474230.232558
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 6.514,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 36,
+            "sum_delta": 0.86,
+            "sum_tokens": 115245371
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-20T07:02:10Z",
+            "n": 36,
+            "sum_delta": 0.86,
+            "sum_tokens": 115245371,
+            "whole": 134006245.348837
+          }
+        ],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": "MiniMax-M4",
+        "n": 36,
+        "reasons": [],
+        "scope": "all_instances",
+        "stability": {
+          "first": {
+            "n": 18,
+            "rate": 146830977.35849056,
+            "sum_delta": 0.53,
+            "sum_tokens": 77820418
+          },
+          "ratio": 1.294704,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 18,
+            "rate": 113408948.48484848,
+            "sum_delta": 0.33,
+            "sum_tokens": 37424953
+          },
+          "split_at": "2026-06-13T11:32:08Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.86,
+        "sum_tokens": 115245371,
+        "sum_tokens_by_model": {
+          "MiniMax-M4": 115245371
+        },
+        "tokens_basis": "tokens_total",
+        "whole": 134006245.348837
+      },
+      "method": "share",
+      "model": "MiniMax-M4",
+      "monthly_interval_pure": 670031226.744185,
+      "monthly_interval_pure_band_basis": "model_band_x_rhythm",
+      "monthly_interval_pure_high": 717371151.16279,
+      "monthly_interval_pure_low": 622691302.32558,
+      "monthly_share": 670031226.744185,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 717371151.16279,
+      "monthly_share_low": 622691302.32558,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-b/acc-1",
+      "pure_interval_withdrawn": null,
+      "reasons": [
+        "normalisation_assumed"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 100.0,
+      "status": "ok",
+      "tokens_io": 4757399,
+      "tokens_total": 115245371,
+      "weight": 1.0,
+      "window": "7 days"
+    },
+    {
+      "account_monthly_quota": 5440666036.458333,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 227098339.373481,
+        "monthly_share_high": 228175725.233018,
+        "monthly_share_low": 226020953.513945,
+        "share_pct": 97.673,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 33600,
+      "flags": [
+        "model_exceeds_account"
+      ],
+      "four_way": {
+        "max_value": 5398774754.081633,
+        "min_value": 5397824233.671826,
+        "pure_interval_method": null,
+        "ratio": 1.000176,
+        "share_method": 5397824233.671826,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 5398774754.081633
+      },
+      "interval": {
+        "band_high": 7139387831.578946,
+        "band_low": 7095479038.596491,
+        "band_source": {
+          "boundary": [
+            7095479038.596491,
+            7139387831.578946
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 51,
+            "sum_delta": 0.57,
+            "sum_tokens": 4056937058
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-21T15:38:56Z",
+            "n": 51,
+            "sum_delta": 0.57,
+            "sum_tokens": 4056937058,
+            "whole": 7117433435.087716
+          }
+        ],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": "deepseek-v4.1-flash",
+        "n": 51,
+        "reasons": [],
+        "scope": "all_instances",
+        "stability": {
+          "first": {
+            "n": 25,
+            "rate": 7380802021.428571,
+            "sum_delta": 0.28,
+            "sum_tokens": 2066624566
+          },
+          "ratio": 1.075425,
+          "role": "stability",
+          "second": {
+            "n": 26,
+            "rate": 6863146524.137932,
+            "sum_delta": 0.29,
+            "sum_tokens": 1990312492
+          },
+          "split_at": "2026-06-05T12:11:28Z",
+          "threshold": 0.2,
+          "verdict": "stable"
+        },
+        "sum_delta": 0.57,
+        "sum_tokens": 4056937058,
+        "sum_tokens_by_model": {
+          "deepseek-v4-pro": 9239,
+          "deepseek-v4.1-flash": 4056937058,
+          "gemini-4-argon": 2376115,
+          "kimi-k3.1-pro": 219694
+        },
+        "tokens_basis": "tokens_total",
+        "whole": 7117433435.087719
+      },
+      "method": "share",
+      "model": "deepseek-v4.1-flash",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 5397824233.671826,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 5412477150.034638,
+      "monthly_share_low": 5383171317.309015,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-d/acc-1",
+      "pure_interval_withdrawn": 7117433435.087719,
+      "reasons": [
+        "model_exceeds_account"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 99.213,
+      "status": "ok",
+      "tokens_io": 221389979,
+      "tokens_total": 5290799259,
+      "weight": 1.0,
+      "window": "Month"
+    },
+    {
+      "account_monthly_quota": 5440666036.458333,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 3345798.22756,
+        "monthly_share_high": 3361671.156042,
+        "monthly_share_low": 3329925.299078,
+        "share_pct": 1.439,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 315,
+      "flags": [],
+      "four_way": {
+        "max_value": 27290493.877551,
+        "min_value": 27285689.0519,
+        "pure_interval_method": null,
+        "ratio": 1.000176,
+        "share_method": 27285689.0519,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 27290493.877551
+      },
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "no_point_estimate",
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": false,
+          "sum_delta_ok": false
+        },
+        "instance_count": 0,
+        "instance_series": [],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": null,
+        "method": "interval",
+        "model": "glm-5.3",
+        "n": 0,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals",
+          "no_dominant_interval"
+        ],
+        "scope": "all_instances",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0,
+        "sum_tokens": 0,
+        "sum_tokens_by_model": {},
+        "tokens_basis": "tokens_total",
+        "whole": null
+      },
+      "method": "share",
+      "model": "glm-5.3",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 27285689.0519,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 27359758.69594,
+      "monthly_share_low": 27211619.40786,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-d/acc-1",
+      "pure_interval_withdrawn": null,
+      "reasons": [
+        "model_batch_mix_differs"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 0.502,
+      "status": "ok",
+      "tokens_io": 3261698,
+      "tokens_total": 26744684,
+      "weight": 1.0,
+      "window": "Month"
+    },
+    {
+      "account_monthly_quota": 5440666036.458333,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 607669.422802,
+        "monthly_share_high": 610552.290397,
+        "monthly_share_low": 604786.555208,
+        "share_pct": 0.261,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 74,
+      "flags": [],
+      "four_way": {
+        "max_value": 7100502.040816,
+        "min_value": 7099251.910478,
+        "pure_interval_method": null,
+        "ratio": 1.000176,
+        "share_method": 7099251.910478,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 7100502.040816
+      },
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "no_point_estimate",
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": false,
+          "sum_delta_ok": false
+        },
+        "instance_count": 0,
+        "instance_series": [],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": null,
+        "method": "interval",
+        "model": "deepseek-v4-pro",
+        "n": 0,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals",
+          "no_dominant_interval"
+        ],
+        "scope": "all_instances",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0,
+        "sum_tokens": 0,
+        "sum_tokens_by_model": {},
+        "tokens_basis": "tokens_total",
+        "whole": null
+      },
+      "method": "share",
+      "model": "deepseek-v4-pro",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 7099251.910478,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 7118523.516959,
+      "monthly_share_low": 7079980.303997,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-d/acc-1",
+      "pure_interval_withdrawn": null,
+      "reasons": [
+        "model_batch_mix_differs"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 0.13,
+      "status": "ok",
+      "tokens_io": 592395,
+      "tokens_total": 6958492,
+      "weight": 1.0,
+      "window": "Month"
+    },
+    {
+      "account_monthly_quota": 5440666036.458333,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 1072397.870869,
+        "monthly_share_high": 1077485.47435,
+        "monthly_share_low": 1067310.267388,
+        "share_pct": 0.461,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 42,
+      "flags": [],
+      "four_way": {
+        "max_value": 5922462.244898,
+        "min_value": 5921419.522892,
+        "pure_interval_method": null,
+        "ratio": 1.000176,
+        "share_method": 5921419.522892,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 5922462.244898
+      },
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "no_point_estimate",
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": false,
+          "sum_delta_ok": false
+        },
+        "instance_count": 0,
+        "instance_series": [],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": null,
+        "method": "interval",
+        "model": "kimi-k3.1-pro",
+        "n": 0,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals",
+          "no_dominant_interval"
+        ],
+        "scope": "all_instances",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0,
+        "sum_tokens": 0,
+        "sum_tokens_by_model": {},
+        "tokens_basis": "tokens_total",
+        "whole": null
+      },
+      "method": "share",
+      "model": "kimi-k3.1-pro",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 5921419.522892,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 5937493.789349,
+      "monthly_share_low": 5905345.256436,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-d/acc-1",
+      "pure_interval_withdrawn": null,
+      "reasons": [
+        "model_batch_mix_differs"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 0.109,
+      "status": "ok",
+      "tokens_io": 1045442,
+      "tokens_total": 5804013,
+      "weight": 1.0,
+      "window": "Month"
+    },
+    {
+      "account_monthly_quota": 5440666036.458333,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 385544.063621,
+        "monthly_share_high": 387373.13786,
+        "monthly_share_low": 383714.989381,
+        "share_pct": 0.166,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 43,
+      "flags": [],
+      "four_way": {
+        "max_value": 2535888.77551,
+        "min_value": 2535442.301236,
+        "pure_interval_method": null,
+        "ratio": 1.000176,
+        "share_method": 2535442.301236,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 2535888.77551
+      },
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "no_point_estimate",
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 109056
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": true,
+          "sum_delta_ok": false
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-21T15:38:56Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 109056,
+            "whole": 10905600.0
+          }
+        ],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": "gemini-4-argon",
+        "n": 1,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals"
+        ],
+        "scope": "all_instances",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0.01,
+        "sum_tokens": 109056,
+        "sum_tokens_by_model": {
+          "gemini-4-argon": 109056
+        },
+        "tokens_basis": "tokens_total",
+        "whole": null
+      },
+      "method": "share",
+      "model": "gemini-4-argon",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 2535442.301236,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 2542325.00478,
+      "monthly_share_low": 2528559.597692,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-d/acc-1",
+      "pure_interval_withdrawn": null,
+      "reasons": [
+        "model_batch_mix_differs"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 0.047,
+      "status": "ok",
+      "tokens_io": 375853,
+      "tokens_total": 2485171,
+      "weight": 1.0,
+      "window": "Month"
+    },
+    {
+      "account_monthly_quota": 3544833383.783784,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 153082489.097699,
+        "monthly_share_high": 154152734.620106,
+        "monthly_share_low": 141547785.90961,
+        "share_pct": 93.31,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 9478,
+      "flags": [
+        "model_exceeds_account"
+      ],
+      "four_way": {
+        "max_value": 3710135158.974359,
+        "min_value": 3267537101.539172,
+        "pure_interval_method": null,
+        "ratio": 1.135453,
+        "share_method": 3267537101.539172,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 3710135158.974359
+      },
+      "interval": {
+        "band_high": 8893839888.88889,
+        "band_low": 8834383711.11111,
+        "band_source": {
+          "boundary": [
+            8834383711.11111,
+            8893839888.88889
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 8.066,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 9,
+            "sum_delta": 0.09,
+            "sum_tokens": 797770062
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-07-09T12:09:11Z",
+            "n": 9,
+            "sum_delta": 0.09,
+            "sum_tokens": 797770062,
+            "whole": 8864111800.0
+          }
+        ],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": "deepseek-v4.1-flash",
+        "n": 9,
+        "reasons": [],
+        "scope": "all_instances",
+        "stability": {
+          "first": {
+            "n": 4,
+            "rate": 7615534025.0,
+            "sum_delta": 0.04,
+            "sum_tokens": 304621361
+          },
+          "ratio": 1.295113,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 5,
+            "rate": 9862974020.0,
+            "sum_delta": 0.05,
+            "sum_tokens": 493148701
+          },
+          "split_at": "2026-06-12T08:30:15Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.09,
+        "sum_tokens": 797770062,
+        "sum_tokens_by_model": {
+          "deepseek-v4.1-flash": 797770062,
+          "glm-5.3": 137631
+        },
+        "tokens_basis": "tokens_total",
+        "whole": 8864111800.0
+      },
+      "method": "share",
+      "model": "deepseek-v4.1-flash",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 3267537101.539172,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 3655375520.463517,
+      "monthly_share_low": 3254864525.466369,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-d/acc-2",
+      "pure_interval_withdrawn": 8864111800.0,
+      "reasons": [
+        "model_batch_mix_differs",
+        "model_exceeds_account"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 92.177,
+      "status": "ok",
+      "tokens_io": 63512483,
+      "tokens_total": 1446952712,
+      "weight": 1.0,
+      "window": "Month"
+    },
+    {
+      "account_monthly_quota": 3544833383.783784,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 9357917.890121,
+        "monthly_share_high": 9423341.896354,
+        "monthly_share_low": 8652802.589492,
+        "share_pct": 5.704,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 724,
+      "flags": [],
+      "four_way": {
+        "max_value": 280262915.384615,
+        "min_value": 246829140.978768,
+        "pure_interval_method": null,
+        "ratio": 1.135453,
+        "share_method": 246829140.978768,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 280262915.384615
+      },
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "no_point_estimate",
+        "boundary_epsilon_seconds": 8.066,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 1329700
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": true,
+          "sum_delta_ok": false
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-07-09T12:09:11Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 1329700,
+            "whole": 132970000.0
+          }
+        ],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": "glm-5.3",
+        "n": 1,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals"
+        ],
+        "scope": "all_instances",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0.01,
+        "sum_tokens": 1329700,
+        "sum_tokens_by_model": {
+          "glm-5.3": 1329700
+        },
+        "tokens_basis": "tokens_total",
+        "whole": null
+      },
+      "method": "share",
+      "model": "glm-5.3",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 246829140.978768,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 276126382.542319,
+      "monthly_share_low": 245871856.95449,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-d/acc-2",
+      "pure_interval_withdrawn": null,
+      "reasons": [
+        "model_batch_mix_differs"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 6.963,
+      "status": "ok",
+      "tokens_io": 3882512,
+      "tokens_total": 109302537,
+      "weight": 1.0,
+      "window": "Month"
+    },
+    {
+      "account_monthly_quota": 3544833383.783784,
+      "alt_basis": {
+        "basis": "tokens_io",
+        "monthly_share": 1617947.066234,
+        "monthly_share_high": 1629258.618675,
+        "monthly_share_low": 1496035.413941,
+        "share_pct": 0.986,
+        "status": "ok"
+      },
+      "basis": "share",
+      "calls": 120,
+      "flags": [],
+      "four_way": {
+        "max_value": 34594010.25641,
+        "min_value": 30467141.265844,
+        "pure_interval_method": null,
+        "ratio": 1.135453,
+        "share_method": 30467141.265844,
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method": 34594010.25641
+      },
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "no_point_estimate",
+        "boundary_epsilon_seconds": 8.066,
+        "boundary_wide": false,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          }
+        },
+        "current_instance": null,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": false,
+          "sum_delta_ok": false
+        },
+        "instance_count": 0,
+        "instance_series": [],
+        "long_edges": 0,
+        "long_included": false,
+        "max_interval_used": 21600,
+        "median_dominant_share": null,
+        "method": "interval",
+        "model": "deepseek-v4-pro",
+        "n": 0,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals",
+          "no_dominant_interval"
+        ],
+        "scope": "all_instances",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0,
+        "sum_tokens": 0,
+        "sum_tokens_by_model": {},
+        "tokens_basis": "tokens_total",
+        "whole": null
+      },
+      "method": "share",
+      "model": "deepseek-v4-pro",
+      "monthly_interval_pure": null,
+      "monthly_interval_pure_band_basis": null,
+      "monthly_interval_pure_high": null,
+      "monthly_interval_pure_low": null,
+      "monthly_share": 30467141.265844,
+      "monthly_share_band_basis": "account_band_x_share",
+      "monthly_share_band_withdrawn": null,
+      "monthly_share_high": 34083420.907206,
+      "monthly_share_low": 30348979.741303,
+      "note": "equivalent share, derived from this window's usage mix; not an independent quota",
+      "pin": "vendor-d/acc-2",
+      "pure_interval_withdrawn": null,
+      "reasons": [
+        "model_batch_mix_differs"
+      ],
+      "reference_only": true,
+      "share_basis": "basis_window",
+      "share_pct": 0.859,
+      "status": "ok",
+      "tokens_io": 671271,
+      "tokens_total": 13491664,
+      "weight": 1.0,
+      "window": "Month"
+    }
+  ],
+  "monthly": [
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": "7 days",
+        "method": "interval",
+        "quota_month": 60530335.47466,
+        "quota_month_high": 72016678.60432,
+        "quota_month_low": 56258137.04497,
+        "reasons": [
+          "normalisation_assumed",
+          "only_7_days",
+          "instance_dispersion",
+          "rate_unstable"
+        ],
+        "status": "ok"
+      },
+      "basis_mix": {
+        "cache_read": 77074500,
+        "cache_read_share": 0.938072,
+        "cache_write": 0,
+        "in": 4435108,
+        "out": 653072,
+        "total": 82162680
+      },
+      "basis_note": "该数字按 7 days ×5 换算，不是供应商声明的月额度；×5 是换算口径而非外推（D-23）：7 days 的额度是每窗口上限，一个月按 30 天算 = 4 个完整窗口 + 余 2 天，余数按同一上限再计一期，所以折成 5 期；口径含缓存读取/写入、不含 reasoning（D-24）",
+      "basis_window": "7 days",
+      "boundary_epsilon_seconds": 21.699,
+      "calendar_equiv": 837796267.971857,
+      "calendar_equiv_high": 930459975.768575,
+      "calendar_equiv_low": 723859532.80422,
+      "calendar_equiv_mult": 4.285714,
+      "card_join": "sole",
+      "confidence": "assumed_normalisation",
+      "confidence_kind": "assumed_normalisation",
+      "conflict": false,
+      "conflict_detail": [],
+      "conflict_sources": [],
+      "consistency": {
+        "ratio": 1.001665,
+        "role": "consistency",
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method_whole": 195160760.095012
+      },
+      "declared_windows": [
+        "7 days",
+        "5 hours"
+      ],
+      "interval": {
+        "band_high": 217107342.153157,
+        "band_low": 168900568.914356,
+        "band_source": {
+          "boundary": [
+            180215900.547228,
+            210755691.172972
+          ],
+          "instances": [
+            168900568.914356,
+            217107342.153157
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 21.699,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 2,
+            "sum_delta": 0.0149,
+            "sum_tokens": 4081996
+          },
+          "short": {
+            "n": 38,
+            "sum_delta": 0.4054,
+            "sum_tokens": 78080684
+          }
+        },
+        "consistency": {
+          "ratio": 1.001665,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 195160760.095012
+        },
+        "current_instance": "2026-06-18T05:29:21Z",
+        "delta_unexplained": 0.0018,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 2,
+          "flat": 65,
+          "no_instance": 0,
+          "no_reading": 0,
+          "no_tokens": 2,
+          "outside_log": 150,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 79901,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 0,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 4,
+        "instance_series": [
+          {
+            "instance": "2026-05-28T05:29:20Z",
+            "n": 22,
+            "sum_delta": 0.5715,
+            "sum_tokens": 104357021,
+            "whole": 182601961.504812
+          },
+          {
+            "instance": "2026-06-04T05:29:20Z",
+            "n": 48,
+            "sum_delta": 1.4286,
+            "sum_tokens": 310159549,
+            "whole": 217107342.153157
+          },
+          {
+            "instance": "2026-06-11T05:29:20Z",
+            "n": 31,
+            "sum_delta": 0.9773,
+            "sum_tokens": 165066526,
+            "whole": 168900568.914356
+          },
+          {
+            "instance": "2026-06-18T05:29:20Z",
+            "n": 40,
+            "sum_delta": 0.4203,
+            "sum_tokens": 82162680,
+            "whole": 195485795.8601
+          }
+        ],
+        "instances": 6,
+        "long_edges": 21,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 40,
+        "points": 335,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 20,
+            "rate": 213396581.9861433,
+            "sum_delta": 0.1732,
+            "sum_tokens": 36960288
+          },
+          "ratio": 1.166538,
+          "role": "stability",
+          "second": {
+            "n": 20,
+            "rate": 182931574.26143262,
+            "sum_delta": 0.2471,
+            "sum_tokens": 45202392
+          },
+          "split_at": "2026-06-13T14:15:21Z",
+          "threshold": 0.2,
+          "verdict": "stable"
+        },
+        "sum_delta": 0.4203,
+        "sum_tokens": 82162680,
+        "sum_tokens_by_model": {
+          "k3.1-pro": 82145380,
+          "kimi-for-coding-highspeed": 17300
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 195485795.8601
+      },
+      "method": "interval",
+      "normalisation_assumed": true,
+      "pin": "vendor-a/acc-1",
+      "quota_month": 977428979.3005,
+      "quota_month_high": 1085536710.765785,
+      "quota_month_low": 844502844.57178,
+      "reasons": [
+        "normalisation_assumed",
+        "only_7_days",
+        "instance_dispersion"
+      ],
+      "reference_only": true,
+      "sensitivity": {
+        "anchors_total": 41,
+        "cv": 0.1317,
+        "grade": "ok",
+        "instance_age_seconds": 352827,
+        "note": "只有 1 种窗口长度能给出数字，算不出方法差异",
+        "ratio_extremes": null,
+        "ratio_median": null,
+        "span_days": [
+          1,
+          7
+        ],
+        "windows": [
+          {
+            "crossed_resets": 3,
+            "cv": 0.1317,
+            "days": 1,
+            "delta": 0.1208,
+            "high": 1115964377.537213,
+            "low": 710218345.543346,
+            "n": 33,
+            "quota_month": 976257201.986755,
+            "reason": null,
+            "skipped_insufficient": 5,
+            "sum_delta": 0.1208
+          },
+          {
+            "crossed_resets": 41,
+            "cv": null,
+            "days": 7,
+            "delta": null,
+            "high": null,
+            "low": null,
+            "n": 0,
+            "quota_month": null,
+            "reason": "crosses_reset",
+            "skipped_insufficient": 0,
+            "sum_delta": null
+          }
+        ]
+      },
+      "source_mult": 5.0,
+      "source_window": "7 days",
+      "stability": {
+        "first": {
+          "n": 20,
+          "rate": 213396581.9861433,
+          "sum_delta": 0.1732,
+          "sum_tokens": 36960288
+        },
+        "ratio": 1.166538,
+        "role": "stability",
+        "second": {
+          "n": 20,
+          "rate": 182931574.26143262,
+          "sum_delta": 0.2471,
+          "sum_tokens": 45202392
+        },
+        "split_at": "2026-06-13T14:15:21Z",
+        "threshold": 0.2,
+        "verdict": "stable"
+      },
+      "status": "ok",
+      "window_method": {
+        "mult": 5.0,
+        "quota_month": 975803800.47506,
+        "quota_month_high": 987532211.53846,
+        "quota_month_low": 964350704.22535,
+        "window": "7 days"
+      },
+      "window_method_whole": 195160760.095012
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": "7 days",
+        "method": "interval",
+        "quota_month": 27659296.51163,
+        "quota_month_high": 28419005.813955,
+        "quota_month_low": 26899587.2093,
+        "reasons": [
+          "normalisation_assumed",
+          "only_7_days"
+        ],
+        "status": "ok"
+      },
+      "basis_mix": {
+        "cache_read": 110487972,
+        "cache_read_share": 0.958719,
+        "cache_write": 0,
+        "in": 3837990,
+        "out": 919409,
+        "total": 115245371
+      },
+      "basis_note": "该数字按 7 days ×5 换算，不是供应商声明的月额度；×5 是换算口径而非外推（D-23）：7 days 的额度是每窗口上限，一个月按 30 天算 = 4 个完整窗口 + 余 2 天，余数按同一上限再计一期，所以折成 5 期；口径含缓存读取/写入、不含 reasoning（D-24）；区间前半段速率 146830977.358491 与后半段 113408948.484848 相差 1.2947x（>0.2），期内速率不稳定，该数字仅作参考，不是整月额度；冲突来源：stability",
+      "basis_window": "7 days",
+      "boundary_epsilon_seconds": 6.514,
+      "calendar_equiv": 574312480.066444,
+      "calendar_equiv_high": 614889517.146897,
+      "calendar_equiv_low": 533735366.410994,
+      "calendar_equiv_mult": 4.285714,
+      "card_join": "exact",
+      "confidence": "conflict",
+      "confidence_kind": "assumed_normalisation",
+      "conflict": false,
+      "conflict_detail": [],
+      "conflict_sources": [
+        "stability"
+      ],
+      "consistency": {
+        "ratio": 1.162791,
+        "role": "consistency",
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method_whole": 115245371.0
+      },
+      "declared_windows": [
+        "7 days",
+        "5 hours"
+      ],
+      "interval": {
+        "band_high": 143474230.232558,
+        "band_low": 124538260.465116,
+        "band_source": {
+          "boundary": [
+            124538260.465116,
+            143474230.232558
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 6.514,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 36,
+            "sum_delta": 0.86,
+            "sum_tokens": 115245371
+          }
+        },
+        "consistency": {
+          "ratio": 1.162791,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 115245371.0
+        },
+        "current_instance": "2026-06-20T07:02:10Z",
+        "delta_unexplained": 0.14,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 19,
+          "no_instance": 0,
+          "no_reading": 0,
+          "no_tokens": 7,
+          "outside_log": 0,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 6698390,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 0,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-20T07:02:10Z",
+            "n": 36,
+            "sum_delta": 0.86,
+            "sum_tokens": 115245371,
+            "whole": 134006245.348837
+          }
+        ],
+        "instances": 1,
+        "long_edges": 0,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 36,
+        "points": 63,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 18,
+            "rate": 146830977.35849056,
+            "sum_delta": 0.53,
+            "sum_tokens": 77820418
+          },
+          "ratio": 1.294704,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 18,
+            "rate": 113408948.48484848,
+            "sum_delta": 0.33,
+            "sum_tokens": 37424953
+          },
+          "split_at": "2026-06-13T11:32:08Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.86,
+        "sum_tokens": 115245371,
+        "sum_tokens_by_model": {
+          "MiniMax-M4": 115245371
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 134006245.348837
+      },
+      "method": "interval",
+      "normalisation_assumed": true,
+      "pin": "vendor-b/acc-1",
+      "quota_month": 670031226.744185,
+      "quota_month_high": 717371151.16279,
+      "quota_month_low": 622691302.32558,
+      "reasons": [
+        "normalisation_assumed",
+        "only_7_days",
+        "rate_unstable"
+      ],
+      "reference_only": true,
+      "sensitivity": {
+        "anchors_total": 37,
+        "cv": null,
+        "grade": "unknown",
+        "instance_age_seconds": 173642,
+        "note": "没有任何一档窗口长度能给出数字（跨重置或样本不足），方法敏感性无从谈起",
+        "ratio_extremes": null,
+        "ratio_median": null,
+        "span_days": [
+          1,
+          7
+        ],
+        "windows": [
+          {
+            "crossed_resets": 36,
+            "cv": null,
+            "days": 1,
+            "delta": null,
+            "high": null,
+            "low": null,
+            "n": 0,
+            "quota_month": null,
+            "reason": "crosses_reset_and_insufficient",
+            "skipped_insufficient": 1,
+            "sum_delta": null
+          },
+          {
+            "crossed_resets": 37,
+            "cv": null,
+            "days": 7,
+            "delta": null,
+            "high": null,
+            "low": null,
+            "n": 0,
+            "quota_month": null,
+            "reason": "crosses_reset",
+            "skipped_insufficient": 0,
+            "sum_delta": null
+          }
+        ]
+      },
+      "source_mult": 5.0,
+      "source_window": "7 days",
+      "stability": {
+        "first": {
+          "n": 18,
+          "rate": 146830977.35849056,
+          "sum_delta": 0.53,
+          "sum_tokens": 77820418
+        },
+        "ratio": 1.294704,
+        "reason": "rate_unstable",
+        "role": "stability",
+        "second": {
+          "n": 18,
+          "rate": 113408948.48484848,
+          "sum_delta": 0.33,
+          "sum_tokens": 37424953
+        },
+        "split_at": "2026-06-13T11:32:08Z",
+        "threshold": 0.2,
+        "verdict": "conflict"
+      },
+      "status": "ok",
+      "window_method": {
+        "mult": 5.0,
+        "quota_month": 576226855.0,
+        "quota_month_high": 579122467.336685,
+        "quota_month_low": 573360054.72637,
+        "window": "7 days"
+      },
+      "window_method_whole": 115245371.0
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": null,
+        "method": "none",
+        "quota_month": null,
+        "quota_month_high": null,
+        "quota_month_low": null,
+        "reasons": [
+          "no_quota_card"
+        ],
+        "status": "not_estimable"
+      },
+      "basis_mix": null,
+      "basis_note": null,
+      "basis_window": null,
+      "calendar_equiv": null,
+      "calendar_equiv_high": null,
+      "calendar_equiv_low": null,
+      "calendar_equiv_mult": null,
+      "card_join": null,
+      "confidence": "none",
+      "confidence_kind": "none",
+      "conflict": false,
+      "conflict_detail": [],
+      "conflict_sources": [],
+      "consistency": null,
+      "interval": null,
+      "method": "none",
+      "normalisation_assumed": false,
+      "pin": "vendor-c/acc-1",
+      "quota_month": null,
+      "quota_month_high": null,
+      "quota_month_low": null,
+      "reasons": [
+        "no_quota_card"
+      ],
+      "reference_only": true,
+      "sensitivity": null,
+      "source_window": null,
+      "stability": null,
+      "status": "not_estimable",
+      "window_method": null
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": null,
+        "method": "none",
+        "quota_month": null,
+        "quota_month_high": null,
+        "quota_month_low": null,
+        "reasons": [
+          "no_quota_card"
+        ],
+        "status": "not_estimable"
+      },
+      "basis_mix": null,
+      "basis_note": null,
+      "basis_window": null,
+      "calendar_equiv": null,
+      "calendar_equiv_high": null,
+      "calendar_equiv_low": null,
+      "calendar_equiv_mult": null,
+      "card_join": null,
+      "confidence": "none",
+      "confidence_kind": "none",
+      "conflict": false,
+      "conflict_detail": [],
+      "conflict_sources": [],
+      "consistency": null,
+      "interval": null,
+      "method": "none",
+      "normalisation_assumed": false,
+      "pin": "vendor-c/acc-2",
+      "quota_month": null,
+      "quota_month_high": null,
+      "quota_month_low": null,
+      "reasons": [
+        "no_quota_card"
+      ],
+      "reference_only": true,
+      "sensitivity": null,
+      "source_window": null,
+      "stability": null,
+      "status": "not_estimable",
+      "window_method": null
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": "Month",
+        "method": "interval",
+        "quota_month": 232509748.958333,
+        "quota_month_high": 233612807.291667,
+        "quota_month_low": 231406690.625,
+        "reasons": [
+          "rate_unstable",
+          "method_sensitivity_wide"
+        ],
+        "status": "ok"
+      },
+      "basis_mix": {
+        "cache_read": 5106126252,
+        "cache_read_share": 0.957496,
+        "cache_write": 0,
+        "in": 192970412,
+        "out": 33694955,
+        "total": 5332791619
+      },
+      "basis_note": "区间前半段速率 4952330110.0 与后半段 5971465956.521739 相差 1.2058x（>0.2），期内速率不稳定，该数字仅作参考，不是整月额度；同一数据换窗口长度，点估计（每档中位数）最多相差 1.19 倍（D-30；极值比是位置离散的另一回事）；冲突来源：stability, declared_windows",
+      "basis_window": "Month",
+      "boundary_epsilon_seconds": 6.783,
+      "calendar_equiv": 5440666036.458333,
+      "calendar_equiv_high": 5455435251.041666,
+      "calendar_equiv_low": 5425896821.875,
+      "calendar_equiv_mult": 1.0,
+      "card_join": "exact",
+      "confidence": "conflict",
+      "confidence_kind": "declared",
+      "conflict": true,
+      "conflict_detail": [
+        {
+          "high": 13607473300.6993,
+          "low": 13419784013.793106,
+          "quota_month": 13512976958.333336,
+          "window": "7 days"
+        },
+        {
+          "high": 5469529865.641026,
+          "low": 5414001643.654822,
+          "quota_month": 5441624101.020409,
+          "window": "Month"
+        }
+      ],
+      "conflict_sources": [
+        "stability",
+        "declared_windows"
+      ],
+      "consistency": {
+        "ratio": 0.999824,
+        "role": "consistency",
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method_whole": 5441624101.020409
+      },
+      "declared_windows": [
+        "Month",
+        "7 days",
+        "5 hours"
+      ],
+      "interval": {
+        "band_high": 5455435251.041666,
+        "band_low": 5425896821.875,
+        "band_source": {
+          "boundary": [
+            5425896821.875,
+            5455435251.041666
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 5,
+            "sum_delta": 0.13,
+            "sum_tokens": 881955764
+          },
+          "short": {
+            "n": 59,
+            "sum_delta": 0.83,
+            "sum_tokens": 4341083631
+          }
+        },
+        "consistency": {
+          "ratio": 0.999824,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 5441624101.020409
+        },
+        "current_instance": "2026-06-21T15:38:56Z",
+        "delta_unexplained": 0.01,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 58,
+          "no_instance": 2,
+          "no_reading": 0,
+          "no_tokens": 1,
+          "outside_log": 24,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 1684514199,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 0,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-21T15:38:56Z",
+            "n": 64,
+            "sum_delta": 0.96,
+            "sum_tokens": 5223039395,
+            "whole": 5440666036.45833
+          }
+        ],
+        "instances": 2,
+        "long_edges": 5,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 64,
+        "points": 139,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 32,
+            "rate": 4952330110.0,
+            "sum_delta": 0.5,
+            "sum_tokens": 2476165055
+          },
+          "ratio": 1.205789,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 32,
+            "rate": 5971465956.521739,
+            "sum_delta": 0.46,
+            "sum_tokens": 2746874340
+          },
+          "split_at": "2026-06-05T12:11:28Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.96,
+        "sum_tokens": 5223039395,
+        "sum_tokens_by_model": {
+          "deepseek-v4-pro": 6958492,
+          "deepseek-v4.1-flash": 5181047035,
+          "gemini-4-argon": 2485171,
+          "glm-5.3": 26744684,
+          "kimi-k3.1-pro": 5804013
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 5440666036.458333
+      },
+      "method": "interval",
+      "normalisation_assumed": false,
+      "pin": "vendor-d/acc-1",
+      "quota_month": 5440666036.458333,
+      "quota_month_high": 5455435251.041666,
+      "quota_month_low": 5425896821.875,
+      "reasons": [
+        "rate_unstable",
+        "method_sensitivity_wide"
+      ],
+      "reference_only": true,
+      "sensitivity": {
+        "anchors_total": 65,
+        "cv": 0.4232,
+        "grade": "wide",
+        "instance_age_seconds": 2044252,
+        "note": "同一数据换窗口长度，点估计（每档中位数）最多相差 1.19 倍（D-30；极值比是位置离散的另一回事）",
+        "ratio_extremes": 11.85,
+        "ratio_median": 1.19,
+        "span_days": [
+          1,
+          7,
+          14
+        ],
+        "windows": [
+          {
+            "crossed_resets": 0,
+            "cv": 0.4232,
+            "days": 1,
+            "delta": 0.14,
+            "high": 9338170530.76923,
+            "low": 787737789.473684,
+            "n": 43,
+            "quota_month": 6113788928.571428,
+            "reason": null,
+            "skipped_insufficient": 22,
+            "sum_delta": 0.14
+          },
+          {
+            "crossed_resets": 3,
+            "cv": 0.2709,
+            "days": 7,
+            "delta": 0.41,
+            "high": 7624538893.333333,
+            "low": 2101177917.241379,
+            "n": 61,
+            "quota_month": 5122159251.923077,
+            "reason": null,
+            "skipped_insufficient": 1,
+            "sum_delta": 0.41
+          },
+          {
+            "crossed_resets": 38,
+            "cv": 0.0158,
+            "days": 14,
+            "delta": 0.79,
+            "high": 5741013233.333333,
+            "low": 5379678327.586207,
+            "n": 27,
+            "quota_month": 5541225001.149426,
+            "reason": null,
+            "skipped_insufficient": 0,
+            "sum_delta": 0.79
+          }
+        ]
+      },
+      "source_mult": 1.0,
+      "source_window": "Month",
+      "stability": {
+        "first": {
+          "n": 32,
+          "rate": 4952330110.0,
+          "sum_delta": 0.5,
+          "sum_tokens": 2476165055
+        },
+        "ratio": 1.205789,
+        "reason": "rate_unstable",
+        "role": "stability",
+        "second": {
+          "n": 32,
+          "rate": 5971465956.521739,
+          "sum_delta": 0.46,
+          "sum_tokens": 2746874340
+        },
+        "split_at": "2026-06-05T12:11:28Z",
+        "threshold": 0.2,
+        "verdict": "conflict"
+      },
+      "status": "ok",
+      "window_method": {
+        "mult": 1.0,
+        "quota_month": 5441624101.020409,
+        "quota_month_high": 5469529865.641026,
+        "quota_month_low": 5414001643.654822,
+        "window": "Month"
+      },
+      "window_method_whole": 5441624101.020409
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": "Month",
+        "method": "interval",
+        "quota_month": 164058354.054054,
+        "quota_month_high": 165205335.135135,
+        "quota_month_low": 151696623.913043,
+        "reasons": [
+          "instance_dispersion",
+          "rate_unstable"
+        ],
+        "status": "ok"
+      },
+      "basis_mix": {
+        "cache_read": 1501680647,
+        "cache_read_share": 0.956639,
+        "cache_write": 0,
+        "in": 57020544,
+        "out": 11045722,
+        "total": 1569746913
+      },
+      "basis_note": "区间前半段速率 2672166000.0 与后半段 4465982288.888889 相差 1.6713x（>0.2），期内速率不稳定，该数字仅作参考，不是整月额度；冲突来源：stability, declared_windows",
+      "basis_window": "Month",
+      "boundary_epsilon_seconds": 8.066,
+      "calendar_equiv": 3544833383.783784,
+      "calendar_equiv_high": 3965585323.913042,
+      "calendar_equiv_low": 3531085362.162162,
+      "calendar_equiv_mult": 1.0,
+      "card_join": "exact",
+      "confidence": "conflict",
+      "confidence_kind": "declared",
+      "conflict": true,
+      "conflict_detail": [
+        {
+          "high": 10000190980.89172,
+          "low": 9874402415.09434,
+          "quota_month": 9936898632.91139,
+          "window": "7 days"
+        },
+        {
+          "high": 4077264709.090909,
+          "low": 3974042817.721519,
+          "quota_month": 4024992084.615385,
+          "window": "Month"
+        }
+      ],
+      "conflict_sources": [
+        "stability",
+        "declared_windows"
+      ],
+      "consistency": {
+        "ratio": 0.880706,
+        "role": "consistency",
+        "threshold": 0.2,
+        "verdict": "agree",
+        "window_method_whole": 4024992084.615385
+      },
+      "declared_windows": [
+        "Month",
+        "7 days",
+        "5 hours"
+      ],
+      "interval": {
+        "band_high": 3965585323.913042,
+        "band_low": 3531085362.162162,
+        "band_source": {
+          "boundary": [
+            3531085362.162162,
+            3558581405.405406
+          ],
+          "instances": [
+            3544833383.783783,
+            3965585323.913042
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 8.066,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 80733609
+          },
+          "short": {
+            "n": 16,
+            "sum_delta": 0.36,
+            "sum_tokens": 1230854743
+          }
+        },
+        "consistency": {
+          "ratio": 0.880706,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 4024992084.615385
+        },
+        "current_instance": "2026-07-09T12:09:11Z",
+        "delta_unexplained": 0.0,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 58,
+          "no_instance": 4,
+          "no_reading": 0,
+          "no_tokens": 0,
+          "outside_log": 54,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 1105377176,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 56293594,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 2,
+        "instance_series": [
+          {
+            "instance": "2026-06-09T12:09:11Z",
+            "n": 26,
+            "sum_delta": 0.46,
+            "sum_tokens": 1824169249,
+            "whole": 3965585323.913042
+          },
+          {
+            "instance": "2026-07-09T12:09:11Z",
+            "n": 17,
+            "sum_delta": 0.37,
+            "sum_tokens": 1311588352,
+            "whole": 3544833383.783783
+          }
+        ],
+        "instances": 2,
+        "long_edges": 12,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 17,
+        "points": 136,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 8,
+            "rate": 2672166000.0,
+            "sum_delta": 0.19,
+            "sum_tokens": 507711540
+          },
+          "ratio": 1.671297,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 9,
+            "rate": 4465982288.888889,
+            "sum_delta": 0.18,
+            "sum_tokens": 803876812
+          },
+          "split_at": "2026-06-12T08:30:15Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.37,
+        "sum_tokens": 1311588352,
+        "sum_tokens_by_model": {
+          "deepseek-v4-pro": 13491664,
+          "deepseek-v4.1-flash": 1188794151,
+          "glm-5.3": 109302537
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 3544833383.783784
+      },
+      "method": "interval",
+      "normalisation_assumed": false,
+      "pin": "vendor-d/acc-2",
+      "quota_month": 3544833383.783784,
+      "quota_month_high": 3965585323.913042,
+      "quota_month_low": 3531085362.162162,
+      "reasons": [
+        "instance_dispersion",
+        "rate_unstable"
+      ],
+      "reference_only": true,
+      "sensitivity": {
+        "anchors_total": 18,
+        "cv": 0.2721,
+        "grade": "ok",
+        "instance_age_seconds": 501637,
+        "note": "只有 1 种窗口长度能给出数字，算不出方法差异",
+        "ratio_extremes": null,
+        "ratio_median": null,
+        "span_days": [
+          1,
+          7,
+          14
+        ],
+        "windows": [
+          {
+            "crossed_resets": 3,
+            "cv": 0.2721,
+            "days": 1,
+            "delta": 0.16,
+            "high": 4072409966.666667,
+            "low": 1747501118.75,
+            "n": 6,
+            "quota_month": 2478355541.911765,
+            "reason": null,
+            "skipped_insufficient": 9,
+            "sum_delta": 0.16
+          },
+          {
+            "crossed_resets": 18,
+            "cv": null,
+            "days": 7,
+            "delta": null,
+            "high": null,
+            "low": null,
+            "n": 0,
+            "quota_month": null,
+            "reason": "crosses_reset",
+            "skipped_insufficient": 0,
+            "sum_delta": null
+          },
+          {
+            "crossed_resets": 18,
+            "cv": null,
+            "days": 14,
+            "delta": null,
+            "high": null,
+            "low": null,
+            "n": 0,
+            "quota_month": null,
+            "reason": "crosses_reset",
+            "skipped_insufficient": 0,
+            "sum_delta": null
+          }
+        ]
+      },
+      "source_mult": 1.0,
+      "source_window": "Month",
+      "stability": {
+        "first": {
+          "n": 8,
+          "rate": 2672166000.0,
+          "sum_delta": 0.19,
+          "sum_tokens": 507711540
+        },
+        "ratio": 1.671297,
+        "reason": "rate_unstable",
+        "role": "stability",
+        "second": {
+          "n": 9,
+          "rate": 4465982288.888889,
+          "sum_delta": 0.18,
+          "sum_tokens": 803876812
+        },
+        "split_at": "2026-06-12T08:30:15Z",
+        "threshold": 0.2,
+        "verdict": "conflict"
+      },
+      "status": "ok",
+      "window_method": {
+        "mult": 1.0,
+        "quota_month": 4024992084.615385,
+        "quota_month_high": 4077264709.090909,
+        "quota_month_low": 3974042817.721519,
+        "window": "Month"
+      },
+      "window_method_whole": 4024992084.615385
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": null,
+        "method": "none",
+        "quota_month": null,
+        "quota_month_high": null,
+        "quota_month_low": null,
+        "reasons": [
+          "amount_window",
+          "no_interval_source"
+        ],
+        "status": "not_estimable"
+      },
+      "basis_mix": null,
+      "basis_note": null,
+      "basis_window": null,
+      "boundary_epsilon_seconds": 5.661,
+      "calendar_equiv": null,
+      "calendar_equiv_high": null,
+      "calendar_equiv_low": null,
+      "calendar_equiv_mult": null,
+      "card_join": "exact",
+      "confidence": "none",
+      "confidence_kind": "none",
+      "conflict": false,
+      "conflict_detail": [],
+      "conflict_sources": [],
+      "consistency": null,
+      "declared_windows": [],
+      "interval": null,
+      "method": "none",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-1",
+      "quota_month": null,
+      "quota_month_high": null,
+      "quota_month_low": null,
+      "reasons": [
+        "amount_window",
+        "no_interval_source"
+      ],
+      "reference_only": true,
+      "sensitivity": null,
+      "source_mult": null,
+      "source_window": null,
+      "stability": null,
+      "status": "not_estimable",
+      "window_method": null,
+      "window_method_whole": null
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": null,
+        "method": "none",
+        "quota_month": null,
+        "quota_month_high": null,
+        "quota_month_low": null,
+        "reasons": [
+          "amount_window",
+          "no_interval_source"
+        ],
+        "status": "not_estimable"
+      },
+      "basis_mix": null,
+      "basis_note": null,
+      "basis_window": null,
+      "boundary_epsilon_seconds": 4.753,
+      "calendar_equiv": null,
+      "calendar_equiv_high": null,
+      "calendar_equiv_low": null,
+      "calendar_equiv_mult": null,
+      "card_join": "exact",
+      "confidence": "none",
+      "confidence_kind": "none",
+      "conflict": false,
+      "conflict_detail": [],
+      "conflict_sources": [],
+      "consistency": null,
+      "declared_windows": [],
+      "interval": null,
+      "method": "none",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-2",
+      "quota_month": null,
+      "quota_month_high": null,
+      "quota_month_low": null,
+      "reasons": [
+        "amount_window",
+        "no_interval_source"
+      ],
+      "reference_only": true,
+      "sensitivity": null,
+      "source_mult": null,
+      "source_window": null,
+      "stability": null,
+      "status": "not_estimable",
+      "window_method": null,
+      "window_method_whole": null
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": null,
+        "method": "none",
+        "quota_month": null,
+        "quota_month_high": null,
+        "quota_month_low": null,
+        "reasons": [
+          "amount_window",
+          "no_interval_source"
+        ],
+        "status": "not_estimable"
+      },
+      "basis_mix": null,
+      "basis_note": null,
+      "basis_window": null,
+      "boundary_epsilon_seconds": 5.009,
+      "calendar_equiv": null,
+      "calendar_equiv_high": null,
+      "calendar_equiv_low": null,
+      "calendar_equiv_mult": null,
+      "card_join": "exact",
+      "confidence": "none",
+      "confidence_kind": "none",
+      "conflict": false,
+      "conflict_detail": [],
+      "conflict_sources": [],
+      "consistency": null,
+      "declared_windows": [],
+      "interval": null,
+      "method": "none",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-3",
+      "quota_month": null,
+      "quota_month_high": null,
+      "quota_month_low": null,
+      "reasons": [
+        "amount_window",
+        "no_interval_source"
+      ],
+      "reference_only": true,
+      "sensitivity": null,
+      "source_mult": null,
+      "source_window": null,
+      "stability": null,
+      "status": "not_estimable",
+      "window_method": null,
+      "window_method_whole": null
+    },
+    {
+      "alt_basis": {
+        "basis": "tokens_io",
+        "basis_window": null,
+        "method": "none",
+        "quota_month": null,
+        "quota_month_high": null,
+        "quota_month_low": null,
+        "reasons": [
+          "amount_window",
+          "no_interval_source"
+        ],
+        "status": "not_estimable"
+      },
+      "basis_mix": null,
+      "basis_note": null,
+      "basis_window": null,
+      "boundary_epsilon_seconds": 5.304,
+      "calendar_equiv": null,
+      "calendar_equiv_high": null,
+      "calendar_equiv_low": null,
+      "calendar_equiv_mult": null,
+      "card_join": "exact",
+      "confidence": "none",
+      "confidence_kind": "none",
+      "conflict": false,
+      "conflict_detail": [],
+      "conflict_sources": [],
+      "consistency": null,
+      "declared_windows": [],
+      "interval": null,
+      "method": "none",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-4",
+      "quota_month": null,
+      "quota_month_high": null,
+      "quota_month_low": null,
+      "reasons": [
+        "amount_window",
+        "no_interval_source"
+      ],
+      "reference_only": true,
+      "sensitivity": null,
+      "source_mult": null,
+      "source_window": null,
+      "stability": null,
+      "status": "not_estimable",
+      "window_method": null,
+      "window_method_whole": null
+    }
+  ],
+  "windows": [
+    {
+      "as_of": "2026-06-15T07:29:48.247239Z",
+      "aside": false,
+      "attribution": {
+        "basis": "key_id",
+        "inferred_share": 0.0,
+        "note": null,
+        "tokens_total_by_pin_source": {
+          "key_id": 788073776
+        },
+        "tokens_total_share": {
+          "key_id": 1.0
+        }
+      },
+      "basis": "tokens_total",
+      "calendar_mult": 4.285714285714286,
+      "calls": 624,
+      "calls_after_as_of": 0,
+      "calls_before_start": 3725,
+      "calls_empty": 0,
+      "calls_non_success": 4,
+      "card_join": "sole",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": 6.751,
+      "coverage_tail_tolerance_seconds": 12096.0,
+      "f": 0.421,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "history_delta",
+      "history_points": 335,
+      "instance_points": 52,
+      "interval": {
+        "band_high": 217107342.153157,
+        "band_low": 168900568.914356,
+        "band_source": {
+          "boundary": [
+            180215900.547228,
+            210755691.172972
+          ],
+          "instances": [
+            168900568.914356,
+            217107342.153157
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 21.699,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 2,
+            "sum_delta": 0.0149,
+            "sum_tokens": 4081996
+          },
+          "short": {
+            "n": 38,
+            "sum_delta": 0.4054,
+            "sum_tokens": 78080684
+          }
+        },
+        "consistency": {
+          "ratio": 1.001665,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 195160760.095012
+        },
+        "current_instance": "2026-06-18T05:29:21Z",
+        "delta_unexplained": 0.0018,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 2,
+          "flat": 65,
+          "no_instance": 0,
+          "no_reading": 0,
+          "no_tokens": 2,
+          "outside_log": 150,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 79901,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 0,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 4,
+        "instance_series": [
+          {
+            "instance": "2026-05-28T05:29:20Z",
+            "n": 22,
+            "sum_delta": 0.5715,
+            "sum_tokens": 104357021,
+            "whole": 182601961.504812
+          },
+          {
+            "instance": "2026-06-04T05:29:20Z",
+            "n": 48,
+            "sum_delta": 1.4286,
+            "sum_tokens": 310159549,
+            "whole": 217107342.153157
+          },
+          {
+            "instance": "2026-06-11T05:29:20Z",
+            "n": 31,
+            "sum_delta": 0.9773,
+            "sum_tokens": 165066526,
+            "whole": 168900568.914356
+          },
+          {
+            "instance": "2026-06-18T05:29:20Z",
+            "n": 40,
+            "sum_delta": 0.4203,
+            "sum_tokens": 82162680,
+            "whole": 195485795.8601
+          }
+        ],
+        "instances": 6,
+        "long_edges": 21,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 40,
+        "points": 335,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 20,
+            "rate": 213396581.9861433,
+            "sum_delta": 0.1732,
+            "sum_tokens": 36960288
+          },
+          "ratio": 1.166538,
+          "role": "stability",
+          "second": {
+            "n": 20,
+            "rate": 182931574.26143262,
+            "sum_delta": 0.2471,
+            "sum_tokens": 45202392
+          },
+          "split_at": "2026-06-13T14:15:21Z",
+          "threshold": 0.2,
+          "verdict": "stable"
+        },
+        "sum_delta": 0.4203,
+        "sum_tokens": 82162680,
+        "sum_tokens_by_model": {
+          "k3.1-pro": 82145380,
+          "kimi-for-coding-highspeed": 17300
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 195485795.8601
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "interval",
+      "month_mult": 5.0,
+      "month_quota": 975803800.47506,
+      "month_quota_calendar": 836403257.550051,
+      "month_quota_excluded": null,
+      "month_quota_high": 987532211.53846,
+      "month_quota_low": 964350704.22535,
+      "name": "7 days",
+      "normalisation_assumed": true,
+      "pin": "vendor-a/acc-1",
+      "reasons": [],
+      "remaining_pct": 57.9,
+      "resets_at": "2026-06-18T05:29:21.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-11T05:29:21.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "ok",
+      "tokens_io": 5088180,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 82162680,
+      "unit": null,
+      "used_pct": 42.1,
+      "whole": 195160760.095012,
+      "whole_high": 197506442.307692,
+      "whole_io": 12085938.24228,
+      "whole_io_high": 12231201.923077,
+      "whole_io_low": 11944084.507042,
+      "whole_low": 192870140.84507,
+      "whole_total": 195160760.095012,
+      "whole_total_high": 197506442.307692,
+      "whole_total_low": 192870140.84507
+    },
+    {
+      "as_of": "2026-06-15T07:29:48.247239Z",
+      "aside": false,
+      "attribution": {
+        "basis": "key_id",
+        "inferred_share": 0.0,
+        "note": null,
+        "tokens_total_by_pin_source": {
+          "key_id": 788073776
+        },
+        "tokens_total_share": {
+          "key_id": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 1,
+      "calls_after_as_of": 0,
+      "calls_before_start": 4351,
+      "calls_empty": 0,
+      "calls_non_success": 1,
+      "card_join": "sole",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": 6.751,
+      "coverage_tail_tolerance_seconds": 360.0,
+      "f": 0.001,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "history_delta",
+      "history_points": 427,
+      "instance_points": 4,
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "no_point_estimate",
+        "boundary_epsilon_seconds": 21.699,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 3,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 1,
+            "sum_delta": 0.001,
+            "sum_tokens": 2296
+          }
+        },
+        "consistency": {
+          "ratio": null,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "insufficient",
+          "window_method_whole": null
+        },
+        "current_instance": "2026-06-15T09:29:20Z",
+        "delta_unexplained": 0.0167,
+        "dropped": {
+          "cap_cut": 1,
+          "cap_rise": 0,
+          "flat": 104,
+          "no_instance": 0,
+          "no_reading": 0,
+          "no_tokens": 3,
+          "outside_log": 132,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 104093,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 0,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": true,
+          "sum_delta_ok": false
+        },
+        "instance_count": 37,
+        "instance_series": [
+          {
+            "instance": "2026-05-23T11:29:21Z",
+            "n": 2,
+            "sum_delta": 0.2811,
+            "sum_tokens": 3887801,
+            "whole": 13830668.801138
+          },
+          {
+            "instance": "2026-05-23T16:29:19Z",
+            "n": 5,
+            "sum_delta": 0.1795,
+            "sum_tokens": 8639416,
+            "whole": 48130451.253482
+          },
+          {
+            "instance": "2026-05-24T12:29:20Z",
+            "n": 4,
+            "sum_delta": 0.1641,
+            "sum_tokens": 3076406,
+            "whole": 18747141.986594
+          },
+          {
+            "instance": "2026-05-27T10:29:21Z",
+            "n": 2,
+            "sum_delta": 0.053,
+            "sum_tokens": 1401023,
+            "whole": 26434396.226415
+          },
+          {
+            "instance": "2026-05-27T15:29:21Z",
+            "n": 2,
+            "sum_delta": 0.0468,
+            "sum_tokens": 7971725,
+            "whole": 170336004.273504
+          },
+          {
+            "instance": "2026-05-28T11:29:21Z",
+            "n": 3,
+            "sum_delta": 0.3213,
+            "sum_tokens": 15679763,
+            "whole": 48801005.291005
+          },
+          {
+            "instance": "2026-05-28T16:29:20Z",
+            "n": 2,
+            "sum_delta": 0.3261,
+            "sum_tokens": 22277311,
+            "whole": 68314354.492487
+          },
+          {
+            "instance": "2026-05-28T21:29:20Z",
+            "n": 1,
+            "sum_delta": 0.0763,
+            "sum_tokens": 3544325,
+            "whole": 46452490.17038
+          },
+          {
+            "instance": "2026-05-29T07:29:20Z",
+            "n": 2,
+            "sum_delta": 0.0338,
+            "sum_tokens": 678591,
+            "whole": 20076656.804734
+          },
+          {
+            "instance": "2026-05-29T12:29:20Z",
+            "n": 3,
+            "sum_delta": 0.1592,
+            "sum_tokens": 9648003,
+            "whole": 60603033.919598
+          },
+          {
+            "instance": "2026-05-31T14:29:20Z",
+            "n": 2,
+            "sum_delta": 0.219,
+            "sum_tokens": 27706546,
+            "whole": 126513908.675799
+          },
+          {
+            "instance": "2026-06-01T10:29:20Z",
+            "n": 7,
+            "sum_delta": 0.3801,
+            "sum_tokens": 26490393,
+            "whole": 69693220.205209
+          },
+          {
+            "instance": "2026-06-02T06:29:21Z",
+            "n": 1,
+            "sum_delta": 0.0631,
+            "sum_tokens": 5013917,
+            "whole": 79459857.369255
+          },
+          {
+            "instance": "2026-06-02T11:29:21Z",
+            "n": 4,
+            "sum_delta": 0.53,
+            "sum_tokens": 21666454,
+            "whole": 40880101.886792
+          },
+          {
+            "instance": "2026-06-02T16:29:20Z",
+            "n": 3,
+            "sum_delta": 0.4927,
+            "sum_tokens": 22276242,
+            "whole": 45212587.781612
+          },
+          {
+            "instance": "2026-06-02T21:29:20Z",
+            "n": 1,
+            "sum_delta": 0.0471,
+            "sum_tokens": 456604,
+            "whole": 9694352.441614
+          },
+          {
+            "instance": "2026-06-03T07:29:21Z",
+            "n": 3,
+            "sum_delta": 0.4278,
+            "sum_tokens": 15453609,
+            "whole": 36123443.197756
+          },
+          {
+            "instance": "2026-06-03T12:29:21Z",
+            "n": 4,
+            "sum_delta": 0.4502,
+            "sum_tokens": 12757645,
+            "whole": 28337727.676588
+          },
+          {
+            "instance": "2026-06-04T18:29:21Z",
+            "n": 2,
+            "sum_delta": 0.2143,
+            "sum_tokens": 8776750,
+            "whole": 40955436.304246
+          },
+          {
+            "instance": "2026-06-05T09:29:20Z",
+            "n": 1,
+            "sum_delta": 0.1728,
+            "sum_tokens": 6075437,
+            "whole": 35158778.935185
+          },
+          {
+            "instance": "2026-06-06T20:29:20Z",
+            "n": 4,
+            "sum_delta": 0.7294,
+            "sum_tokens": 29985517,
+            "whole": 41109839.594187
+          },
+          {
+            "instance": "2026-06-07T01:29:21Z",
+            "n": 3,
+            "sum_delta": 0.2098,
+            "sum_tokens": 5909049,
+            "whole": 28165152.526215
+          },
+          {
+            "instance": "2026-06-08T07:29:19Z",
+            "n": 2,
+            "sum_delta": 0.2351,
+            "sum_tokens": 5888884,
+            "whole": 25048421.948107
+          },
+          {
+            "instance": "2026-06-09T13:29:20Z",
+            "n": 2,
+            "sum_delta": 0.1219,
+            "sum_tokens": 3936689,
+            "whole": 32294413.453651
+          },
+          {
+            "instance": "2026-06-10T09:29:20Z",
+            "n": 2,
+            "sum_delta": 0.1107,
+            "sum_tokens": 2602908,
+            "whole": 23513170.731707
+          },
+          {
+            "instance": "2026-06-10T14:29:20Z",
+            "n": 1,
+            "sum_delta": 0.0156,
+            "sum_tokens": 541573,
+            "whole": 34716217.948718
+          },
+          {
+            "instance": "2026-06-10T19:29:21Z",
+            "n": 3,
+            "sum_delta": 0.2339,
+            "sum_tokens": 7837291,
+            "whole": 33507015.818726
+          },
+          {
+            "instance": "2026-06-11T10:29:20Z",
+            "n": 1,
+            "sum_delta": 0.007,
+            "sum_tokens": 83210,
+            "whole": 11887142.857143
+          },
+          {
+            "instance": "2026-06-11T15:29:20Z",
+            "n": 1,
+            "sum_delta": 0.1943,
+            "sum_tokens": 10110981,
+            "whole": 52037987.647967
+          },
+          {
+            "instance": "2026-06-13T07:29:21Z",
+            "n": 4,
+            "sum_delta": 0.2019,
+            "sum_tokens": 5703322,
+            "whole": 28248251.609708
+          },
+          {
+            "instance": "2026-06-13T12:29:20Z",
+            "n": 4,
+            "sum_delta": 0.1227,
+            "sum_tokens": 5063232,
+            "whole": 41265134.474328
+          },
+          {
+            "instance": "2026-06-13T17:29:21Z",
+            "n": 16,
+            "sum_delta": 0.5069,
+            "sum_tokens": 25272893,
+            "whole": 49857749.062932
+          },
+          {
+            "instance": "2026-06-14T08:29:20Z",
+            "n": 1,
+            "sum_delta": 0.0458,
+            "sum_tokens": 1403693,
+            "whole": 30648318.777293
+          },
+          {
+            "instance": "2026-06-14T13:29:21Z",
+            "n": 1,
+            "sum_delta": 0.1713,
+            "sum_tokens": 4250480,
+            "whole": 24813076.474022
+          },
+          {
+            "instance": "2026-06-14T18:29:20Z",
+            "n": 2,
+            "sum_delta": 0.014,
+            "sum_tokens": 4042,
+            "whole": 288714.285714
+          },
+          {
+            "instance": "2026-06-14T23:29:20Z",
+            "n": 1,
+            "sum_delta": 0.0308,
+            "sum_tokens": 403479,
+            "whole": 13099967.532468
+          },
+          {
+            "instance": "2026-06-15T09:29:21Z",
+            "n": 1,
+            "sum_delta": 0.001,
+            "sum_tokens": 2296,
+            "whole": 2296000.0
+          }
+        ],
+        "instances": 124,
+        "long_edges": 0,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 1,
+        "points": 427,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals"
+        ],
+        "scope": "current_instance",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0.001,
+        "sum_tokens": 2296,
+        "sum_tokens_by_model": {
+          "k3.1-pro": 2296
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": null
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": "five_hour_window",
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "5 hours",
+      "normalisation_assumed": false,
+      "pin": "vendor-a/acc-1",
+      "reasons": [
+        "f_below_floor",
+        "too_few_calls"
+      ],
+      "remaining_pct": 99.9,
+      "resets_at": "2026-06-15T09:29:20.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-15T04:29:20.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "f_below_floor",
+      "tokens_io": 2296,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 2296,
+      "unit": null,
+      "used_pct": 0.1,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.954364Z",
+      "aside": false,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 115245371
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": "tokens_total",
+      "calendar_mult": 4.285714285714286,
+      "calls": 641,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 1,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.542,
+      "coverage_tail_tolerance_seconds": 12096.009,
+      "f": 1.0,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "history_delta",
+      "history_points": 63,
+      "instance_points": 63,
+      "interval": {
+        "band_high": 143474230.232558,
+        "band_low": 124538260.465116,
+        "band_source": {
+          "boundary": [
+            124538260.465116,
+            143474230.232558
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 6.514,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 36,
+            "sum_delta": 0.86,
+            "sum_tokens": 115245371
+          }
+        },
+        "consistency": {
+          "ratio": 1.162791,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 115245371.0
+        },
+        "current_instance": "2026-06-20T07:02:10Z",
+        "delta_unexplained": 0.14,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 19,
+          "no_instance": 0,
+          "no_reading": 0,
+          "no_tokens": 7,
+          "outside_log": 0,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 6698390,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 0,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-20T07:02:10Z",
+            "n": 36,
+            "sum_delta": 0.86,
+            "sum_tokens": 115245371,
+            "whole": 134006245.348837
+          }
+        ],
+        "instances": 1,
+        "long_edges": 0,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 36,
+        "points": 63,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 18,
+            "rate": 146830977.35849056,
+            "sum_delta": 0.53,
+            "sum_tokens": 77820418
+          },
+          "ratio": 1.294704,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 18,
+            "rate": 113408948.48484848,
+            "sum_delta": 0.33,
+            "sum_tokens": 37424953
+          },
+          "split_at": "2026-06-13T11:32:08Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.86,
+        "sum_tokens": 115245371,
+        "sum_tokens_by_model": {
+          "MiniMax-M4": 115245371
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 134006245.348837
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "interval",
+      "month_mult": 5.0,
+      "month_quota": 576226855.0,
+      "month_quota_calendar": 493908732.857143,
+      "month_quota_excluded": null,
+      "month_quota_high": 579122467.336685,
+      "month_quota_low": 573360054.72637,
+      "name": "7 days",
+      "normalisation_assumed": true,
+      "pin": "vendor-b/acc-1",
+      "reasons": [
+        "rate_unstable"
+      ],
+      "remaining_pct": 0.0,
+      "resets_at": "2026-06-20T07:02:10.453000Z",
+      "resets_source": "card",
+      "saturated": true,
+      "start": "2026-06-13T07:02:10.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "ok",
+      "tokens_io": 4757399,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 115245371,
+      "unit": null,
+      "used_pct": 100.0,
+      "whole": 115245371.0,
+      "whole_high": 115824493.467337,
+      "whole_io": 4757399.0,
+      "whole_io_high": 4781305.527638,
+      "whole_io_low": 4733730.348259,
+      "whole_low": 114672010.945274,
+      "whole_total": 115245371.0,
+      "whole_total_high": 115824493.467337,
+      "whole_total_low": 114672010.945274
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.954364Z",
+      "aside": false,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 115245371
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 641,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 1,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": null,
+      "coverage_tail_tolerance_seconds": null,
+      "f": 0.0,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "quota_used",
+      "history_points": 11,
+      "instance_points": 0,
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "window_unusable",
+        "boundary_epsilon_seconds": 6.514,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          }
+        },
+        "consistency": {
+          "ratio": null,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "insufficient",
+          "window_method_whole": null
+        },
+        "current_instance": null,
+        "delta_unexplained": 0.0,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 0,
+          "no_instance": 0,
+          "no_reading": 0,
+          "no_tokens": 0,
+          "outside_log": 0,
+          "sliding": 11
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 0,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 0,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": false,
+          "sum_delta_ok": false
+        },
+        "instance_count": 0,
+        "instance_series": [],
+        "instances": 0,
+        "long_edges": 0,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": null,
+        "method": "interval",
+        "model": null,
+        "n": 0,
+        "points": 11,
+        "reasons": [
+          "sliding_window",
+          "sum_delta_low",
+          "too_few_intervals"
+        ],
+        "scope": "all_instances",
+        "sliding": true,
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0,
+        "sum_tokens": 0,
+        "sum_tokens_by_model": {},
+        "suppressed": "window_unusable",
+        "tokens_basis": "tokens_total",
+        "usable": false,
+        "whole": null
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": "five_hour_window",
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "5 hours",
+      "normalisation_assumed": false,
+      "pin": "vendor-b/acc-1",
+      "reasons": [
+        "sliding_window",
+        "f_below_floor",
+        "f_zero"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": "2026-06-15T12:16:11.551000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": null,
+      "start_source": "sliding_window",
+      "status": "sliding_window",
+      "tokens_io": 4757399,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 115245371,
+      "unit": null,
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.954364Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 115245371
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 641,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 1,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.542,
+      "coverage_tail_tolerance_seconds": 60.0,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 2,
+      "instance_points": 0,
+      "interval": null,
+      "limit": 1200.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-b/acc-1",
+      "reasons": [
+        "amount_window",
+        "history_gap"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": null,
+      "resets_source": "unknown",
+      "saturated": false,
+      "start": null,
+      "start_source": "unknown",
+      "status": "amount_window",
+      "tokens_io": 4757399,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 115245371,
+      "unit": "credits",
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:29:48.330778Z",
+      "aside": false,
+      "attribution": {
+        "basis": "key_id",
+        "inferred_share": 0.0,
+        "note": null,
+        "tokens_total_by_pin_source": {
+          "key_id": 5332791619
+        },
+        "tokens_total_share": {
+          "key_id": 1.0
+        }
+      },
+      "basis": "tokens_total",
+      "calendar_mult": 1.0,
+      "calls": 34074,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 17,
+      "calls_non_success": 62,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": 6.834,
+      "coverage_tail_tolerance_seconds": 51840.0,
+      "f": 0.98,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "history_delta",
+      "history_points": 139,
+      "instance_points": 114,
+      "interval": {
+        "band_high": 5455435251.041666,
+        "band_low": 5425896821.875,
+        "band_source": {
+          "boundary": [
+            5425896821.875,
+            5455435251.041666
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 5,
+            "sum_delta": 0.13,
+            "sum_tokens": 881955764
+          },
+          "short": {
+            "n": 59,
+            "sum_delta": 0.83,
+            "sum_tokens": 4341083631
+          }
+        },
+        "consistency": {
+          "ratio": 0.999824,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 5441624101.020409
+        },
+        "current_instance": "2026-06-21T15:38:56Z",
+        "delta_unexplained": 0.01,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 58,
+          "no_instance": 2,
+          "no_reading": 0,
+          "no_tokens": 1,
+          "outside_log": 24,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 1684514199,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 0,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 1,
+        "instance_series": [
+          {
+            "instance": "2026-06-21T15:38:56Z",
+            "n": 64,
+            "sum_delta": 0.96,
+            "sum_tokens": 5223039395,
+            "whole": 5440666036.45833
+          }
+        ],
+        "instances": 2,
+        "long_edges": 5,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 64,
+        "points": 139,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 32,
+            "rate": 4952330110.0,
+            "sum_delta": 0.5,
+            "sum_tokens": 2476165055
+          },
+          "ratio": 1.205789,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 32,
+            "rate": 5971465956.521739,
+            "sum_delta": 0.46,
+            "sum_tokens": 2746874340
+          },
+          "split_at": "2026-06-05T12:11:28Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.96,
+        "sum_tokens": 5223039395,
+        "sum_tokens_by_model": {
+          "deepseek-v4-pro": 6958492,
+          "deepseek-v4.1-flash": 5181047035,
+          "gemini-4-argon": 2485171,
+          "glm-5.3": 26744684,
+          "kimi-k3.1-pro": 5804013
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 5440666036.458333
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "interval",
+      "month_mult": 1.0,
+      "month_quota": 5441624101.020409,
+      "month_quota_calendar": 5441624101.020409,
+      "month_quota_excluded": null,
+      "month_quota_high": 5469529865.641026,
+      "month_quota_low": 5414001643.654822,
+      "name": "Month",
+      "normalisation_assumed": false,
+      "pin": "vendor-d/acc-1",
+      "reasons": [
+        "rate_unstable"
+      ],
+      "remaining_pct": 2.0,
+      "resets_at": "2026-06-21T15:38:56.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-05-22T15:38:56.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "ok",
+      "tokens_io": 226665367,
+      "tokens_non_success_io": 128662,
+      "tokens_non_success_total": 431684,
+      "tokens_total": 5332791619,
+      "unit": null,
+      "used_pct": 98.0,
+      "whole": 5441624101.020409,
+      "whole_high": 5469529865.641026,
+      "whole_io": 231291190.816327,
+      "whole_io_high": 232477299.487179,
+      "whole_io_low": 230117123.857868,
+      "whole_low": 5414001643.654822,
+      "whole_total": 5441624101.020409,
+      "whole_total_high": 5469529865.641026,
+      "whole_total_low": 5414001643.654822
+    },
+    {
+      "as_of": "2026-06-15T07:29:48.330778Z",
+      "aside": false,
+      "attribution": {
+        "basis": "key_id",
+        "inferred_share": 0.0,
+        "note": null,
+        "tokens_total_by_pin_source": {
+          "key_id": 5332791619
+        },
+        "tokens_total_share": {
+          "key_id": 1.0
+        }
+      },
+      "basis": "tokens_total",
+      "calendar_mult": 4.285714285714286,
+      "calls": 13219,
+      "calls_after_as_of": 0,
+      "calls_before_start": 20887,
+      "calls_empty": 16,
+      "calls_non_success": 31,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": 6.834,
+      "coverage_tail_tolerance_seconds": 12096.0,
+      "f": 0.72,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "history_delta",
+      "history_points": 188,
+      "instance_points": 57,
+      "interval": {
+        "band_high": 2790901019.387753,
+        "band_low": 2276722814.285714,
+        "band_source": {
+          "boundary": [
+            2597796914.084507,
+            2615512545.070423
+          ],
+          "instances": [
+            2276722814.285714,
+            2790901019.387753
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 5,
+            "sum_delta": 0.23,
+            "sum_tokens": 689683647
+          },
+          "short": {
+            "n": 28,
+            "sum_delta": 0.48,
+            "sum_tokens": 1161041211
+          }
+        },
+        "consistency": {
+          "ratio": 0.964501,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 2702595391.666667
+        },
+        "current_instance": "2026-06-16T05:00:00Z",
+        "delta_unexplained": 0.0,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 67,
+          "no_instance": 8,
+          "no_reading": 0,
+          "no_tokens": 0,
+          "outside_log": 27,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 757369537,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 86622438,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 3,
+        "instance_series": [
+          {
+            "instance": "2026-06-02T05:00:00Z",
+            "n": 13,
+            "sum_delta": 0.21,
+            "sum_tokens": 478111791,
+            "whole": 2276722814.285714
+          },
+          {
+            "instance": "2026-06-09T05:00:00Z",
+            "n": 47,
+            "sum_delta": 0.98,
+            "sum_tokens": 2735082999,
+            "whole": 2790901019.387753
+          },
+          {
+            "instance": "2026-06-16T05:00:00Z",
+            "n": 33,
+            "sum_delta": 0.71,
+            "sum_tokens": 1850724858,
+            "whole": 2606654729.577464
+          }
+        ],
+        "instances": 5,
+        "long_edges": 8,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 33,
+        "points": 188,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 16,
+            "rate": 2742849702.173913,
+            "sum_delta": 0.46,
+            "sum_tokens": 1261710863
+          },
+          "ratio": 1.16417,
+          "role": "stability",
+          "second": {
+            "n": 17,
+            "rate": 2356055980.0,
+            "sum_delta": 0.25,
+            "sum_tokens": 589013995
+          },
+          "split_at": "2026-06-11T13:50:56Z",
+          "threshold": 0.2,
+          "verdict": "stable"
+        },
+        "sum_delta": 0.71,
+        "sum_tokens": 1850724858,
+        "sum_tokens_by_model": {
+          "deepseek-v4-pro": 6958492,
+          "deepseek-v4.1-flash": 1827866028,
+          "glm-5.3": 15900338
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 2606654729.577465
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "interval",
+      "month_mult": 5.0,
+      "month_quota": 13512976958.333336,
+      "month_quota_calendar": 11582551678.57143,
+      "month_quota_excluded": null,
+      "month_quota_high": 13607473300.6993,
+      "month_quota_low": 13419784013.793106,
+      "name": "7 days",
+      "normalisation_assumed": true,
+      "pin": "vendor-d/acc-1",
+      "reasons": [],
+      "remaining_pct": 28.0,
+      "resets_at": "2026-06-16T05:00:00.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T05:00:00.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "ok",
+      "tokens_io": 104938702,
+      "tokens_non_success_io": 47922,
+      "tokens_non_success_total": 47922,
+      "tokens_total": 1945868682,
+      "unit": null,
+      "used_pct": 72.0,
+      "whole": 2702595391.666667,
+      "whole_high": 2721494660.13986,
+      "whole_io": 145748197.222222,
+      "whole_io_high": 146767415.384615,
+      "whole_io_low": 144743037.241379,
+      "whole_low": 2683956802.758621,
+      "whole_total": 2702595391.666667,
+      "whole_total_high": 2721494660.13986,
+      "whole_total_low": 2683956802.758621
+    },
+    {
+      "as_of": "2026-06-15T07:29:48.330778Z",
+      "aside": false,
+      "attribution": {
+        "basis": "key_id",
+        "inferred_share": 0.0,
+        "note": null,
+        "tokens_total_by_pin_source": {
+          "key_id": 5332791619
+        },
+        "tokens_total_share": {
+          "key_id": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 309,
+      "calls_after_as_of": 0,
+      "calls_before_start": 33830,
+      "calls_empty": 13,
+      "calls_non_success": 1,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": 6.834,
+      "coverage_tail_tolerance_seconds": 360.0,
+      "f": 0.0,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "quota_used",
+      "history_points": 240,
+      "instance_points": 4,
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "window_unusable",
+        "boundary_epsilon_seconds": 6.783,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          }
+        },
+        "consistency": {
+          "ratio": null,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "insufficient",
+          "window_method_whole": null
+        },
+        "current_instance": "2026-06-14T07:11:58Z",
+        "delta_unexplained": 0.01,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 48,
+          "no_instance": 63,
+          "no_reading": 0,
+          "no_tokens": 1,
+          "outside_log": 19,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 162126812,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 47608066,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": false,
+          "sum_delta_ok": false
+        },
+        "instance_count": 23,
+        "instance_series": [
+          {
+            "instance": "2026-05-27T17:15:31Z",
+            "n": 1,
+            "sum_delta": 0.02,
+            "sum_tokens": 39880469,
+            "whole": 1994023450.0
+          },
+          {
+            "instance": "2026-05-29T20:18:47Z",
+            "n": 2,
+            "sum_delta": 0.03,
+            "sum_tokens": 335655,
+            "whole": 11188500.0
+          },
+          {
+            "instance": "2026-06-03T10:40:51Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 6697712,
+            "whole": 669771200.0
+          },
+          {
+            "instance": "2026-06-03T15:47:08Z",
+            "n": 5,
+            "sum_delta": 0.86,
+            "sum_tokens": 73548955,
+            "whole": 85522040.697674
+          },
+          {
+            "instance": "2026-06-03T20:49:33Z",
+            "n": 1,
+            "sum_delta": 0.03,
+            "sum_tokens": 56750824,
+            "whole": 1891694133.333333
+          },
+          {
+            "instance": "2026-06-04T08:39:49Z",
+            "n": 4,
+            "sum_delta": 0.15,
+            "sum_tokens": 262291536,
+            "whole": 1748610240.0
+          },
+          {
+            "instance": "2026-06-04T13:40:02Z",
+            "n": 5,
+            "sum_delta": 0.14,
+            "sum_tokens": 157030602,
+            "whole": 1121647157.142857
+          },
+          {
+            "instance": "2026-06-04T18:40:15Z",
+            "n": 2,
+            "sum_delta": 0.08,
+            "sum_tokens": 135321389,
+            "whole": 1691517362.5
+          },
+          {
+            "instance": "2026-06-04T23:40:19Z",
+            "n": 2,
+            "sum_delta": 0.06,
+            "sum_tokens": 108630053,
+            "whole": 1810500883.333333
+          },
+          {
+            "instance": "2026-06-05T04:40:19Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 13170225,
+            "whole": 1317022500.0
+          },
+          {
+            "instance": "2026-06-05T09:40:23Z",
+            "n": 5,
+            "sum_delta": 0.19,
+            "sum_tokens": 340964179,
+            "whole": 1794548310.526316
+          },
+          {
+            "instance": "2026-06-05T14:40:26Z",
+            "n": 13,
+            "sum_delta": 0.26,
+            "sum_tokens": 355934023,
+            "whole": 1368977011.538461
+          },
+          {
+            "instance": "2026-06-05T19:40:33Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 26549558,
+            "whole": 2654955800.0
+          },
+          {
+            "instance": "2026-06-07T09:49:33Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 27605481,
+            "whole": 2760548100.0
+          },
+          {
+            "instance": "2026-06-09T13:09:49Z",
+            "n": 2,
+            "sum_delta": 0.03,
+            "sum_tokens": 22828982,
+            "whole": 760966066.666667
+          },
+          {
+            "instance": "2026-06-09T18:10:53Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 20258426,
+            "whole": 2025842600.0
+          },
+          {
+            "instance": "2026-06-10T09:37:07Z",
+            "n": 3,
+            "sum_delta": 0.07,
+            "sum_tokens": 75229841,
+            "whole": 1074712014.285714
+          },
+          {
+            "instance": "2026-06-10T19:37:15Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 6895153,
+            "whole": 689515300.0
+          },
+          {
+            "instance": "2026-06-11T11:47:54Z",
+            "n": 1,
+            "sum_delta": 0.05,
+            "sum_tokens": 27959994,
+            "whole": 559199880.0
+          },
+          {
+            "instance": "2026-06-11T16:48:05Z",
+            "n": 1,
+            "sum_delta": 0.04,
+            "sum_tokens": 32621600,
+            "whole": 815540000.0
+          },
+          {
+            "instance": "2026-06-13T08:14:29Z",
+            "n": 2,
+            "sum_delta": 0.05,
+            "sum_tokens": 48125094,
+            "whole": 962501880.0
+          },
+          {
+            "instance": "2026-06-13T13:49:03Z",
+            "n": 15,
+            "sum_delta": 0.18,
+            "sum_tokens": 201434802,
+            "whole": 1119082233.333333
+          },
+          {
+            "instance": "2026-06-13T18:49:09Z",
+            "n": 3,
+            "sum_delta": 0.03,
+            "sum_tokens": 42413340,
+            "whole": 1413778000.0
+          }
+        ],
+        "instances": 46,
+        "long_edges": 0,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": null,
+        "method": "interval",
+        "model": null,
+        "n": 0,
+        "points": 240,
+        "reasons": [
+          "sum_delta_low",
+          "too_few_intervals"
+        ],
+        "scope": "current_instance",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0,
+        "sum_tokens": 0,
+        "sum_tokens_by_model": {},
+        "suppressed": "window_unusable",
+        "tokens_basis": "tokens_total",
+        "usable": false,
+        "whole": null
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": "five_hour_window",
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "5 hours",
+      "normalisation_assumed": false,
+      "pin": "vendor-d/acc-1",
+      "reasons": [
+        "not_read_since_reset",
+        "start_stale",
+        "f_below_floor",
+        "f_zero"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": "2026-06-14T07:11:58.000000Z",
+      "resets_source": "history",
+      "saturated": false,
+      "start": "2026-06-14T02:11:58.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "not_read_since_reset",
+      "tokens_io": 1519092,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 51276968,
+      "unit": null,
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:29:48.311899Z",
+      "aside": false,
+      "attribution": {
+        "basis": "key_id",
+        "inferred_share": 0.0,
+        "note": null,
+        "tokens_total_by_pin_source": {
+          "key_id": 3394199233
+        },
+        "tokens_total_share": {
+          "key_id": 1.0
+        }
+      },
+      "basis": "tokens_total",
+      "calendar_mult": 1.0,
+      "calls": 10322,
+      "calls_after_as_of": 0,
+      "calls_before_start": 11954,
+      "calls_empty": 0,
+      "calls_non_success": 22,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": 6.816,
+      "coverage_tail_tolerance_seconds": 51840.0,
+      "f": 0.39,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "history_delta",
+      "history_points": 136,
+      "instance_points": 30,
+      "interval": {
+        "band_high": 3965585323.913042,
+        "band_low": 3531085362.162162,
+        "band_source": {
+          "boundary": [
+            3531085362.162162,
+            3558581405.405406
+          ],
+          "instances": [
+            3544833383.783783,
+            3965585323.913042
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 8.066,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 80733609
+          },
+          "short": {
+            "n": 16,
+            "sum_delta": 0.36,
+            "sum_tokens": 1230854743
+          }
+        },
+        "consistency": {
+          "ratio": 0.880706,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 4024992084.615385
+        },
+        "current_instance": "2026-07-09T12:09:11Z",
+        "delta_unexplained": 0.0,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 58,
+          "no_instance": 4,
+          "no_reading": 0,
+          "no_tokens": 0,
+          "outside_log": 54,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 1105377176,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 56293594,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 2,
+        "instance_series": [
+          {
+            "instance": "2026-06-09T12:09:11Z",
+            "n": 26,
+            "sum_delta": 0.46,
+            "sum_tokens": 1824169249,
+            "whole": 3965585323.913042
+          },
+          {
+            "instance": "2026-07-09T12:09:11Z",
+            "n": 17,
+            "sum_delta": 0.37,
+            "sum_tokens": 1311588352,
+            "whole": 3544833383.783783
+          }
+        ],
+        "instances": 2,
+        "long_edges": 12,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 17,
+        "points": 136,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 8,
+            "rate": 2672166000.0,
+            "sum_delta": 0.19,
+            "sum_tokens": 507711540
+          },
+          "ratio": 1.671297,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 9,
+            "rate": 4465982288.888889,
+            "sum_delta": 0.18,
+            "sum_tokens": 803876812
+          },
+          "split_at": "2026-06-12T08:30:15Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.37,
+        "sum_tokens": 1311588352,
+        "sum_tokens_by_model": {
+          "deepseek-v4-pro": 13491664,
+          "deepseek-v4.1-flash": 1188794151,
+          "glm-5.3": 109302537
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 3544833383.783784
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "interval",
+      "month_mult": 1.0,
+      "month_quota": 4024992084.615385,
+      "month_quota_calendar": 4024992084.615385,
+      "month_quota_excluded": null,
+      "month_quota_high": 4077264709.090909,
+      "month_quota_low": 3974042817.721519,
+      "name": "Month",
+      "normalisation_assumed": false,
+      "pin": "vendor-d/acc-2",
+      "reasons": [
+        "rate_unstable"
+      ],
+      "remaining_pct": 61.0,
+      "resets_at": "2026-07-09T12:09:11.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T12:09:11.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "ok",
+      "tokens_io": 68066266,
+      "tokens_non_success_io": 8735,
+      "tokens_non_success_total": 8735,
+      "tokens_total": 1569746913,
+      "unit": null,
+      "used_pct": 39.0,
+      "whole": 4024992084.615385,
+      "whole_high": 4077264709.090909,
+      "whole_io": 174528887.179487,
+      "whole_io_high": 176795496.103896,
+      "whole_io_low": 172319660.759494,
+      "whole_low": 3974042817.721519,
+      "whole_total": 4024992084.615385,
+      "whole_total_high": 4077264709.090909,
+      "whole_total_low": 3974042817.721519
+    },
+    {
+      "as_of": "2026-06-15T07:29:48.311899Z",
+      "aside": false,
+      "attribution": {
+        "basis": "key_id",
+        "inferred_share": 0.0,
+        "note": null,
+        "tokens_total_by_pin_source": {
+          "key_id": 3394199233
+        },
+        "tokens_total_share": {
+          "key_id": 1.0
+        }
+      },
+      "basis": "tokens_total",
+      "calendar_mult": 4.285714285714286,
+      "calls": 10323,
+      "calls_after_as_of": 0,
+      "calls_before_start": 11952,
+      "calls_empty": 0,
+      "calls_non_success": 23,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": 6.816,
+      "coverage_tail_tolerance_seconds": 12096.0,
+      "f": 0.79,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "history_delta",
+      "history_points": 193,
+      "instance_points": 41,
+      "interval": {
+        "band_high": 3194330083.333333,
+        "band_low": 367194479.166667,
+        "band_source": {
+          "boundary": [
+            1846785738.461538,
+            1861431946.153846
+          ],
+          "instances": [
+            367194479.166667,
+            3194330083.333333
+          ],
+          "used": "union"
+        },
+        "band_withdrawn": null,
+        "boundary_epsilon_seconds": 8.066,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 2,
+            "sum_delta": 0.02,
+            "sum_tokens": 85376744
+          },
+          "short": {
+            "n": 23,
+            "sum_delta": 0.76,
+            "sum_tokens": 1360828153
+          }
+        },
+        "consistency": {
+          "ratio": 0.932941,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "agree",
+          "window_method_whole": 1987379726.582278
+        },
+        "current_instance": "2026-06-16T05:00:00Z",
+        "delta_unexplained": 0.01,
+        "dropped": {
+          "cap_cut": 0,
+          "cap_rise": 0,
+          "flat": 77,
+          "no_instance": 8,
+          "no_reading": 0,
+          "no_tokens": 1,
+          "outside_log": 72,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 640007053,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 47238236,
+        "gates": {
+          "boundary_ok": true,
+          "interval_count_ok": true,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 4,
+        "instance_series": [
+          {
+            "instance": "2026-05-26T05:00:00Z",
+            "n": 5,
+            "sum_delta": 0.24,
+            "sum_tokens": 88126675,
+            "whole": 367194479.166667
+          },
+          {
+            "instance": "2026-06-02T05:00:00Z",
+            "n": 10,
+            "sum_delta": 0.12,
+            "sum_tokens": 383319610,
+            "whole": 3194330083.333333
+          },
+          {
+            "instance": "2026-06-09T05:00:00Z",
+            "n": 20,
+            "sum_delta": 0.51,
+            "sum_tokens": 1245781125,
+            "whole": 2442708088.235293
+          },
+          {
+            "instance": "2026-06-16T05:00:00Z",
+            "n": 25,
+            "sum_delta": 0.78,
+            "sum_tokens": 1446204897,
+            "whole": 1854108842.307692
+          }
+        ],
+        "instances": 6,
+        "long_edges": 16,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 25,
+        "points": 193,
+        "reasons": [],
+        "scope": "current_instance",
+        "stability": {
+          "first": {
+            "n": 12,
+            "rate": 1521326410.0,
+            "sum_delta": 0.4,
+            "sum_tokens": 608530564
+          },
+          "ratio": 1.449003,
+          "reason": "rate_unstable",
+          "role": "stability",
+          "second": {
+            "n": 13,
+            "rate": 2204406139.4736843,
+            "sum_delta": 0.38,
+            "sum_tokens": 837674333
+          },
+          "split_at": "2026-06-11T13:05:50Z",
+          "threshold": 0.2,
+          "verdict": "conflict"
+        },
+        "sum_delta": 0.78,
+        "sum_tokens": 1446204897,
+        "sum_tokens_by_model": {
+          "deepseek-v4-pro": 13491664,
+          "deepseek-v4.1-flash": 1323410696,
+          "glm-5.3": 109302537
+        },
+        "tokens_basis": "tokens_total",
+        "usable": true,
+        "whole": 1854108842.307692
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "interval",
+      "month_mult": 5.0,
+      "month_quota": 9936898632.91139,
+      "month_quota_calendar": 8517341685.35262,
+      "month_quota_excluded": null,
+      "month_quota_high": 10000190980.89172,
+      "month_quota_low": 9874402415.09434,
+      "name": "7 days",
+      "normalisation_assumed": true,
+      "pin": "vendor-d/acc-2",
+      "reasons": [
+        "rate_unstable"
+      ],
+      "remaining_pct": 21.0,
+      "resets_at": "2026-06-16T05:00:00.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T05:00:00.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "ok",
+      "tokens_io": 68349337,
+      "tokens_non_success_io": 8735,
+      "tokens_non_success_total": 8735,
+      "tokens_total": 1570029984,
+      "unit": null,
+      "used_pct": 79.0,
+      "whole": 1987379726.582278,
+      "whole_high": 2000038196.178344,
+      "whole_io": 86518148.101266,
+      "whole_io_high": 87069219.10828,
+      "whole_io_low": 85974008.805031,
+      "whole_low": 1974880483.018868,
+      "whole_total": 1987379726.582278,
+      "whole_total_high": 2000038196.178344,
+      "whole_total_low": 1974880483.018868
+    },
+    {
+      "as_of": "2026-06-15T07:29:48.311899Z",
+      "aside": false,
+      "attribution": {
+        "basis": "key_id",
+        "inferred_share": 0.0,
+        "note": null,
+        "tokens_total_by_pin_source": {
+          "key_id": 3394199233
+        },
+        "tokens_total_share": {
+          "key_id": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 1419,
+      "calls_after_as_of": 0,
+      "calls_before_start": 20876,
+      "calls_empty": 0,
+      "calls_non_success": 3,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": 6.816,
+      "coverage_tail_tolerance_seconds": 360.0,
+      "f": 0.0,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": "quota_used",
+      "history_points": 240,
+      "instance_points": 5,
+      "interval": {
+        "band_high": null,
+        "band_low": null,
+        "band_source": {
+          "boundary": [
+            null,
+            null
+          ],
+          "instances": [
+            null,
+            null
+          ],
+          "used": "none"
+        },
+        "band_withdrawn": "window_unusable",
+        "boundary_epsilon_seconds": 8.066,
+        "boundary_wide": false,
+        "cap_changed": {
+          "cut": 0,
+          "rise": 0
+        },
+        "cap_events": [],
+        "cap_suspect_cleared": 0,
+        "cap_tokens_uncounted": 0,
+        "classes": {
+          "long": {
+            "n": 0,
+            "sum_delta": 0,
+            "sum_tokens": 0
+          },
+          "short": {
+            "n": 1,
+            "sum_delta": 0.05,
+            "sum_tokens": 113408714
+          }
+        },
+        "consistency": {
+          "ratio": null,
+          "role": "consistency",
+          "threshold": 0.2,
+          "verdict": "insufficient",
+          "window_method_whole": null
+        },
+        "current_instance": "2026-06-14T20:00:40Z",
+        "delta_unexplained": 0.05,
+        "dropped": {
+          "cap_cut": 1,
+          "cap_rise": 0,
+          "flat": 58,
+          "no_instance": 71,
+          "no_reading": 0,
+          "no_tokens": 2,
+          "outside_log": 46,
+          "sliding": 0
+        },
+        "epsilon_source": "median_request_gap",
+        "flat_tokens_carried": 65876930,
+        "flat_tokens_dropped_at_cap_change": 0,
+        "flat_tokens_trailing": 68303365,
+        "gates": {
+          "boundary_ok": false,
+          "interval_count_ok": false,
+          "share_ok": true,
+          "sum_delta_ok": true
+        },
+        "instance_count": 19,
+        "instance_series": [
+          {
+            "instance": "2026-05-23T15:08:34Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 12720046,
+            "whole": 1272004600.0
+          },
+          {
+            "instance": "2026-05-24T12:39:24Z",
+            "n": 1,
+            "sum_delta": 0.09,
+            "sum_tokens": 2642360,
+            "whole": 29359555.555556
+          },
+          {
+            "instance": "2026-05-30T17:03:09Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 18271781,
+            "whole": 1827178100.0
+          },
+          {
+            "instance": "2026-06-01T10:28:41Z",
+            "n": 1,
+            "sum_delta": 0.02,
+            "sum_tokens": 11233097,
+            "whole": 561654850.0
+          },
+          {
+            "instance": "2026-06-03T10:40:51Z",
+            "n": 5,
+            "sum_delta": 0.53,
+            "sum_tokens": 48393944,
+            "whole": 91309328.301887
+          },
+          {
+            "instance": "2026-06-03T15:41:36Z",
+            "n": 3,
+            "sum_delta": 0.05,
+            "sum_tokens": 71578679,
+            "whole": 1431573580.0
+          },
+          {
+            "instance": "2026-06-03T20:41:41Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 6590225,
+            "whole": 659022500.0
+          },
+          {
+            "instance": "2026-06-05T12:35:00Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 8878540,
+            "whole": 887854000.0
+          },
+          {
+            "instance": "2026-06-06T23:05:47Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 16747685,
+            "whole": 1674768500.0
+          },
+          {
+            "instance": "2026-06-07T04:05:47Z",
+            "n": 2,
+            "sum_delta": 0.04,
+            "sum_tokens": 71586318,
+            "whole": 1789657950.0
+          },
+          {
+            "instance": "2026-06-07T09:06:05Z",
+            "n": 2,
+            "sum_delta": 0.05,
+            "sum_tokens": 148677203,
+            "whole": 2973544060.0
+          },
+          {
+            "instance": "2026-06-10T08:04:33Z",
+            "n": 1,
+            "sum_delta": 0.07,
+            "sum_tokens": 91501920,
+            "whole": 1307170285.714286
+          },
+          {
+            "instance": "2026-06-10T13:04:33Z",
+            "n": 5,
+            "sum_delta": 0.08,
+            "sum_tokens": 145523720,
+            "whole": 1819046500.0
+          },
+          {
+            "instance": "2026-06-10T18:04:54Z",
+            "n": 4,
+            "sum_delta": 0.18,
+            "sum_tokens": 58457861,
+            "whole": 324765894.444444
+          },
+          {
+            "instance": "2026-06-12T09:33:21Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 17988468,
+            "whole": 1798846800.0
+          },
+          {
+            "instance": "2026-06-12T15:03:57Z",
+            "n": 2,
+            "sum_delta": 0.02,
+            "sum_tokens": 14044025,
+            "whole": 702201250.0
+          },
+          {
+            "instance": "2026-06-14T08:03:17Z",
+            "n": 1,
+            "sum_delta": 0.01,
+            "sum_tokens": 24740145,
+            "whole": 2474014500.0
+          },
+          {
+            "instance": "2026-06-14T13:03:27Z",
+            "n": 2,
+            "sum_delta": 0.49,
+            "sum_tokens": 110931944,
+            "whole": 226391722.44898
+          },
+          {
+            "instance": "2026-06-14T20:00:40Z",
+            "n": 1,
+            "sum_delta": 0.05,
+            "sum_tokens": 113408714,
+            "whole": 2268174280.0
+          }
+        ],
+        "instances": 52,
+        "long_edges": 0,
+        "long_included": true,
+        "max_interval_used": 21600,
+        "median_dominant_share": 1.0,
+        "method": "interval",
+        "model": null,
+        "n": 1,
+        "points": 240,
+        "reasons": [
+          "too_few_intervals"
+        ],
+        "scope": "current_instance",
+        "stability": {
+          "first": null,
+          "ratio": null,
+          "role": "stability",
+          "second": null,
+          "split_at": null,
+          "threshold": 0.2,
+          "verdict": "insufficient"
+        },
+        "sum_delta": 0.05,
+        "sum_tokens": 113408714,
+        "sum_tokens_by_model": {
+          "deepseek-v4.1-flash": 113408714
+        },
+        "suppressed": "window_unusable",
+        "tokens_basis": "tokens_total",
+        "usable": false,
+        "whole": null
+      },
+      "limit": null,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": "five_hour_window",
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "5 hours",
+      "normalisation_assumed": false,
+      "pin": "vendor-d/acc-2",
+      "reasons": [
+        "not_read_since_reset",
+        "start_stale",
+        "f_below_floor",
+        "f_zero"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": "2026-06-14T20:00:40.000000Z",
+      "resets_source": "history",
+      "saturated": false,
+      "start": "2026-06-14T15:00:40.000000Z",
+      "start_source": "vendor_deduced",
+      "status": "not_read_since_reset",
+      "tokens_io": 7734068,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 193027496,
+      "unit": null,
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.825290Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 7003271
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 184,
+      "calls_after_as_of": 0,
+      "calls_before_start": 17,
+      "calls_empty": 0,
+      "calls_non_success": 40,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.671,
+      "coverage_tail_tolerance_seconds": 53567.98,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 8,
+      "instance_points": 3,
+      "interval": null,
+      "limit": 500.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-1",
+      "reasons": [
+        "amount_window"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": "2026-07-10T20:59:59.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T21:00:00.000000Z",
+      "start_source": "vendor_observed",
+      "status": "amount_window",
+      "tokens_io": 1459030,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 5302215,
+      "unit": "credits",
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.825290Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 7003271
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 201,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 40,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.671,
+      "coverage_tail_tolerance_seconds": 60.0,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 2,
+      "instance_points": 0,
+      "interval": null,
+      "limit": 2500.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Extra credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-1",
+      "reasons": [
+        "amount_window",
+        "history_gap"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": null,
+      "resets_source": "unknown",
+      "saturated": false,
+      "start": null,
+      "start_source": "unknown",
+      "status": "amount_window",
+      "tokens_io": 1819108,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 7003271,
+      "unit": "credits",
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.825290Z",
+      "aside": false,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 7003271
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 184,
+      "calls_after_as_of": 0,
+      "calls_before_start": 17,
+      "calls_empty": 0,
+      "calls_non_success": 40,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.671,
+      "coverage_tail_tolerance_seconds": 53567.98,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 6,
+      "instance_points": 2,
+      "interval": null,
+      "limit": 3000.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Total credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-1",
+      "reasons": [
+        "amount_window"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": "2026-07-10T20:59:59.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T21:00:00.000000Z",
+      "start_source": "vendor_observed",
+      "status": "amount_window",
+      "tokens_io": 1459030,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 5302215,
+      "unit": "credits",
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.846342Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 405388459
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 10,
+      "calls_after_as_of": 0,
+      "calls_before_start": 2475,
+      "calls_empty": 0,
+      "calls_non_success": 0,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.65,
+      "coverage_tail_tolerance_seconds": 53567.98,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 89,
+      "instance_points": 3,
+      "interval": null,
+      "limit": 500.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-2",
+      "reasons": [
+        "amount_window",
+        "too_few_calls"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": "2026-07-10T20:59:59.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T21:00:00.000000Z",
+      "start_source": "vendor_observed",
+      "status": "amount_window",
+      "tokens_io": 380404,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 1865177,
+      "unit": "credits",
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.846342Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 405388459
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 2485,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 0,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.65,
+      "coverage_tail_tolerance_seconds": 60.0,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 43,
+      "instance_points": 0,
+      "interval": null,
+      "limit": 1200.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Extra credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-2",
+      "reasons": [
+        "amount_window",
+        "history_gap"
+      ],
+      "remaining_pct": 83.10916670833333,
+      "resets_at": null,
+      "resets_source": "unknown",
+      "saturated": false,
+      "start": null,
+      "start_source": "unknown",
+      "status": "amount_window",
+      "tokens_io": 10839874,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 405388459,
+      "unit": "credits",
+      "used_pct": 16.890833291666667,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.846342Z",
+      "aside": false,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 405388459
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 10,
+      "calls_after_as_of": 0,
+      "calls_before_start": 2475,
+      "calls_empty": 0,
+      "calls_non_success": 0,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.65,
+      "coverage_tail_tolerance_seconds": 53567.98,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 127,
+      "instance_points": 14,
+      "interval": null,
+      "limit": 1700.0,
+      "magpie_holds_tokens": 2328838.0,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Total credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-2",
+      "reasons": [
+        "amount_window",
+        "too_few_calls"
+      ],
+      "remaining_pct": 88.07705885294118,
+      "resets_at": "2026-07-10T20:59:59.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T21:00:00.000000Z",
+      "start_source": "vendor_observed",
+      "status": "amount_window",
+      "tokens_io": 380404,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 1865177,
+      "unit": "credits",
+      "used_pct": 11.922941147058824,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.846109Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 856861120
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 2315,
+      "calls_after_as_of": 62,
+      "calls_before_start": 3062,
+      "calls_empty": 0,
+      "calls_non_success": 15,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.65,
+      "coverage_tail_tolerance_seconds": 53567.98,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 53,
+      "instance_points": 3,
+      "interval": null,
+      "limit": 500.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-3",
+      "reasons": [
+        "amount_window"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": "2026-07-10T20:59:59.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T21:00:00.000000Z",
+      "start_source": "vendor_observed",
+      "status": "amount_window",
+      "tokens_io": 16750290,
+      "tokens_non_success_io": 28702,
+      "tokens_non_success_total": 28702,
+      "tokens_total": 339816737,
+      "unit": "credits",
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.846109Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 856861120
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 5377,
+      "calls_after_as_of": 62,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 15,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.65,
+      "coverage_tail_tolerance_seconds": 60.0,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 221,
+      "instance_points": 0,
+      "interval": null,
+      "limit": 2600.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Extra credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-3",
+      "reasons": [
+        "amount_window",
+        "history_gap"
+      ],
+      "remaining_pct": 34.21538467461539,
+      "resets_at": null,
+      "resets_source": "unknown",
+      "saturated": false,
+      "start": null,
+      "start_source": "unknown",
+      "status": "amount_window",
+      "tokens_io": 36985805,
+      "tokens_non_success_io": 28702,
+      "tokens_non_success_total": 28702,
+      "tokens_total": 841569042,
+      "unit": "credits",
+      "used_pct": 65.7846153253846,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.846109Z",
+      "aside": false,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 856861120
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 2315,
+      "calls_after_as_of": 62,
+      "calls_before_start": 3062,
+      "calls_empty": 0,
+      "calls_non_success": 15,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.65,
+      "coverage_tail_tolerance_seconds": 53567.98,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 264,
+      "instance_points": 137,
+      "interval": null,
+      "limit": 3100.0,
+      "magpie_holds_tokens": 22197706.0,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Total credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-3",
+      "reasons": [
+        "amount_window"
+      ],
+      "remaining_pct": 44.82580650129032,
+      "resets_at": "2026-07-10T20:59:59.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T21:00:00.000000Z",
+      "start_source": "vendor_observed",
+      "status": "amount_window",
+      "tokens_io": 16750290,
+      "tokens_non_success_io": 28702,
+      "tokens_non_success_total": 28702,
+      "tokens_total": 339816737,
+      "unit": "credits",
+      "used_pct": 55.17419349870968,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.951285Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 10150582
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 280,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 0,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.545,
+      "coverage_tail_tolerance_seconds": 53567.98,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 5,
+      "instance_points": 3,
+      "interval": null,
+      "limit": 500.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-4",
+      "reasons": [
+        "amount_window"
+      ],
+      "remaining_pct": 100.0,
+      "resets_at": "2026-07-10T20:59:59.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T21:00:00.000000Z",
+      "start_source": "vendor_observed",
+      "status": "amount_window",
+      "tokens_io": 2632100,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 10150582,
+      "unit": "credits",
+      "used_pct": 0.0,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.951285Z",
+      "aside": true,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 10150582
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 280,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 0,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.545,
+      "coverage_tail_tolerance_seconds": 60.0,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 156,
+      "instance_points": 0,
+      "interval": null,
+      "limit": 2500.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Extra credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-4",
+      "reasons": [
+        "amount_window",
+        "history_gap"
+      ],
+      "remaining_pct": 83.224400008,
+      "resets_at": null,
+      "resets_source": "unknown",
+      "saturated": false,
+      "start": null,
+      "start_source": "unknown",
+      "status": "amount_window",
+      "tokens_io": 2632100,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 10150582,
+      "unit": "credits",
+      "used_pct": 16.775599992,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    },
+    {
+      "as_of": "2026-06-15T07:16:11.951285Z",
+      "aside": false,
+      "attribution": {
+        "basis": "label",
+        "inferred_share": 1.0,
+        "note": "this account's tokens are attached by inference, not by key id: label 100.00% of tokens",
+        "tokens_total_by_pin_source": {
+          "label": 10150582
+        },
+        "tokens_total_share": {
+          "label": 1.0
+        }
+      },
+      "basis": null,
+      "calendar_mult": null,
+      "calls": 280,
+      "calls_after_as_of": 0,
+      "calls_before_start": 0,
+      "calls_empty": 0,
+      "calls_non_success": 0,
+      "card_join": "exact",
+      "coverage_gap_seconds": null,
+      "coverage_tail_gap_seconds": -809.545,
+      "coverage_tail_tolerance_seconds": 53567.98,
+      "f": null,
+      "f_card": null,
+      "f_hist": null,
+      "f_source": null,
+      "history_points": 144,
+      "instance_points": 142,
+      "interval": null,
+      "limit": 3000.0,
+      "magpie_holds_tokens": null,
+      "method": "window",
+      "month_mult": null,
+      "month_quota": null,
+      "month_quota_calendar": null,
+      "month_quota_excluded": null,
+      "month_quota_high": null,
+      "month_quota_low": null,
+      "name": "Total credits",
+      "normalisation_assumed": false,
+      "pin": "vendor-e/acc-4",
+      "reasons": [
+        "amount_window"
+      ],
+      "remaining_pct": 86.02033334000001,
+      "resets_at": "2026-07-10T20:59:59.000000Z",
+      "resets_source": "card",
+      "saturated": false,
+      "start": "2026-06-09T21:00:00.000000Z",
+      "start_source": "vendor_observed",
+      "status": "amount_window",
+      "tokens_io": 2632100,
+      "tokens_non_success_io": 0,
+      "tokens_non_success_total": 0,
+      "tokens_total": 10150582,
+      "unit": "credits",
+      "used_pct": 13.97966666,
+      "whole": null,
+      "whole_high": null,
+      "whole_io": null,
+      "whole_io_high": null,
+      "whole_io_low": null,
+      "whole_low": null,
+      "whole_total": null,
+      "whole_total_high": null,
+      "whole_total_low": null
+    }
+  ]
+}
