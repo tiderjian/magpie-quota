@@ -13,8 +13,11 @@
 //   `limit`, `unit`, `resets_at`, `aside`, `magpie_holds`). A prose field a
 //   future magpie adds cannot leak into a report by default.
 //
-// Accounts are aliased `provider/acc-N` (stable for one account set), so the
-// report, the page and any log line never carry a real key label.
+// Accounts are aliased `provider/acc-N`. A-28 / D-73 makes the mapping stable
+// across account-set changes: the collector passes the persisted pin -> alias
+// map (from `account_aliases`) into `Aliaser`; only the pre-A-28 seeding path
+// and snapshot tests without a store still fall back to sorting the live list.
+// The report, the page and any log line never carry a real key label.
 
 import { parseTs, fmtTs, pyRound } from './time.js';
 import { dataSinceText } from './epoch.js';
@@ -46,10 +49,13 @@ export const START_SOURCES = ['vendor_observed', 'vendor_deduced', 'derived_from
   'sliding_window'];
 
 export class Aliaser {
-  constructor(accounts) {
+  constructor(accounts, { aliases = null } = {}) {
     this.alias = new Map();
     this.accountByPin = new Map();
     this.byLabel = new Map();
+    const mapping = aliases instanceof Map
+      ? aliases
+      : (aliases && typeof aliases === 'object' ? new Map(Object.entries(aliases)) : null);
     const ordered = [...accounts].sort((a, b) => {
       const pa = String(a.provider ?? '');
       const pb = String(b.provider ?? '');
@@ -59,13 +65,28 @@ export class Aliaser {
       return ia < ib ? -1 : ia > ib ? 1 : 0;
     });
     const counters = new Map();
+    if (mapping) {
+      // A-28: a pin the map somehow misses still gets an unused number rather
+      // than colliding with a persisted alias.
+      for (const al of mapping.values()) {
+        const m = /^(.*)\/acc-(\d+)$/.exec(String(al ?? ''));
+        if (!m) continue;
+        const n = Number(m[2]);
+        if (n > (counters.get(m[1]) || 0)) counters.set(m[1], n);
+      }
+    }
     for (const a of ordered) {
       const pin = a.pin;
       if (!pin) continue;
       const prov = String(a.provider ?? '');
-      const n = (counters.get(prov) || 0) + 1;
-      counters.set(prov, n);
-      const alias = `${prov}/acc-${n}`;
+      let alias;
+      if (mapping && mapping.has(pin)) {
+        alias = mapping.get(pin);
+      } else {
+        const n = (counters.get(prov) || 0) + 1;
+        counters.set(prov, n);
+        alias = `${prov}/acc-${n}`;
+      }
       this.alias.set(pin, alias);
       this.accountByPin.set(pin, a);
       const label = a.label;
@@ -527,8 +548,8 @@ function countBy(rows, key) {
 }
 
 /** Raw `/magpie/accounts` entries -> the aliased accounts the store keeps. */
-export function aliasAccounts(accountsRaw) {
-  const aliaser = new Aliaser(accountsRaw);
+export function aliasAccounts(accountsRaw, aliasMap = null) {
+  const aliaser = new Aliaser(accountsRaw, aliasMap ? { aliases: aliasMap } : {});
   return accountsRaw.map((a) => ({
     pin: aliaser.alias.get(a.pin),
     provider: a.provider ?? null,

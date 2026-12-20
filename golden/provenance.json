@@ -9,7 +9,7 @@
   },
   "plugin": {
     "repo": "magpie-quota (this repository)",
-    "version": "1.4.2",
+    "version": "1.4.4",
     "commit": "public-export",
     "spec_commit": "public-export"
   },

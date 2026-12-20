@@ -1,6 +1,6 @@
 {
   "name": "magpie-quota",
-  "version": "1.4.2",
+  "version": "1.4.4",
   "description": "Magpie subscription quota: token volume per account, window and model, estimated from quota edges (ADR-0002). A page plus a local read-only service; no magpie source changes.",
   "type": "module",
   "main": "./src/host.mjs",
@@ -44,6 +44,7 @@
     "data",
     "docs",
     "README.md",
+    "tools/reset-alias.mjs",
     "package.json"
   ],
   "devDependencies": {

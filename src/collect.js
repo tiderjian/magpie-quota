@@ -17,7 +17,7 @@
 // `/magpie/*`, and no key is stored — it is held in memory for the process.
 
 import { Client, FetchError, scrubBase } from './fetch.js';
-import { pruneBounds } from './store.js';
+import { RETENTION_RULE, RETENTION_SECONDS, appendEventRecord, retentionHorizon } from './store.js';
 import { RetryBackoff } from './backoff.js';
 import { Aliaser, aliasAccounts, attribute, projectRow, scrubQuotaWindow } from './snapshot.js';
 import { addSeconds, ceilMinute, floorMinute, fmtMinuteAt, fmtTs, offsetFromTs,
@@ -51,7 +51,12 @@ export class Collector {
     // `total` and the rows in the store describe the same era and still
     // reconcile (C5). `null` = no epoch (the snapshot converter's reference
     // path, and the golden harness).
-    dataSinceUs = null } = {}) {
+    dataSinceUs = null,
+    // A-27 / D-72: the instant the 30-day retention pass judges by. `null` =
+    // this cycle's own clock (`ended_us`). Offline / golden replays pass the
+    // snapshot's as_of so a fixture is judged in its own time — the wall clock
+    // would delete a fixture's history.
+    clock = null } = {}) {
     this.base = String(base || '').replace(/\/+$/, '');
     this.days = Math.min(Number(days) || 45, 45);
     this.store = store;
@@ -112,6 +117,11 @@ export class Collector {
     // A-11: the floor every requested window is clamped up to.
     this.dataSinceUs = dataSinceUs === null || dataSinceUs === undefined
       ? null : Number(dataSinceUs);
+    this.clock = clock;
+    // A-29 / D-74: the one `now` of a running cycle. `usagePeriod`, the window
+    // certification and A-27 retention all read this same instant; `null` when
+    // called outside a cycle (each read then uses its own clock as before).
+    this._cycleNowUs = null;
   }
 
   /**
@@ -134,10 +144,75 @@ export class Collector {
   async refreshAccounts() {
     const d = await this.client.accounts();
     const raw = d.data || [];
-    this.aliaser = new Aliaser(raw);
-    const now = Date.now() * 1000;
-    this.store.setAccounts(aliasAccounts(raw).map((a) => ({ ...a, updated_us: now })));
+    const now = this.nowUs();
+    if (this.store && typeof this.store.syncAccountAliases === 'function') {
+      // A-28 / D-73: allocate from the persisted pin -> alias mapping, not by
+      // sorting the live list. The mapping is seeded once with that same sort
+      // rule, then never renumbers.
+      const info = this.store.syncAccountAliases(raw, { nowUs: now });
+      this.aliaser = new Aliaser(raw, { aliases: info.map });
+      this.store.setAccounts(aliasAccounts(raw, info.map).map((a) => ({ ...a, updated_us: now })));
+      if (info.changed) this.emitAccountsChanged(info, now);
+    } else {
+      this.aliaser = new Aliaser(raw);
+      this.store.setAccounts(aliasAccounts(raw).map((a) => ({ ...a, updated_us: now })));
+    }
     return raw.length;
+  }
+
+  /**
+   * A-28 / D-73: append one `accounts_changed` event when the active account
+   * set changes (new or disappeared). Provider + alias list only: the raw pin
+   * stays in `account_aliases` and must never reach this line.
+   */
+  emitAccountsChanged(info, nowUs) {
+    const byProvider = info.by_provider || [];
+    const providers = byProvider.map((p) => p.provider);
+    const rec = {
+      t: fmtTs(nowUs),
+      event: 'accounts_changed',
+      // `provider` mirrors the single-provider case (the common one) and stays
+      // null for a multi-provider change; `providers` / `by_provider` always
+      // carry the complete alias lists. Never a raw pin.
+      provider: providers.length === 1 ? providers[0] : null,
+      providers,
+      aliases: info.active || [],
+      by_provider: byProvider,
+      added: info.added || [],
+      removed: info.removed || [],
+    };
+    this.appendEvent(rec);
+    this.log(`accounts changed: +${rec.added.length} -${rec.removed.length}`
+      + `${rec.providers.length ? ` (${rec.providers.join(', ')})` : ''}`);
+  }
+
+  /**
+   * A-29 / D-74: the one clock reading for the current cycle, in microseconds.
+   *
+   * Inside `cycle()` this is the captured cycle instant (also the A-27
+   * retention `now`). Outside a cycle it falls back to the injected replay
+   * clock, else the wall clock.
+   */
+  nowUs() {
+    if (this._cycleNowUs !== null && this._cycleNowUs !== undefined) {
+      return Number(this._cycleNowUs);
+    }
+    return this.retentionNowUs(Date.now() * 1000);
+  }
+
+  /**
+   * A-29 / D-74: the lower bound of the sliding collection window.
+   *
+   *   max(dataSince, floorMinute(now - 30 * 86400 s))
+   *
+   * When `now - 30d` is at or before `dataSince` this is the epoch (then
+   * `usagePeriod` floors it to the minute as A-11 always did), so that path is
+   * bit-identical to the old 45-day bound clamped by the epoch.
+   */
+  windowStartUs(nowUs) {
+    const floor = floorMinute(Number(nowUs) - RETENTION_SECONDS * 1e6);
+    if (this.dataSinceUs === null || this.dataSinceUs === undefined) return floor;
+    return Math.max(Number(this.dataSinceUs), floor);
   }
 
   async refreshRoot() {
@@ -423,10 +498,12 @@ export class Collector {
    * echo it checks is the echo of the real request.
    */
   usagePeriod({ from: fromUs = null, to: toUs = null } = {}) {
-    const nowUs = Date.now() * 1000;
-    const days = this.days;
+    const nowUs = this.nowUs();
+    // A-29 / D-74: the sliding window is 30 days, floored to the minute, and
+    // still never earlier than the data epoch. `now` is the cycle's one clock,
+    // the same instant A-27 retention judges by.
     const intended = fromUs === null || fromUs === undefined
-      ? floorMinute(nowUs - days * DAY_US) : fromUs;
+      ? this.windowStartUs(nowUs) : fromUs;
     const to = toUs === null || toUs === undefined ? ceilMinute(nowUs) : toUs;
     // A-11: never ask for rows from before the epoch (see `eraStart`). A future
     // epoch ("not started yet") would otherwise ask for a period that runs
@@ -519,7 +596,7 @@ export class Collector {
    * store is written *here* (the counts are read back from it).
    */
   async offsetWindow({ budget: armed = null } = {}) {
-    const nowUs = Date.now() * 1000;
+    const nowUs = this.nowUs();
     const win = this.usagePeriod();
     // Two ends, because they answer two questions (D-42):
     //   * `pullTo` is where the *reading* stops — the current minute, so the
@@ -845,47 +922,6 @@ export class Collector {
         at_us: nowUs, kind: plan.kind,
       });
     }
-    if (stats.complete) {
-      // the certified window is the horizon now; rows older than a day before it
-      // can never be counted by a future window (the window only slides forward)
-      //
-      // B-4 (v0.5.3, A-11 / D-49 #3): **but never below the data epoch.** With
-      // the window anchored at the epoch this horizon is `epoch - 24 h`, which is
-      // not a retention of ancient history — it is the deletion of the whole
-      // pre-epoch record (99,592 of 108,373 rows on the real host).
-      //
-      // v0.5.6 (D-55) fixes the contract, not the behaviour: `horizon_applied` is
-      // `max(wanted, epoch)` and `clamped` says whether the epoch lifted it; and
-      // whenever an epoch exists pruning is **disabled** (D-54 keeps the era too,
-      // not only the pre-epoch rows), so `removed` is 0 in all three states —
-      // `wanted` below, at, or above the epoch. The three cases are pinned in
-      // `tests/epoch_boundary.test.js`. Without an epoch the same call deletes and
-      // reports the real count, so the guard is a switch and not a removed rule.
-      const horizon = addSeconds(cert.from_us, -86400);
-      const bounds = pruneBounds(horizon, this.dataSinceUs);
-      const removed = this.store.pruneRows(horizon, { keepBeforeUs: this.dataSinceUs });
-      this.store.setRetention({
-        at: fmtTs(nowUs),
-        window_from: fmtTs(cert.from_us),
-        horizon_wanted: bounds ? fmtTs(bounds.wanted_us) : null,
-        horizon_applied: bounds ? fmtTs(bounds.applied_us) : null,
-        lower_bound: bounds ? fmtTs(bounds.lower_us) : null,
-        clamped: Boolean(bounds && bounds.clamped),
-        pruning_disabled: Boolean(bounds && bounds.pruning_disabled),
-        removed,
-        epoch: this.dataSinceUs === null || this.dataSinceUs === undefined
-          ? null : fmtTs(this.dataSinceUs),
-        kept_before_epoch: this.store.rowsBeforeEpoch
-          ? this.store.rowsBeforeEpoch(this.dataSinceUs) : null,
-        rule: this.dataSinceUs === null || this.dataSinceUs === undefined
-          ? 'certified window start - 24 h'
-          : 'certified window start - 24 h, and no pruning at all while an epoch is in force '
-            + '(A-11/D-49 #3, D-54/D-55)',
-      });
-      if (removed > 0) {
-        this.log(`retention removed ${removed} rows older than ${fmtTs(bounds.applied_us)}`);
-      }
-    }
     const tz = win.tz;
     const out = {
       ...stats,
@@ -939,6 +975,19 @@ export class Collector {
     const started = Date.now() * 1000;
     const summary = { started_us: started, accounts: 0, cards: 0, samples: 0,
       history: 0, usage: null, errors: [] };
+    // A-29 / D-74: capture the cycle's `now` once. The sliding window lower
+    // bound (usagePeriod) and A-27 retention both use this same instant; an
+    // injected `clock` replaces it for offline / golden replays.
+    const cycleNowUs = this.retentionNowUs(started);
+    this._cycleNowUs = cycleNowUs;
+    try {
+      return await this._cycleBody(summary, started, cycleNowUs, { kept, pagination });
+    } finally {
+      this._cycleNowUs = null;
+    }
+  }
+
+  async _cycleBody(summary, started, cycleNowUs, { kept = true, pagination = this.pagination } = {}) {
     let fatal = null;
     await this.refreshRoot();
     try {
@@ -980,6 +1029,15 @@ export class Collector {
       summary.errors.push(`usage: ${e.message}`);
     }
     summary.ended_us = Date.now() * 1000;
+    // A-27 / D-72: 30-day retention runs once per cycle, no switch. `now` is
+    // this cycle's own clock (or the injected replay clock) — the same instant
+    // the A-29 window lower bound used; an error is recorded on the cycle
+    // rather than swallowed, so a failed delete cannot look like a clean run.
+    try {
+      summary.retention = this.pruneExpired(cycleNowUs);
+    } catch (e) {
+      summary.errors.push(`retention: ${e.message}`);
+    }
     // D-42(c): a pull that stopped with work left over is *not* a finished
     // cycle. Its rows are in the store and the next cycle continues, but the run
     // log says `ok = 0` and names the reason instead of pretending.
@@ -1034,7 +1092,7 @@ export class Collector {
     // before any pull) the old derivation stands.
     const cert = this.lastWindow;
     const nowWin = cert ? cert.to_us : nowUs;
-    let lo = nowWin - this.days * DAY_US;
+    let lo = nowWin - RETENTION_SECONDS * 1e6;
     if (cert) lo = Math.max(lo, cert.from_us);
     if (starts.length) lo = Math.max(lo, Math.min(...starts) - 15 * 60 * 1e6);
     if (cert) lo = Math.max(lo, cert.from_us);
@@ -1047,5 +1105,93 @@ export class Collector {
     if (tz.offset !== null) out.tz = tzLabel(tz.offset);
     if (this.lastPeriod) out.period = this.lastPeriod;
     return out;
+  }
+
+  /**
+   * A-27 / D-72: the instant the retention pass uses.
+   *
+   * Default = the cycle's own end timestamp (the collection clock, `ended_us`).
+   * An injected `clock` (function or microseconds) is the offline / golden
+   * escape hatch: the replay judges a snapshot by its own as_of.
+   */
+  retentionNowUs(cycleEndedUs) {
+    if (this.clock === null || this.clock === undefined) return Number(cycleEndedUs);
+    const value = typeof this.clock === 'function' ? this.clock() : this.clock;
+    return Number(value);
+  }
+
+  /**
+   * A-27 / D-72: delete collection rows older than `now - 30 days`, record
+   * `retention` (read back by `/health.retention`) and, when rows really went,
+   * append one `retention_prune` event to `events.jsonl`.
+   *
+   * Only the four time-series tables are pruned (`Store.pruneBefore`);
+   * `accounts`, `quota_cards` and `meta` are untouched, and neither the epoch
+   * columns nor `dataSince` change.
+   */
+  pruneExpired(nowUs) {
+    const h = retentionHorizon(nowUs);
+    const zero = {
+      removed: 0, usage_rows: 0, quota_samples: 0, credit_samples: 0, runs: 0,
+    };
+    if (h === null) {
+      const rec = {
+        rule: RETENTION_RULE, horizon: null, removed: 0, at: null, removed_by_table: zero,
+      };
+      this.store.setRetention(rec);
+      return rec;
+    }
+    // A-29 / D-74: keep the rows the certified window still claims. A
+    // minute-granularity window starting at floorMinute(horizon) contains up to
+    // 59 s before the exact horizon; deleting that sliver after reconciliation
+    // would make the next report's `rows_in_store == total_reported` false.
+    // The floor can only spare rows inside the window (or, when dataSince is
+    // newer than the horizon, delete exactly down to the horizon).
+    const windowFloor = floorMinute(this.windowStartUs(h.now_us));
+    const cutoff = Math.min(h.horizon_us, windowFloor);
+    const counts = this.store.pruneBefore(cutoff);
+    const rec = {
+      rule: RETENTION_RULE,
+      horizon: fmtTs(h.horizon_us),
+      removed: counts.removed,
+      at: fmtTs(h.now_us),
+      removed_by_table: {
+        usage_rows: counts.usage_rows,
+        quota_samples: counts.quota_samples,
+        credit_samples: counts.credit_samples,
+        runs: counts.runs,
+      },
+    };
+    const epoch = this.dataSinceUs ?? (this.store.epochStartUs ?? null);
+    if (epoch !== null && epoch !== undefined) rec.epoch = fmtTs(Number(epoch));
+    this.store.setRetention(rec);
+    if (counts.removed > 0) {
+      this.appendEvent({
+        t: rec.at,
+        event: 'retention_prune',
+        removed: counts.removed,
+        horizon: rec.horizon,
+        removed_by_table: rec.removed_by_table,
+      });
+      this.log(`retention removed ${counts.removed} row(s) older than ${rec.horizon} `
+        + `(usage_rows=${counts.usage_rows} quota_samples=${counts.quota_samples} `
+        + `credit_samples=${counts.credit_samples} runs=${counts.runs})`);
+    }
+    return rec;
+  }
+
+  /**
+   * Append one record to `<data dir>/events.jsonl` (0600), the same file and
+   * the same shape the sampler writes. Header-shaped text is refused here too.
+   */
+  appendEvent(rec) {
+    const dir = this.store && this.store.dir ? this.store.dir : null;
+    if (!dir) return null;
+    try {
+      appendEventRecord(dir, rec);
+    } catch (e) {
+      this.log(`event write failed: ${e.message}`);
+    }
+    return rec;
   }
 }

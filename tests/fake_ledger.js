@@ -1,10 +1,15 @@
 // A gateway shaped like the production one, for the volume work (D-42).
 //
 // The numbers it reproduces are the ones ADR-0002 §4.25 recorded on <gateway-host>:
-// a 45-day ledger of 108,373 usage rows, offset pages of at most 500 rows, one
-// `total` per answer, `period` echoed verbatim, and `/magpie/quotas` answering
-// from magpie's cache (`kept=1`). It is a fixture, not a model: it holds no
-// real identifiers and makes no network calls.
+// 108,373 usage rows, offset pages of at most 500 rows, one `total` per answer,
+// `period` echoed verbatim, and `/magpie/quotas` answering from magpie's cache
+// (`kept=1`). It is a fixture, not a model: it holds no real identifiers and
+// makes no network calls.
+//
+// A-27 / D-72 (2026-12-20): the store keeps only 30 days, so the ledger spans
+// the 30-day retention window that can actually exist (`days = 29`, one day of
+// margin against the clock moving during a pull); the row count and page count
+// are unchanged from the 45-day measurement.
 //
 // Shared by `tests/incremental_window.test.js` (the assertions) and
 // `tools/volume_check.mjs` (the printed before/after numbers).
@@ -19,12 +24,12 @@ export function json(body, status = 200) {
 }
 
 /**
- * A gateway shaped like the production one: a 45-day ledger, offset pages of at
- * most `limit` rows, one `total` per answer, `period` echoed verbatim, and
- * `/magpie/quotas` answering from a cache (`kept=1`).
+ * A gateway shaped like the production one: a ledger inside the 30-day window,
+ * offset pages of at most `limit` rows, one `total` per answer, `period`
+ * echoed verbatim, and `/magpie/quotas` answering from a cache (`kept=1`).
  */
 export class LedgerGateway {
-  constructor({ total = 108373, days = 45, nowMs = Date.now(), limitMax = 500 } = {}) {
+  constructor({ total = 108373, days = 29, nowMs = Date.now(), limitMax = 500 } = {}) {
     this.limitMax = limitMax;
     this.start = nowMs;
     this.rows = [];

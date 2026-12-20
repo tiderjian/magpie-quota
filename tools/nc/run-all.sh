@@ -16,8 +16,8 @@ MISS=0
 FAILED=""
 CASES=0
 # 评审 §11.2：删掉整个用例文件也会 PASS，所以用例总数必须钉死
-EXPECT_CASES=${EXPECT_CASES:-32}
-for f in run-nc.sh run-nc-v090.sh run-nc-v091.sh run-nc-v092.sh run-nc-v093.sh run-nc-v094.sh; do
+EXPECT_CASES=${EXPECT_CASES:-34}
+for f in run-nc.sh run-nc-v090.sh run-nc-v091.sh run-nc-v092.sh run-nc-v093.sh run-nc-v094.sh run-nc-v144.sh; do
   echo "########## $f"
   if ! sh "$DIR/$f" > "/tmp/nc-$f.log" 2>&1; then
     MISS=$((MISS + 1)); FAILED="$FAILED $f"

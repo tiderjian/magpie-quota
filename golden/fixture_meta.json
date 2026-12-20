@@ -14,7 +14,7 @@
   "js_port": {
     "comparison": "tools/compare_json.py --rtol 0",
     "result": "IDENTICAL",
-    "version": "1.4.2"
+    "version": "1.4.4"
   },
   "redaction": "synthetic (see synthetic_note); accounts are provider/acc-N aliases",
   "reference_implementation": {

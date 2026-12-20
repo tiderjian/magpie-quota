@@ -409,10 +409,11 @@
   库上跑过（本轮禁止连生产库）；`COALESCE` 防了空值，但**大库上的耗时**未测。
 - **B-4（删行）**：删除路径查清了——`c6a89f4`（v0.4.6，D-42）引入 `pruneRows(窗口起点 - 24h)`，
   v0.5.2 把窗口起点钉在纪元后，同一条调用变成「只留纪元前 24 小时」，每轮全量读都会再删一次。
-  现在 **0.5.6 / D-55 起有纪元就一行不删**（`pruning_disabled=true`；`horizon_applied=max(wanted, 纪元)`
-  只是“如果允许裁剪会切在哪”的记账值），每轮尝试写 `usage.prune` + `/health.retention`。
-  **没验的是**：**已经被删的行不会自己回来**。要恢复 76 上那 45 天历史，只能从 0.5.2 之前的
-  库备份恢复（本版不做迁移、不碰生产机）。守卫只保证「不再删」，不保证「已删的有救」。
+  **现行契约是 A-27 / D-72（v1.4.3）**：0.5.6 / D-55 的「有纪元不删」表已作废；每轮按
+  `now - 30 * 86400s` 物理删除四张时序表中更旧的行（有纪元也删），`/health.retention` 只回
+  `rule` / `horizon` / `removed` / `at` / `removed_by_table`（旧字段 `pruning_disabled` /
+  `horizon_wanted` / `horizon_applied` / `clamped` / `lower_bound` / `kept_before_epoch` 已不存在）。
+  **没验的是**：**已经被删的行不会自己回来**；30 天前的历史会持续被清理，要保留只能靠备份。
 
 ## L. v0.5.4：F-1 / F-2 验过什么、没验过什么
 
@@ -440,28 +441,27 @@
 - **回滚**：只改 `report.epoch` 的字段与页面文案，库结构不变。回滚到 0.5.3 后
   「聚合说够、账号说不出」会原样回来；`report_schema` 不变（仍是 `/5`），下游不需要跟着回滚。
 
-## M. v0.5.6：保留策略口径（D-55）验过什么、没验过什么
+## M. 保留策略：D-55 已作废，现行 A-27 / D-72
 
-结论先行：这一版**没有改行为**，只把口径钉成一张表并补齐用例——有纪元时删除动作本来就是关着的
-（`removed` 一直是 0），改的是 `horizon_applied` 怎么算、`clamped` 指什么，以及把「关着」这件事
-变成一个字段（`pruning_disabled`）而不是「区间恰好为空」这种推论。
+结论先行：**0.5.6 / D-55 的「有纪元时一行不删」三态表已作废并从代码删除**；当前契约是
+A-27 / D-72（v1.4.3）。
 
-- **验过的**：三态各一条真收集器用例（受控时钟，窗口起点 `floorMinute(now − 45d)` 与纪元的位置
-  决定 `wanted` 落在纪元下 / 正好在纪元 / 纪元上），每条都放了「如果裁剪开着本来会被删掉」的行，
-  断言 `removed=0` 且行还在；无纪元一条，断言 `pruning_disabled=false` 且 `removed=7`（真实删除）。
-  负控（D-38）：把 `max` 改回 `min` 跑同一份用例，**5 条变红**（`wanted<纪元`、`wanted>纪元`、
-  R-054-01 的两条、以及 47 天周期那条的 `clamped`），`wanted == 纪元` 仍绿——两种算法在中间那行
-  本来就同解，这不是漏测。干净导出 `bun test` 全绿、`sh tools/golden.sh` 仍 `GOLDEN PASS (rtol 0)`。
-- **没验的**：**没碰 <gateway-host>**。三态是在本机（<dev-host>）用真服务 + 合成库跑出来的，
-  不是 76 上的 `/health.retention`；76 的纪元固定在 2026-12-07，窗口起点现在还被纪元托着，
-  它只会落在第一态。第二、三态要等窗口起点滑过 `纪元 + 24h` / `+48h` 才自然出现，本版没有等
-  那一天，也没有为了看它去动 76 的纪元。
-- **风险**：`horizon_applied` 现在是「如果允许裁剪会切在哪」，读的人若把它当删除边界会误解；
-  文档与字段名都写明了它不驱动删除。将来开纪内裁剪时只翻 `pruning_disabled`，那时必须同时改
-  这里与 SPEC 的 D-54 #3。
-- **回滚**：纯 JS，无库结构变化、无迁移。回滚到 0.5.5 只需换产物；旧记录里的 `retention` 少一个
-  `pruning_disabled` 字段（读的人按 `clamped`/`lower_bound` 推断），新记录在旧版里多一个未知字段
-  不影响解析。
+- **现行规则**：每轮采集后 `horizon = now - 30 * 86400s`，四张时序表（`usage_rows` /
+  `quota_samples` / `credit_samples` / `runs`）中 `t < horizon` 的行物理删除、`t >= horizon`
+  保留；`accounts` / `quota_cards` / `meta`、纪元列与 `dataSince` 不动；有纪元也照删（D-54
+  三态表作废）。`now` 用该轮自己的时钟，离线/金标回放用 snapshot `as_of`。
+- **现行字段**：`/health.retention` 与 `summary.retention` 只有 `rule` / `horizon` / `removed` /
+  `at` / `removed_by_table{usage_rows, quota_samples, credit_samples, runs}`（有纪元时可带
+  `epoch`）；旧字段 `pruning_disabled` / `horizon_wanted` / `horizon_applied` / `clamped` /
+  `lower_bound` / `kept_before_epoch` 已不存在。`removed > 0` 时追加 `retention_prune` 事件。
+- **验过的**：`tests/a27_retention.test.js`（store 级四张表 + 周期级 + 离线时钟）与
+  `tests/epoch_boundary.test.js`（47 天纪元周期）。A-29 / D-74（v1.4.4）让采集窗口下界与同一
+  `now` 对齐：`from = max(dataSince, floorMinute(now - 30d))`，同轮先对账后清理，清理后下一轮
+  仍走增量（`tests/a29_window_floor.test.js`）。
+- **没验的**：**没碰 <gateway-host>**。30 天清理在本机合成库/受控时钟上验过；真机升级后首个周期会
+  删掉 30 天前的旧行，删除不可恢复，只能靠升级前备份。
+- **回滚**：A-27 无库结构变化；回滚到 1.4.2 会恢复旧保留行为（不再按 30 天删），已删行不会
+  回来；`retention` 记录字段随版本变化，旧版读新记录只看到未知字段。
 
 ## N. v0.5.6 追加的两项（QA Q-1 / Q-2）：验过什么、没验过什么
 

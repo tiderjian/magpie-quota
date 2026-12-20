@@ -47,12 +47,38 @@
 // idempotent migration, the page report carries it as a display-only field
 // (the golden path `estimate()` never asks for it, so the Python baseline
 // stays byte-identical), and the three card headers consume it.
+// v1.4.4 (SPEC e704743, A-28/D-73 + A-29/D-74): account aliases become stable
+// for the life of a gateway pin. `account_aliases(pin, alias, provider,
+// first_seen_us, last_seen_us)` is seeded once with the pre-1.4.4 sort rule,
+// then existing pins keep their alias forever, new pins take max used + 1
+// (never a disappeared pin's number), disappeared rows stay with last_seen_us
+// frozen, and an account-set change writes one `accounts_changed` event
+// (provider + aliases only, never a raw pin). Raw pins live only in that table;
+// reports/pages/logs/meta stay alias-only. `tools/reset-alias.mjs <home|db>
+// <alias>...` clears the four data tables for named aliases repeatably and
+// writes `alias_reset`. A-29 / D-74: the sliding window lower bound becomes
+// `max(dataSince, floorMinute(now - 30d))` using the cycle's one clock (same
+// `now` as A-27 retention): when `now - 30d <= dataSince` behavior is
+// byte-identical, same-cycle order stays reconcile-then-prune, and the next
+// cycle stays incremental. No big-table schema change, no row migration, no
+// estimator/schema/golden headline move.
+// v1.4.3 (SPEC 2e53c9b, A-27/D-72): collection data is kept for 30 days and
+// older rows are physically deleted. `horizon = now - 30*86400s`; rows with
+// `t < horizon` go from all four time-series tables (usage_rows `t_us`,
+// quota_samples `at_us`, credit_samples `at_us`, runs) and rows at or after it
+// stay. The prune runs once per collection cycle with that cycle's clock
+// (offline/golden replays pass the snapshot as_of), deletes even when an epoch
+// is in force (D-54/D-55's no-pruning table is void), leaves `dataSince`, the
+// epoch columns and the metadata tables untouched, and records `rule` /
+// `horizon` / `removed` / `at` on `/health.retention` plus one
+// `retention_prune` events.jsonl entry when rows really went. Store-only: the
+// estimator, schema and the golden baseline do not move.
 // v1.4.2 (SPEC 55a9e45, A-26/D-71): the account card's detail area gets real
 // spacing — collapse-content inset 16px (12px <=640px), 16px between blocks,
 // the 「统计明细」 fold header becomes a row (border + padding), the
 // 「账号 × 模型」 label becomes a block with margins, table cells get air.
 // Layout only: no number, wording, layer visibility or fold behaviour moved.
-export const VERSION = '1.4.2';
+export const VERSION = '1.4.4';
 // v1.4.1 (SPEC 8717a1f, A-25 ①b): the credit card's FRONT sentence states
 // the token basis (「积分按量计费，token 含输入、输出与缓存读写，只统计网关内，
 // 不折算成 token 月额度」) — the numbers moved 20× under tokens_total, so the

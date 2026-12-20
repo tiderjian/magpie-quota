@@ -746,3 +746,49 @@ acc-1 的 `Total credits` 共 183 点、72 次变化，**变化间隔中位 4.3 
 - vendor-d 的百分比是供应商给的**整数**，1% 一跳，月窗口约 1.7M token 一跳；vendor-a 是浮点比例，精度高一个量级。
 - 只在经 magpie 路由的流量可见；供应商侧直连流量会使 T 偏小、额度被低估。
 - 单模型主导区间少时（例如某模型占比 0.5%），结果可信度低，必须由 `intervals.n` 与 `sum_delta` 显式体现。
+
+## 4.46 裁决 D-72（2026-12-20，用户裁定）：采集数据只保留 30 天，超期自动删除
+
+用户原话：「增加一个采集数据的自动清理规则，只保留30天内的数据，超出的自动删除」。
+
+- **推翻 D-54 / D-55**：「纪元内一律不裁剪，库只增不减」作废；D-54 #3 的改判条件（>500 MB 或 >300 万行才另开裁决）不再适用——用户按时间直接给了规则。
+- **规则**：`horizon = now − 30 × 86400 s`；`t < horizon` 的行**物理删除**（`usage_rows`、`quota_samples`、`credit_samples`，`runs` 同样按时间）；`t ≥ horizon` 一行不删。每轮采集自动执行，不用人工。
+- **时钟**：`now` 取该次采集的时钟（离线 / golden 用快照的 as_of），不取墙钟——否则 6 月的 golden 夹具会被整库删光。
+- **纪元不动**：`dataSince` 与 `epoch` 列保持原值；清理只是让更早的行不存在，不重置纪元。
+- **不删元数据**：`accounts`、`quota_cards`（当前快照）、`meta` 一行不删。
+- **可观测**：`/health.retention` 写 `rule` / `horizon` / `removed` / `at`；有删除时写一条 events 事件（`retention_prune`）。
+- **代价（接受）**：Month 窗口（30 天）起点正好贴 horizon，最早那段样本会缺；允许 `coverage_short_start` 一类降级，不得为此放宽口径。
+- **为什么不再等 500 MB**：实测 11 天 110 MB，30 天稳态约 300 MB；一直不删是线性增长。用户要的是可预期的上限，而不是「等到撑不住再说」。
+
+## 4.47 裁决 D-73（2026-12-20，用户裁定）：账号别名必须稳定——持久化「网关 pin → 别名」映射（修 vendor-d 串号缺陷）
+
+**缺陷（2026-12-20 生产实测）**：`Aliaser` 每轮按 `(provider, id)` 排序现算 `provider/acc-N`，而所有时间序列表都以别名为键。12-18 05:22 UTC 用户给 vendor-d 新增了一个 key（label 是邮箱地址，已省去），排序一变三个别名整体重编号，历史样本于是串号：acc-2 报 1.25B（应 ≈4.8B）、acc-3 报「积累中」（应 ≈4.3B）、acc-1 恰好正常（区间都在 12-18 之后）。`quota_samples` 里能直接看到 resets 突变：acc-1 从「01-12 重置」跳到「01-18」，acc-2 从「12-30」跳到「01-12」，acc-3 只有 12-18 之后的样本。
+
+**裁定（用户 23:20「按你的建议改」）**：
+1. **持久化映射**：新表 `account_aliases(pin, alias, provider, first_seen_us, last_seen_us)`；`pin` = 网关稳定 pin（`provider/id`），`alias` = `provider/acc-N`。旧库升级按现行排序规则播种一次（= 升级前页面显示），之后**永不变号**。
+2. **分配**：已有 pin 复用别名；新 pin 拿该 provider 下一个未用号（`max+1`），**不复用**消失账号的号；账号消失只停更 `last_seen_us`。
+3. **存储键仍是别名**（来自映射，不再由排序现算）：不改大表 schema、不迁移历史行。原始 pin 只留在 `account_aliases`，不进 events/diagnostics/meta；报告/页面/日志继续只出现别名。
+4. **事件**：账号集合变化写 `accounts_changed`（provider + alias，不含原始 pin）。
+5. **一次性清理**：删 vendor-d 三个别名下的全部历史行（`quota_samples`/`credit_samples`/`usage_rows`/`quota_cards`），重新采集；其他账号不动。工具命令必须可重复执行并写 `alias_reset` 事件。
+6. **负控**：把分配改回「按排序现算」必须让用例变红。
+
+**教训**：把「展示用的稳定编号」当成了「存储主键」，而它其实是排序的派生量——只要集合会变，派生编号就不是身份。别名必须由持久化的 pin→alias 映射给出。
+
+## 4.48 裁决 D-74（2026-12-20，架构师裁定，A-27 的必要配套）：采集窗口下界与 30 天保留对齐
+
+**问题（开发在 A-27 回执里的剩余风险 #1）**：A-27 之后库里只留 30 天，但采集窗口起点仍是 `max(now − 45d, dataSince)`（生产恒等于 `dataSince` = 2026-12-09）。30 天后（约 2027-01-08）horizon 超过 `dataSince`，被裁掉的行让 `rows_in_store == total_reported` 对不上 → D-44 的 prefix 探针发现缺口 → 每轮退回全量重读，请求预算会被打穿。
+
+**裁定**：
+1. 采集窗口下界 `from = max(dataSince, floorMinute(now − 30d))`，`now` 取该次 cycle 的时钟（与 A-27 同一个 horizon，不许两套时钟）。
+2. `dataSince` 仍是硬下界；`now − 30d ≤ dataSince` 时行为与现在完全一致（今天就是这一态）。
+3. 顺序不变：同一轮**先对账、后清理**；清理不得造成下一轮 full-read fallback。
+4. `request.period` 变成 30 天滑动窗口；纪元字段语义不变；估算口径与 golden 四 headline 不变。
+5. 验收含负控：把下界改回 `dataSince` → 「30 天后每轮 full read」用例必须变红。
+
+### D-72 修订（2026-12-21，随 A-29/D-74 落地）：删除下界与分钟粒度窗口对齐
+
+A-27 原文写「`t < horizon` 删」。A-29 把采集窗口起点定成 `floorMinute(now − 30d)`，而网关的 `period` 是分钟粒度：`floorMinute(horizon)` 起的最多 59 秒会被算进 `total_reported`，若按精确 horizon 删，下一轮 `rows_in_store == total_reported` 必破（同 A-11 的分钟对齐教训）。
+
+- 删除下界 `cutoff = min(horizon, floorMinute(windowStart))`，`windowStart = max(dataSince, floorMinute(now − 30d))`；等价「删 `t < cutoff`、`t ≥ cutoff` 留」。
+- `floorMinute(dataSince) ≥ now − 30d` 时 `cutoff = horizon`（与 A-27 原文逐位一致，生产今天就是这一态）；`now − 30d` 落进 `dataSince` 同一分钟时 `cutoff = floorMinute(dataSince)`（最多早 59 秒，删的都是纪元前的行）。
+- `/health.retention.horizon` 仍报精确 `now − 30d`；`removed` 为实际删除行数。

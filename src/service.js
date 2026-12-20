@@ -262,14 +262,14 @@ export class QuotaService {
       samples_first: samples.first_us,
       samples_last: samples.last_us,
       // SPEC A-11: what the epoch is, and what each era still holds in the
-      // store. The old rows are *kept* (`epoch = 0`) — this is the count that
-      // proves it rather than promising it.
+      // store. A-27 / D-72: rows older than 30 days are pruned, so the pre-epoch
+      // rows that remain are the ones inside the retention window.
       epoch: this.dataSinceUs === null || this.dataSinceUs === undefined
         ? null : epochPlaceholder(this.dataSinceUs, now),
       epoch_store: this.store.epochAudit ? this.store.epochAudit() : null,
-      // B-4 (v0.5.3): what the retention actually did last time it ran. "The old
-      // rows are kept" is only true if the prune cannot reach them — this is the
-      // horizon it wanted, the one it was allowed, and what it removed.
+      // A-27 / D-72: what the 30-day retention pass last did — rule, horizon,
+      // removed (the rows the tables really lost) and at, plus the per-table
+      // counts. Written by the collector at the end of every cycle.
       retention: this.store.retention ? this.store.retention() : null,
       last_cycle: lastCycle ? {
         at_us: lastCycle.ended_us, ok: Boolean(lastCycle.ok), detail: lastCycle.detail,

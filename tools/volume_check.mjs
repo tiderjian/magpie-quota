@@ -9,10 +9,10 @@
 //   2. nothing restarted it: thirty minutes with no cycle at all.
 //
 // This script reproduces both shapes against an in-memory gateway of exactly the
-// recorded size (108,373 rows over 45 days), with new rows arriving *between*
-// cycles the way production traffic does — which is the part 0.4.6's own
-// "second round is cheap" check missed, because it ran both cycles at the same
-// instant and appended nothing in between.
+// recorded size (108,373 rows inside the 30-day window D-72 keeps), with new
+// rows arriving *between* cycles the way production traffic does — which is the
+// part 0.4.6's own "second round is cheap" check missed, because it ran both
+// cycles at the same instant and appended nothing in between.
 //
 //     bun tools/volume_check.mjs
 //
@@ -75,7 +75,7 @@ const gw = new LedgerGateway({ total: TOTAL });
 const ctx = setup(gw);
 const need = Math.ceil(TOTAL / LIMIT);
 
-console.log(`ledger: ${TOTAL} rows over 45 days = ${need} pages of ${LIMIT}`);
+console.log(`ledger: ${TOTAL} rows over 29 days = ${need} pages of ${LIMIT}`);
 console.log('');
 
 const rows = [];

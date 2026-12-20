@@ -31,7 +31,7 @@
 
 - 默认端口 **3497**
 - 网关 key 默认读 `~/.pi/agent/magpie.key`；也可以用环境变量 `MAGPIE_GATEWAY_KEY`（本机访问不需要 key）
-- 数据存在 `~/.magpie-quota`（一个 SQLite 文件）
+- 数据存在 `~/.magpie-quota`（一个 SQLite 文件）；只留最近 30 天的采集数据，更早的自动删掉
 
 ## 第一次打开
 
@@ -75,7 +75,7 @@
 
 ## 开发
 
-    bun test        # 708 个测试
+    bun test        # 720 个测试
     bun pm pack     # 打包
 
 `fixture/` 和 `golden/` 是合成数据，不含真实账号。

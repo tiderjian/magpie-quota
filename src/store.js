@@ -10,7 +10,7 @@
 // the snapshot from them), so the store does not invent a second vocabulary.
 
 import { Database } from 'bun:sqlite';
-import { chmodSync, mkdirSync } from 'node:fs';
+import { appendFileSync, chmodSync, closeSync, existsSync, mkdirSync, openSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { rowFingerprint } from './fetch.js';
@@ -23,41 +23,28 @@ export function defaultHome() {
 }
 
 /**
- * The bounds a retention pass is actually allowed to use (v0.5.6, SPEC A-11 /
- * D-55; this supersedes the R-054-01 wording and its `min` clamp).
+ * A-27 / D-72 (2026-12-20): collection data is kept for 30 days and older rows
+ * are physically deleted. This replaces D-54/D-55 ("no pruning at all while an
+ * epoch is in force" — that three-state table is void).
  *
- * One pure function, two callers: `Store.prune` obeys these bounds, and the
- * collector writes them into `retention` (`lower_bound` / `horizon_wanted` /
- * `horizon_applied` / `clamped` / `pruning_disabled`) — the audit line and the
- * delete can therefore not disagree, which is exactly how 0.5.3's guard stayed
- * green while the rule it was guarding had changed shape.
+ *   horizon = now − 30 × 86400 s;  delete where t < horizon, keep t >= horizon
  *
- *   wanted            what the retention rule asked for (`certified window start - 24 h`)
- *   applied           `max(wanted, epoch)` — "if pruning were allowed, where would it
- *                     cut". Without an epoch it is `wanted` itself
- *   lower             the epoch, or `null` when there is none
- *   clamped           `applied != wanted` — the epoch *lifted* the horizon (D-55)
- *   pruning_disabled  true exactly when an epoch is in force: D-54 keeps the era too,
- *                     so the delete is gated on this flag and `removed` is 0 in all
- *                     three states, not only where the interval happens to be empty
+ * The rule is one pure function of the `now` the caller hands in — it never
+ * reads the wall clock itself. The collector passes the clock of that cycle
+ * (`ended_us`); an offline / golden replay passes the snapshot's as_of, so a
+ * fixture is judged in its own time instead of today's.
  *
- * `null` means "no usable horizon" (missing/NaN), which is also 0 rows.
+ * `null` means "no usable now" (missing/NaN), which is also 0 rows deleted.
  */
-export function pruneBounds(beforeUs, keepBeforeUs = null) {
-  if (beforeUs === null || beforeUs === undefined || beforeUs === '' || beforeUs === 0) return null;
-  const wanted = Number(beforeUs);
-  if (!Number.isFinite(wanted)) return null;
-  const floor = keepBeforeUs === null || keepBeforeUs === undefined
-    ? null : Number(keepBeforeUs);
-  const lower = floor === null || !Number.isFinite(floor) ? null : floor;
-  const applied = lower === null ? wanted : Math.max(wanted, lower);
-  return {
-    wanted_us: wanted,
-    applied_us: applied,
-    lower_us: lower,
-    clamped: lower !== null && applied !== wanted,
-    pruning_disabled: lower !== null,
-  };
+export const RETENTION_DAYS = 30;
+export const RETENTION_SECONDS = RETENTION_DAYS * 86400;
+export const RETENTION_RULE = 'retain 30 days: delete rows with t < now - 30 * 86400s';
+
+export function retentionHorizon(nowUs) {
+  if (nowUs === null || nowUs === undefined || nowUs === '') return null;
+  const now = Number(nowUs);
+  if (!Number.isFinite(now)) return null;
+  return { now_us: now, horizon_us: now - RETENTION_SECONDS * 1e6 };
 }
 
 const SCHEMA = `
@@ -66,13 +53,26 @@ CREATE TABLE IF NOT EXISTS accounts (
   pin TEXT PRIMARY KEY, provider TEXT, kind TEXT, plan TEXT, on_ INTEGER,
   label_alias TEXT, display_name TEXT, updated_us INTEGER
 );
+-- A-28 / D-73: the stable gateway pin -> display alias mapping. pin is the
+-- raw gateway pin (provider/id) and is the only column anywhere that keeps
+-- it; alias is provider/acc-N, used in every row, report, page and log.
+-- A disappeared account keeps its row (last_seen_us stops moving) and its
+-- number is never handed to a new pin.
+CREATE TABLE IF NOT EXISTS account_aliases (
+  pin TEXT PRIMARY KEY,
+  alias TEXT NOT NULL UNIQUE,
+  provider TEXT,
+  first_seen_us INTEGER,
+  last_seen_us INTEGER
+);
 CREATE TABLE IF NOT EXISTS usage_rows (
   id TEXT PRIMARY KEY, k TEXT, t TEXT, t_us INTEGER, pin TEXT, pin_source TEXT,
   provider TEXT, model TEXT, in_ INTEGER, out_ INTEGER, cache_read INTEGER,
   cache_write INTEGER, reasoning INTEGER, status INTEGER, raw TEXT,
   -- SPEC A-11 / D-49: 1 when the row is at or after the data epoch (only those
-  -- rows are estimated from), 0 when it is older. Nothing is deleted: the old
-  -- era stays readable, and it is the reason the numbers moved.
+  -- rows are estimated from), 0 when it is older. A-27 / D-72: rows older than
+  -- 30 days are pruned; inside the window the marker stays readable and the
+  -- prune never rewrites it.
   epoch INTEGER
 );
 CREATE INDEX IF NOT EXISTS usage_rows_t ON usage_rows(t_us);
@@ -85,8 +85,8 @@ CREATE TABLE IF NOT EXISTS quota_samples (
   pin TEXT NOT NULL, window TEXT NOT NULL, at_us INTEGER NOT NULL,
   left_ REAL, resets_us INTEGER, start_us INTEGER, percent REAL,
   source TEXT NOT NULL, start_source TEXT,
-  -- SPEC A-11 / D-49: same marker as usage_rows. A pre-epoch reading is kept
-  -- (it is the history that made the old numbers) and marked 0.
+  -- SPEC A-11 / D-49: same marker as usage_rows. The marker is never rewritten
+  -- by the A-27 / D-72 30-day prune.
   epoch INTEGER,
   PRIMARY KEY (pin, window, at_us, source)
 );
@@ -108,6 +108,41 @@ CREATE TABLE IF NOT EXISTS runs (
   ended_us INTEGER, ok INTEGER, detail TEXT
 );
 `;
+
+/**
+ * A-28 / D-73: append one record to `<home>/events.jsonl`.
+ *
+ * Kept beside the collector's writer so tools (the one-time alias reset) write
+ * the same shape and the same 0700/0600 permissions. Refuses anything that
+ * looks like a credential header; raw pins must not be handed in here.
+ */
+export function appendEventRecord(dir, rec) {
+  if (!dir) return null;
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const path = join(dir, 'events.jsonl');
+  const line = `${JSON.stringify(rec)}\n`;
+  if (/bearer |authorization|x-api-key/i.test(line)) return rec;
+  const fresh = !existsSync(path);
+  if (fresh) {
+    const fd = openSync(path, 'a', 0o600);
+    closeSync(fd);
+  }
+  appendFileSync(path, line, { mode: 0o600 });
+  if (fresh) {
+    try {
+      chmodSync(path, 0o600);
+    } catch {
+      // a file we do not own: leave it and let stat report the mode
+    }
+  }
+  return rec;
+}
+
+/** The numeric suffix of a `provider/acc-N` alias (0 when it has none). */
+export function aliasNumber(alias) {
+  const m = /\/acc-(\d+)$/.exec(String(alias ?? ''));
+  return m ? Number(m[1]) : 0;
+}
 
 export class Store {
   constructor(dirOrPath, { create = true } = {}) {
@@ -236,6 +271,208 @@ export class Store {
     return this.db.query('SELECT * FROM accounts ORDER BY pin').all();
   }
 
+  /** A-28 / D-73: every persisted pin -> alias row, including disappeared pins. */
+  accountAliases() {
+    return this.db.query(
+      'SELECT pin, alias, provider, first_seen_us, last_seen_us FROM account_aliases'
+      + ' ORDER BY provider, alias, pin',
+    ).all();
+  }
+
+  /** The full persisted mapping (used only inside the collector). */
+  accountAliasMap() {
+    const map = new Map();
+    for (const r of this.accountAliases()) map.set(r.pin, r.alias);
+    return map;
+  }
+
+  /**
+   * A-28 / D-73: reconcile the gateway's current account list with the
+   * persisted mapping.
+   *
+   *   - existing pin  -> its existing alias, forever; last_seen_us = now;
+   *   - new pin       -> provider/acc-(max used number for that provider + 1),
+   *                      never a disappeared pin's number;
+   *   - disappeared   -> row stays, last_seen_us untouched;
+   *   - empty table   -> seed once with the pre-A-28 sort rule (`provider`, then
+   *                      account id ?? pin) so the seeded aliases are exactly
+   *                      the aliases the old page showed.
+   *
+   * `previous` for `accounts_changed` comes from the active-alias list kept in
+   * meta (aliases only - never a pin). On an upgrade from an older DB with no
+   * meta entry, the legacy `accounts` table's aliases are the baseline.
+   */
+  syncAccountAliases(accounts, { nowUs = Date.now() * 1000 } = {}) {
+    const now = Number(nowUs);
+    const rows = this.accountAliases();
+    const byPin = new Map(rows.map((r) => [r.pin, r]));
+    const usedAliases = new Set(rows.map((r) => r.alias));
+    const seeded = rows.length === 0;
+
+    const seen = new Set();
+    const current = [];
+    for (const a of accounts || []) {
+      const pin = a && typeof a.pin === 'string' && a.pin ? a.pin : null;
+      if (!pin || seen.has(pin)) continue;
+      seen.add(pin);
+      current.push({
+        pin,
+        provider: a.provider === null || a.provider === undefined ? '' : String(a.provider),
+        account: a,
+      });
+    }
+    // the pre-A-28 Aliaser order: provider, then account id (else pin)
+    const ordered = [...current].sort((x, y) => {
+      const pa = String(x.account.provider ?? '');
+      const pb = String(y.account.provider ?? '');
+      if (pa !== pb) return pa < pb ? -1 : 1;
+      const ia = String(x.account.id ?? x.account.pin ?? '');
+      const ib = String(y.account.id ?? y.account.pin ?? '');
+      return ia < ib ? -1 : ia > ib ? 1 : 0;
+    });
+
+    const assignments = new Map();
+    if (seeded) {
+      const counters = new Map();
+      for (const c of ordered) {
+        const n = (counters.get(c.provider) || 0) + 1;
+        counters.set(c.provider, n);
+        assignments.set(c.pin, `${c.provider}/acc-${n}`);
+      }
+    } else {
+      for (const c of current) {
+        const row = byPin.get(c.pin);
+        if (row) assignments.set(c.pin, row.alias);
+      }
+      const maxByProvider = new Map();
+      for (const r of rows) {
+        const prov = r.provider === null || r.provider === undefined ? '' : String(r.provider);
+        const n = aliasNumber(r.alias);
+        if (n > (maxByProvider.get(prov) || 0)) maxByProvider.set(prov, n);
+      }
+      for (const c of ordered) {
+        if (assignments.has(c.pin)) continue;
+        let n = (maxByProvider.get(c.provider) || 0) + 1;
+        let alias = `${c.provider}/acc-${n}`;
+        while (usedAliases.has(alias)) {
+          n += 1;
+          alias = `${c.provider}/acc-${n}`;
+        }
+        maxByProvider.set(c.provider, n);
+        usedAliases.add(alias);
+        assignments.set(c.pin, alias);
+      }
+    }
+
+    const active = [...new Set(assignments.values())].sort();
+    const byProviderMap = new Map();
+    for (const c of current) {
+      const alias = assignments.get(c.pin);
+      if (!alias) continue;
+      if (!byProviderMap.has(c.provider)) byProviderMap.set(c.provider, []);
+      byProviderMap.get(c.provider).push(alias);
+    }
+    const byProvider = [...byProviderMap.entries()]
+      .map(([provider, aliases]) => ({ provider, aliases: [...new Set(aliases)].sort() }))
+      .sort((a, b) => (a.provider < b.provider ? -1 : a.provider > b.provider ? 1 : 0));
+
+    // what was active before this refresh (aliases only, never a pin)
+    let previous = null;
+    const storedActive = this.getMeta('accounts.active_aliases');
+    if (storedActive !== null) {
+      try {
+        const parsed = JSON.parse(storedActive);
+        if (Array.isArray(parsed)) previous = parsed.map(String).sort();
+      } catch {
+        previous = null;
+      }
+    }
+    if (previous === null && rows.length === 0) {
+      const legacy = this.accounts().map((a) => a && a.pin).filter(Boolean).map(String).sort();
+      if (legacy.length) previous = legacy;
+    }
+    const prevSet = new Set(previous || []);
+    const activeSet = new Set(active);
+    const added = previous === null ? [] : active.filter((a) => !prevSet.has(a));
+    const removed = previous === null ? [] : previous.filter((a) => !activeSet.has(a));
+    const changed = previous !== null && (added.length > 0 || removed.length > 0);
+
+    const tx = this.db.transaction(() => {
+      const upsert = this.db.query(`INSERT INTO account_aliases
+        (pin, alias, provider, first_seen_us, last_seen_us)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(pin) DO UPDATE SET
+          last_seen_us = excluded.last_seen_us,
+          provider = COALESCE(NULLIF(excluded.provider, ''), account_aliases.provider)`);
+      for (const c of current) {
+        const alias = assignments.get(c.pin);
+        if (!alias) continue;
+        upsert.run(c.pin, alias, c.provider || null, now, now);
+      }
+      this.setMeta('accounts.active_aliases', JSON.stringify(active));
+    });
+    tx();
+
+    const map = new Map();
+    for (const c of current) {
+      const alias = assignments.get(c.pin);
+      if (alias) map.set(c.pin, alias);
+    }
+    return {
+      seeded,
+      changed,
+      added,
+      removed,
+      active,
+      by_provider: byProvider,
+      map,
+    };
+  }
+
+  /**
+   * A-28 / D-73: the repeatable, one-time cleanup step. Deletes every row of
+   * the named aliases from the four data tables (`usage_rows`, `quota_samples`,
+   * `credit_samples`, `quota_cards`). Other aliases are not touched and the
+   * `account_aliases` mapping is kept, so the account keeps its number when it
+   * is collected again.
+   */
+  resetAliases(aliases) {
+    const list = [...new Set((aliases || []).map(String).filter(Boolean))];
+    const zero = {
+      removed: 0, usage_rows: 0, quota_samples: 0, credit_samples: 0, quota_cards: 0,
+      by_alias: {},
+    };
+    if (!list.length) return zero;
+    const tx = this.db.transaction(() => {
+      const out = {
+        removed: 0, usage_rows: 0, quota_samples: 0, credit_samples: 0, quota_cards: 0,
+        by_alias: {},
+      };
+      const delUsage = this.db.query('DELETE FROM usage_rows WHERE pin = ?');
+      const delQuota = this.db.query('DELETE FROM quota_samples WHERE pin = ?');
+      const delCredit = this.db.query('DELETE FROM credit_samples WHERE pin = ?');
+      const delCards = this.db.query('DELETE FROM quota_cards WHERE pin = ?');
+      for (const alias of list) {
+        const counts = {
+          usage_rows: delUsage.run(alias).changes,
+          quota_samples: delQuota.run(alias).changes,
+          credit_samples: delCredit.run(alias).changes,
+          quota_cards: delCards.run(alias).changes,
+        };
+        const removed = counts.usage_rows + counts.quota_samples
+          + counts.credit_samples + counts.quota_cards;
+        out.usage_rows += counts.usage_rows;
+        out.quota_samples += counts.quota_samples;
+        out.credit_samples += counts.credit_samples;
+        out.quota_cards += counts.quota_cards;
+        out.removed += removed;
+        out.by_alias[alias] = { ...counts, removed };
+      }
+      return out;
+    });
+    return tx();
+  }
+
   /** Insert or replace usage rows by their stable id (feed id, else fingerprint). */
   upsertRows(rows, { nowUs = null } = {}) {
     if (!rows.length) return 0;
@@ -288,29 +525,46 @@ export class Store {
   }
 
   /**
-   * Delete usage rows older than `beforeUs`, unless an epoch is in force
-   * (SPEC A-11 / D-49 #3, and D-54 / D-55).
+   * A-27 / D-72: physically delete every time-series row older than the
+   * horizon, in one transaction, and report what each table lost.
    *
-   * `keepBeforeUs` is the epoch. v0.5.6 (D-55) states the rule once, as a table:
-   * `lower_bound` is the epoch, `horizon_applied` is `max(horizon_wanted, epoch)`
-   * (the boundary pruning *would* use), and pruning itself is **disabled**
-   * whenever an epoch exists — D-54 keeps the era as well, not only the
-   * pre-epoch history. So with an epoch this call removes nothing whatever the
-   * horizon is, and `retention.removed` is 0 by construction rather than by an
-   * interval that happens to be empty and that a later horizon could widen.
+   * Four tables are covered: `usage_rows` (`t_us`), `quota_samples` (`at_us`),
+   * `credit_samples` (`at_us`) and `runs` (its time column, the end when there
+   * is one). The metadata tables (`accounts`, `quota_cards`, `meta`) are not
+   * time series and are never touched — and neither the epoch columns nor
+   * `dataSince` move: pruning removes rows, it does not reset the era.
    *
-   * `horizon_applied` is therefore a bookkeeping value, not a delete bound: when
-   * D-54 #3's condition is met and in-era pruning is switched on, only
-   * `pruning_disabled` flips and `[epoch, horizon_applied)` becomes the live
-   * interval — no other field changes meaning. Stores without an epoch (the CLI
-   * on a converted snapshot, the old test path) keep the 0.4.6 behaviour: delete
-   * older than the wanted horizon and report the real count.
+   * `t < horizon` is deleted and `t >= horizon` is kept: a row exactly on the
+   * horizon survives. `null`/NaN horizon removes nothing.
    */
-  pruneRows(beforeUs, { keepBeforeUs = null } = {}) {
-    const bounds = pruneBounds(beforeUs, keepBeforeUs);
-    if (bounds === null || bounds.pruning_disabled) return 0;
-    return this.db.query('DELETE FROM usage_rows WHERE t_us IS NOT NULL AND t_us < ?')
-      .run(bounds.applied_us).changes;
+  pruneBefore(horizonUs) {
+    const zero = { removed: 0, usage_rows: 0, quota_samples: 0, credit_samples: 0, runs: 0 };
+    if (horizonUs === null || horizonUs === undefined) return zero;
+    const h = Number(horizonUs);
+    if (!Number.isFinite(h)) return zero;
+    const tx = this.db.transaction(() => {
+      const usage = this.db.query(
+        'DELETE FROM usage_rows WHERE t_us IS NOT NULL AND t_us < ?',
+      ).run(h).changes;
+      const quota = this.db.query(
+        'DELETE FROM quota_samples WHERE at_us IS NOT NULL AND at_us < ?',
+      ).run(h).changes;
+      const credit = this.db.query(
+        'DELETE FROM credit_samples WHERE at_us IS NOT NULL AND at_us < ?',
+      ).run(h).changes;
+      const runs = this.db.query(
+        'DELETE FROM runs WHERE COALESCE(ended_us, started_us) IS NOT NULL'
+        + ' AND COALESCE(ended_us, started_us) < ?',
+      ).run(h).changes;
+      return {
+        removed: usage + quota + credit + runs,
+        usage_rows: usage,
+        quota_samples: quota,
+        credit_samples: credit,
+        runs,
+      };
+    });
+    return tx();
   }
 
   /**
@@ -375,9 +629,9 @@ export class Store {
   /**
    * What the retention did last time it ran, recorded by the collector.
    *
-   * "Nothing is ever deleted" is a claim; this is the audit line beside it: the
-   * horizon it wanted, the horizon it was allowed, how many rows went, and how
-   * many pre-epoch rows the guard kept out of its reach.
+   * A-27 / D-72: the audit line beside the delete — `rule`, `horizon`,
+   * `removed` (the rows the tables really lost), `at`, and the per-table
+   * counts. Read back by `/health.retention`.
    */
   setRetention(info) {
     if (!info) return;
@@ -528,9 +782,9 @@ export class Store {
    * What each era holds, counted for the epoch block (A-11).
    *
    * Three bases, named so they cannot be confused: `in_store` is everything the
-   * database holds (both eras, which is why nothing is ever deleted), `in_era`
-   * is what `>= start` holds, and the snapshot adds `used` — what this report
-   * actually read. "83082 in store, 24618 in era, 24618 used" is an audit trail;
+   * database holds (both eras — since A-27/D-72 rows older than 30 days are
+   * pruned, so this is what is left), `in_era` is what `>= start` holds, and
+   * the snapshot adds `used` — what this report actually read. "83082 in store, 24618 in era, 24618 used" is an audit trail;
    * a single "filtered" count would only be a claim.
    */
   epochCounts(startUs) {
@@ -564,7 +818,7 @@ export class Store {
     return this.db.query('SELECT COUNT(*) AS n FROM usage_rows').get().n;
   }
 
-  /** How many rows sit below the epoch (the history the retention must keep). */
+  /** How many usage rows sit below the epoch (within 30 days they are still kept, D-72). */
   rowsBeforeEpoch(epochUs = this.epochStartUs) {
     if (epochUs === null || epochUs === undefined) return null;
     const r = this.db.query(

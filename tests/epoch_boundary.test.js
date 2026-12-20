@@ -18,6 +18,9 @@
 //        tokens in the era" (108,941,801 vs 583,857 on the real box).
 //   B-4  0.4.6's retention (`window start - 24 h`) plus 0.5.2's epoch-anchored
 //        window deleted the pre-epoch history (99,592 of 108,373 rows).
+//        A-27 / D-72 (2026-12-20) then overturned D-54/D-55: the rule is now
+//        "keep 30 days" (`horizon = now - 30 d`), rows below it are deleted
+//        whether an epoch is in force or not, and the epoch itself never moves.
 //
 // The numbers are synthetic; the shapes are the production ones.
 
@@ -31,7 +34,7 @@ import { Collector } from '../src/collect.js';
 import { buildReport } from '../src/reportbuild.js';
 import { renderReport } from '../src/render.js';
 import { dataFreshness } from '../src/freshness.js';
-import { Store, pruneBounds } from '../src/store.js';
+import { Store, retentionHorizon } from '../src/store.js';
 import { fmtTs, parseTs } from '../src/time.js';
 
 const MIN = 60 * 1e6;
@@ -433,8 +436,8 @@ describe('B-3: both token totals are published, each labelled', () => {
   });
 });
 
-describe('B-4: the pre-epoch history is not deleted', () => {
-  test('a complete cycle with an epoch set removes nothing below it', async () => {
+describe('A-27 / D-72: with an epoch in force, rows older than 30 days are deleted too', () => {
+  test('a complete cycle deletes the pre-epoch rows older than 30 days and keeps the rest', async () => {
     const nowMs = Date.now();
     const epochUs = epochLike(nowMs, 2 * 3600_000);
     const gw = new MinuteGateway({
@@ -454,23 +457,25 @@ describe('B-4: the pre-epoch history is not deleted', () => {
     expect(c.store.rowsBeforeEpoch(epochUs)).toBe(45);
 
     expect((await c.collector.cycle()).errors).toEqual([]);
-    // the guard: horizon = window start - 24 h = epoch - 24 h, which is below the
-    // epoch, so nothing is removed
-    expect(c.store.rowsBeforeEpoch(epochUs)).toBe(45);
+    // D-54/D-55's "no pruning at all while an epoch is in force" is void:
+    // the rule is the 30-day horizon and the epoch does not protect old rows
     const retention = c.store.retention();
-    expect(retention.removed).toBe(0);
-    expect(retention.rule).toContain('no pruning at all while an epoch is in force');
-    expect(retention.kept_before_epoch).toBe(45);
-    expect(parsedIso(retention.horizon_wanted)).toBeLessThan(epochUs);
-    // D-55 state 1 (`wanted < epoch`): the epoch lifts the applied horizon, the
-    // audit says so, and pruning is off — the same three answers the table gives
-    expect(parsedIso(retention.horizon_applied)).toBe(epochUs);
-    expect(parsedIso(retention.lower_bound)).toBe(epochUs);
-    expect(retention.clamped).toBe(true);
-    expect(retention.pruning_disabled).toBe(true);
+    expect(retention).not.toBe(null);
+    expect(retention.rule).toContain('30 days');
+    const horizonUs = parsedIso(retention.horizon);
+    const doomed = old.filter((r) => r.t_us < horizonUs).length;
+    expect(doomed).toBeGreaterThan(0);
+    expect(retention.removed).toBe(doomed);
+    expect(retention.removed_by_table.usage_rows).toBe(doomed);
+    expect(c.store.rowsBeforeEpoch(epochUs)).toBe(45 - doomed);
+    // the two rows the gateway just returned are inside 30 days and stay
+    expect(c.store.rowCount()).toBe(45 - doomed + 2);
+    // the epoch itself did not move: pruning rows is not resetting the era
+    expect(c.store.epochStartUs).toBe(epochUs);
+    expect(Number(c.store.getMeta('epoch.start_us'))).toBe(epochUs);
   });
 
-  test('negative control: the 0.5.2 call (no epoch guard) deletes all of it', async () => {
+  test('store level: pruneBefore deletes below the horizon even with an epoch in force', () => {
     const epochUs = 1_800_000_000_000_000;
     const home = mkdtempSync(join(tmpdir(), 'magpie-quota-prune-legacy-'));
     const store = new Store(home);
@@ -484,29 +489,28 @@ describe('B-4: the pre-epoch history is not deleted', () => {
       }
       store.upsertRows(old, { nowUs: epochUs });
       expect(store.rowsBeforeEpoch(epochUs)).toBe(45);
-      // exactly the 0.4.6 call, with the epoch-anchored window start 0.5.2 gave it
-      const removed = store.pruneRows(epochUs - 24 * HOUR);
-      // 45 rows, one a day: everything older than `epoch - 24 h` goes (44 of 45)
-      expect(removed).toBe(44);
-      expect(store.rowsBeforeEpoch(epochUs)).toBe(1);
-      // …and with the guard the same horizon is a no-op
-      expect(store.pruneRows(epochUs - 24 * HOUR, { keepBeforeUs: epochUs })).toBe(0);
-      expect(store.rowsBeforeEpoch(epochUs)).toBe(1);
+      // horizon = epoch - 31 days: of the 45 pre-epoch rows (1..45 days below
+      // the epoch), the 14 older than 31 days go and the 31 inside stay
+      const horizonUs = retentionHorizon(epochUs - 1 * DAY).horizon_us;
+      expect(horizonUs).toBe(epochUs - 31 * DAY);
+      const out = store.pruneBefore(horizonUs);
+      expect(out.removed).toBe(14);
+      expect(out.usage_rows).toBe(14);
+      expect(store.rowsBeforeEpoch(epochUs)).toBe(31);
+      // a second pass at the same horizon removes nothing — idempotent
+      expect(store.pruneBefore(horizonUs).removed).toBe(0);
+      expect(store.rowsBeforeEpoch(epochUs)).toBe(31);
+      // the epoch itself is unchanged
+      expect(Number(store.getMeta('epoch.start_us'))).toBe(epochUs);
     } finally {
       store.close();
       rmSync(home, { recursive: true, force: true });
     }
   });
 
-  // -------------------------------------------------------------------------
-  // R-054-01 (v0.5.5). 0.5.3's guard only refused a horizon *below* the epoch.
-  // The horizon is `certified window start - 24 h`, and the window is 45 days
-  // long, so from day 46 after go-live it is *above* the epoch on its own — no
-  // failure, no race. Then the 0.5.3 predicate (`t_us < horizon`, no lower
-  // bound) removed the pre-epoch record. These cases pin the invariant: the
-  // deletion boundary may never cross `epochStart`.
-  // -------------------------------------------------------------------------
-  test('a horizon past the epoch removes nothing — store level (R-054-01)', () => {
+  // A-27 / D-72 replaces the R-054-01 guard: the horizon is a plain 30-day
+  // clock, not the epoch, and the delete is not switched off by an era.
+  test('a horizon past the epoch deletes on both sides of it — store level', () => {
     const epochUs = 1_800_000_000_000_000;
     const home = mkdtempSync(join(tmpdir(), 'magpie-quota-pruneRows-clamp-'));
     const store = new Store(home);
@@ -527,41 +531,28 @@ describe('B-4: the pre-epoch history is not deleted', () => {
       }
       store.upsertRows(rows, { nowUs: epochUs });
       expect(store.rowsBeforeEpoch(epochUs)).toBe(45);
-      const totalBefore = store.rowCount();
 
-      // the horizon a cycle writes 47 days into the era, from the clock alone:
-      // `certified window start (epoch + 2 d) - 24 h`
-      const horizon = epochUs + 46 * DAY;
-      const bounds = pruneBounds(horizon, epochUs);
-      expect(bounds.wanted_us).toBe(horizon);
-      // D-55: `horizon_applied` is `max(wanted, epoch)` — the boundary pruning
-      // *would* use, a bookkeeping value. It is no longer clamped down to the
-      // epoch, because the epoch no longer guards by moving the boundary: with
-      // an epoch in force pruning is switched off (D-54, `pruning_disabled`).
-      expect(bounds.applied_us).toBe(horizon);
-      expect(bounds.lower_us).toBe(epochUs);
-      expect(bounds.clamped).toBe(false);
-      expect(bounds.pruning_disabled).toBe(true);
-
-      expect(store.pruneRows(horizon, { keepBeforeUs: epochUs })).toBe(0);
-      expect(store.rowsBeforeEpoch(epochUs)).toBe(45);
-      expect(store.rowCount()).toBe(totalBefore);
-
-      // a far-future horizon is the same answer: no input moves the boundary
-      expect(store.pruneRows(epochUs + 400 * DAY, { keepBeforeUs: epochUs })).toBe(0);
-      expect(store.rowsBeforeEpoch(epochUs)).toBe(45);
-      // …and `removed` is the count the table really lost, in both directions
-      expect(store.rowCount()).toBe(totalBefore);
+      // horizon = epoch + 16 days: all 45 pre-epoch rows go, era rows 1..15 go,
+      // and the row exactly on the horizon (era16) stays
+      const horizonUs = epochUs + 16 * DAY;
+      const out = store.pruneBefore(horizonUs);
+      expect(out.removed).toBe(45 + 15);
+      expect(out.usage_rows).toBe(45 + 15);
+      expect(store.rowsBeforeEpoch(epochUs)).toBe(0);
+      expect(store.rowCount()).toBe(46 - 15);
+      const left = store.db.query('SELECT id, epoch FROM usage_rows ORDER BY t_us').all();
+      expect(left[0].id).toBe('era16');
+      // the kept rows keep their epoch marker (1) — the prune never rewrites it
+      expect(left.every((r) => r.epoch === 1)).toBe(true);
+      // the epoch itself did not move
+      expect(Number(store.getMeta('epoch.start_us'))).toBe(epochUs);
     } finally {
       store.close();
       rmSync(home, { recursive: true, force: true });
     }
   });
 
-  test('the clamp is the epoch’s doing, not a dead function', () => {
-    // Without an epoch there is no floor: the same call still removes rows, so
-    // the guard above is a bound and not a removed feature (A-11 scopes the rule
-    // to "when an epoch is in force").
+  test('without an epoch the same 30-day rule applies (store level)', () => {
     const t0 = 1_800_000_000_000_000;
     const home = mkdtempSync(join(tmpdir(), 'magpie-quota-pruneRows-noepoch-'));
     const store = new Store(home);
@@ -573,27 +564,23 @@ describe('B-4: the pre-epoch history is not deleted', () => {
           in: 10, out: 2, cache_read: null, cache_write: null, reasoning: null, status: 200 });
       }
       store.upsertRows(rows, { nowUs: t0 });
-      // the contract without an epoch (D-55's fourth row): applied is the wanted
-      // horizon, nothing was lifted, and pruning is on — so the same call that
-      // is a no-op with an epoch really removes rows here
-      const bounds = pruneBounds(t0 - 5 * DAY, null);
-      expect(bounds.applied_us).toBe(t0 - 5 * DAY);
-      expect(bounds.lower_us).toBe(null);
-      expect(bounds.clamped).toBe(false);
-      expect(bounds.pruning_disabled).toBe(false);
-      expect(store.pruneRows(t0 - 5 * DAY)).toBe(5);
+      // horizon = t0 - 5 days: r5 sits exactly on it and stays, r6..r10 go
+      const out = store.pruneBefore(t0 - 5 * DAY);
+      expect(out.removed).toBe(5);
       expect(store.rowCount()).toBe(5);
+      expect(store.db.query('SELECT id FROM usage_rows ORDER BY id').all().map((x) => x.id))
+        .toEqual(['r1', 'r2', 'r3', 'r4', 'r5']);
     } finally {
       store.close();
       rmSync(home, { recursive: true, force: true });
     }
   });
 
-  test('a complete cycle 47 days into the era keeps every pre-epoch row (R-054-01)', async () => {
+  test('a complete cycle 47 days into the era prunes the pre-epoch record older than 30 days', async () => {
     const real = Date.now;
     const baseMs = real();
     // the epoch is two hours before the real now; the cycle then runs 47 days
-    // later, so the 45-day window starts ~2 days *after* the epoch
+    // later, so the accumulated pre-epoch rows are ~48-93 days old by then
     const epochUs = epochLike(baseMs, 2 * 3600_000);
     const laterMs = baseMs + 47 * 86400_000;
     const gw = new MinuteGateway({
@@ -609,7 +596,6 @@ describe('B-4: the pre-epoch history is not deleted', () => {
     }
     c.store.upsertRows(old, { nowUs: baseMs * 1000 });
     expect(c.store.rowsBeforeEpoch(epochUs)).toBe(45);
-    const totalBefore = c.store.rowCount();
 
     Date.now = () => laterMs;
     let cycle;
@@ -619,58 +605,44 @@ describe('B-4: the pre-epoch history is not deleted', () => {
       Date.now = real;
     }
     expect(cycle.errors).toEqual([]);
-    // the pull read and reconciled the window it claimed — that is what makes
-    // the retention run at all
+    // the pull still reconciled the window it claimed — pruning did not skip
+    // the write it was supposed to make
     expect(cycle.usage.window.reconciled).toBe(true);
     const retention = c.store.retention();
-    // the trigger condition the review reproduced, produced by the clock alone
-    expect(parsedIso(retention.horizon_wanted)).toBeGreaterThan(epochUs);
-    expect(retention.removed).toBe(0);
-    expect(retention.kept_before_epoch).toBe(45);
-    expect(c.store.rowsBeforeEpoch(epochUs)).toBe(45);
-    // the audit line carries both numbers, and D-55 state 3 says what they are:
-    // the applied horizon is the wanted one (nothing is lifted, so
-    // `clamped=false`) and the delete is off, which is why `removed` is 0
-    expect(retention.clamped).toBe(false);
-    expect(retention.pruning_disabled).toBe(true);
-    expect(parsedIso(retention.horizon_applied)).toBe(parsedIso(retention.horizon_wanted));
-    expect(parsedIso(retention.lower_bound)).toBe(epochUs);
-    // the cycle still wrote what it read: nothing was skipped to pass this
-    expect(c.store.rowCount()).toBeGreaterThan(totalBefore);
+    const laterUs = laterMs * 1000;
+    // A-27 / D-72: horizon = this cycle's clock - 30 days; every pre-epoch row
+    // (48-93 days old at this clock) sits below it and is deleted with the
+    // epoch in force
+    expect(retention.rule).toContain('30 days');
+    expect(parsedIso(retention.horizon)).toBe(laterUs - 30 * DAY);
+    expect(parsedIso(retention.at)).toBe(laterUs);
+    expect(retention.removed).toBeGreaterThanOrEqual(45);
+    expect(c.store.rowsBeforeEpoch(epochUs)).toBe(0);
+    // the epoch did not move: pruning is not resetting the era
+    expect(c.store.epochStartUs).toBe(epochUs);
+    expect(Number(c.store.getMeta('epoch.start_us'))).toBe(epochUs);
+    // nothing older than the horizon survives, and the last 30 days are kept
+    const horizonUs = laterUs - 30 * DAY;
+    expect(c.store.db.query('SELECT COUNT(*) AS n FROM usage_rows WHERE t_us < ?')
+      .get(horizonUs).n).toBe(0);
+    expect(c.store.rowCount()).toBeGreaterThan(0);
   });
 });
 
 // ---------------------------------------------------------------------------
-// D-55 (v0.5.6, review R-055-01). One contract, three states — plus the control
-// that shows the rule is switched off rather than deleted. The table, verbatim:
-//
-//   wanted <  epoch → applied=epoch,  clamped=true,  pruning_disabled=true, removed=0
-//   wanted == epoch → applied=epoch,  clamped=false, pruning_disabled=true, removed=0
-//   wanted >  epoch → applied=wanted, clamped=false, pruning_disabled=true, removed=0
-//   no epoch        → applied=wanted, clamped=false, pruning_disabled=false, removed=N
-//
-// The states come from a real collector cycle on a controlled clock, not from a
-// hand-written `setRetention` record: the window starts at
-// `floorMinute(now - 45 d)`, clamped up to the epoch, so the wanted horizon
-// (`window start - 24 h`) lands below, exactly on, or above the epoch depending
-// on where the epoch is put. `removed` is what `Store.prune` really returns, so
-// the 0 in the first three states is the delete's own answer, not a constant
-// written beside it.
+// A-27 / D-72 (2026-12-20) overturns D-54/D-55: the rule is `horizon = now -
+// 30 * 86400s`, `t < horizon` is deleted and `t >= horizon` is kept — with an
+// epoch in force or not. These cases come from a real collector cycle on a
+// controlled clock, and `removed` is what `Store.pruneBefore` really returns.
 // ---------------------------------------------------------------------------
 
-describe('D-55: retention has one shape in all three states', () => {
+describe('A-27 / D-72: the 30-day retention at the cycle level', () => {
   // a fixed clock: these assertions are arithmetic, not "whatever today is"
   const NOW_MS = Date.UTC(2026, 11, 20);
   const NOW_US = NOW_MS * 1000;
-  const MINUTE_US = 60 * 1e6;
-  // what a fresh store asks for, floored to the minute the gateway counts in
-  const REQUESTED_US = NOW_US - 45 * DAY;
-  const WINDOW_START_US = REQUESTED_US - (REQUESTED_US % MINUTE_US);
+  const HORIZON_US = NOW_US - 30 * DAY;
 
-  /**
-   * One real cycle at the fixed clock, with `extra` rows written into the store
-   * first. `null` epoch means the fourth row of the table (a store with no era).
-   */
+  /** One real cycle at the fixed clock, with `extra` rows written in first. */
   async function cycleAt({ epochUs, extra = [] }) {
     const gw = new MinuteGateway({
       rows: spread(3, NOW_MS - 25 * 60_000, NOW_MS - 5 * 60_000),
@@ -701,88 +673,56 @@ describe('D-55: retention has one shape in all three states', () => {
     return out;
   }
 
-  test('wanted < epoch: applied is lifted to the epoch, clamped, nothing removed', async () => {
-    // the window starts *at* the epoch, so the rule asks for `epoch - 24 h`
-    const epochUs = NOW_US - 2 * HOUR;
-    // five rows the wanted horizon would have reached (all below `epoch - 24 h`)
-    const doomed = hourlyRows(epochUs - 30 * HOUR, 5, 'pre');
-    const r = await cycleAt({ epochUs, extra: doomed });
+  test('three states in one cycle: 31 days ago deleted, 29 days kept, exact horizon kept', async () => {
+    const epochUs = NOW_US - 10 * DAY;
+    const old = hourlyRows(NOW_US - 31 * DAY, 1, 'old');
+    const keep29 = hourlyRows(NOW_US - 29 * DAY, 1, 'keep29');
+    const edge = hourlyRows(HORIZON_US, 1, 'edge'); // t == now - 30d: kept
+    const r = await cycleAt({ epochUs, extra: [...old, ...keep29, ...edge] });
     expect(r.cycle.errors).toEqual([]);
     const ret = r.retention;
     expect(ret).not.toBe(null);
-    expect(parsedIso(ret.window_from)).toBe(epochUs);
-    expect(parsedIso(ret.horizon_wanted)).toBe(epochUs - DAY);
-    expect(parsedIso(ret.horizon_applied)).toBe(epochUs);
-    expect(parsedIso(ret.lower_bound)).toBe(epochUs);
-    expect(ret.clamped).toBe(true);
-    expect(ret.pruning_disabled).toBe(true);
-    expect(ret.removed).toBe(0);
-    expect(ret.kept_before_epoch).toBe(5);
-    // the five rows are still there: the 0 above is the delete's answer
+    expect(ret.rule).toContain('30 days');
+    expect(parsedIso(ret.horizon)).toBe(HORIZON_US);
+    expect(parsedIso(ret.at)).toBe(NOW_US);
+    expect(ret.removed).toBe(1);
+    const ids = r.store.db.query('SELECT id FROM usage_rows').all().map((x) => x.id);
+    expect(ids).not.toContain('old0');
+    expect(ids).toContain('keep290');
+    expect(ids).toContain('edge0');
+    // the three rows the gateway just returned are inside 30 days and stay
     expect(r.store.rowCount()).toBeGreaterThanOrEqual(5);
-    expect(r.store.db.query('SELECT COUNT(*) AS n FROM usage_rows WHERE t_us < ?')
-      .get(epochUs).n).toBe(5);
+    // the epoch (dataSince) did not move
+    expect(r.store.epochStartUs).toBe(epochUs);
+    expect(Number(r.store.getMeta('epoch.start_us'))).toBe(epochUs);
   });
 
-  test('wanted == epoch: applied is the epoch, not clamped, nothing removed', async () => {
-    // the horizon lands exactly on the epoch — the state the old predicate had
-    // to special-case, now just the middle row of one table
-    const epochUs = WINDOW_START_US - DAY;
-    const doomed = hourlyRows(epochUs - 6 * HOUR, 5, 'edge');
-    const r = await cycleAt({ epochUs, extra: doomed });
+  test('an in-era row older than 30 days is deleted too (epoch = 1 does not protect it)', async () => {
+    const epochUs = NOW_US - 45 * DAY;
+    const oldEra = hourlyRows(NOW_US - 31 * DAY, 1, 'eraold');
+    const keptEra = hourlyRows(NOW_US - 29 * DAY, 1, 'erakeep');
+    const r = await cycleAt({ epochUs, extra: [...oldEra, ...keptEra] });
     expect(r.cycle.errors).toEqual([]);
     const ret = r.retention;
-    expect(parsedIso(ret.window_from)).toBe(WINDOW_START_US);
-    expect(parsedIso(ret.horizon_wanted)).toBe(epochUs);
-    expect(parsedIso(ret.horizon_applied)).toBe(epochUs);
-    expect(parsedIso(ret.lower_bound)).toBe(epochUs);
-    expect(ret.clamped).toBe(false);
-    expect(ret.pruning_disabled).toBe(true);
-    expect(ret.removed).toBe(0);
-    expect(ret.kept_before_epoch).toBe(5);
-    expect(r.store.db.query('SELECT COUNT(*) AS n FROM usage_rows WHERE t_us < ?')
-      .get(epochUs).n).toBe(5);
+    expect(ret.removed).toBe(1);
+    const gone = r.store.db.query('SELECT COUNT(*) AS n FROM usage_rows WHERE id = ?')
+      .get('eraold0').n;
+    expect(gone).toBe(0);
+    const kept = r.store.db.query('SELECT epoch FROM usage_rows WHERE id = ?').get('erakeep0');
+    expect(kept.epoch).toBe(1);
+    expect(r.store.epochStartUs).toBe(epochUs);
   });
 
-  test('wanted > epoch: applied is the wanted horizon, not clamped, nothing removed', async () => {
-    // the state 0.5.5 got wrong: the horizon is *above* the epoch, so nothing is
-    // lifted (`clamped=false`) — and the interval `[epoch, wanted)` is 48 h wide,
-    // which is exactly where an enabled prune would cut. It is disabled.
-    const epochUs = WINDOW_START_US - 3 * DAY;
-    const inInterval = hourlyRows(epochUs + HOUR, 10, 'era');
-    const r = await cycleAt({ epochUs, extra: inInterval });
-    expect(r.cycle.errors).toEqual([]);
-    const ret = r.retention;
-    expect(parsedIso(ret.horizon_wanted)).toBe(epochUs + 2 * DAY);
-    expect(parsedIso(ret.horizon_applied)).toBe(epochUs + 2 * DAY);
-    expect(parsedIso(ret.lower_bound)).toBe(epochUs);
-    expect(ret.clamped).toBe(false);
-    expect(ret.pruning_disabled).toBe(true);
-    expect(ret.removed).toBe(0);
-    // the ten rows inside `[epoch, horizon_applied)` survived the cycle
-    expect(r.store.db.query('SELECT COUNT(*) AS n FROM usage_rows WHERE t_us >= ? AND t_us < ?')
-      .get(epochUs, epochUs + 2 * DAY).n).toBeGreaterThanOrEqual(10);
-  });
-
-  test('no epoch: pruning is on, and `removed` is the rows the table really lost', async () => {
-    // the fourth row: without an era the rule is the 0.4.6 one, so this proves
-    // the D-54 switch disabled a working prune instead of replacing it with a
-    // function that never deletes anything
-    const wantedUs = WINDOW_START_US - DAY;
-    const old = hourlyRows(wantedUs - 8 * HOUR, 7, 'old');
+  test('without an epoch the same 30-day rule runs', async () => {
+    const old = hourlyRows(NOW_US - 31 * DAY, 7, 'old');
     const r = await cycleAt({ epochUs: null, extra: old });
     expect(r.cycle.errors).toEqual([]);
     const ret = r.retention;
-    expect(parsedIso(ret.window_from)).toBe(WINDOW_START_US);
-    expect(parsedIso(ret.horizon_wanted)).toBe(wantedUs);
-    expect(parsedIso(ret.horizon_applied)).toBe(wantedUs);
-    expect(ret.lower_bound).toBe(null);
-    expect(ret.clamped).toBe(false);
-    expect(ret.pruning_disabled).toBe(false);
+    expect(ret.rule).toContain('30 days');
     expect(ret.removed).toBe(7);
-    expect(ret.kept_before_epoch).toBe(null);
+    expect(ret.epoch).toBeUndefined();
     expect(r.store.db.query('SELECT COUNT(*) AS n FROM usage_rows WHERE t_us < ?')
-      .get(wantedUs).n).toBe(0);
+      .get(HORIZON_US).n).toBe(0);
   });
 });
 

@@ -1,8 +1,10 @@
 // D-42 + D-44: the pull must finish at production volume, and the *next* ones
 // must not re-read the window to do it — on a gateway that never stops writing.
 //
-// ADR-0002 §4.25 measured the failure on the real box: 108,373 usage rows over
-// 45 days, 217 pages of 500, against a fixed 40-page cap (20,000 rows) — every
+// ADR-0002 §4.25 measured the failure on the real box: 108,373 usage rows in
+// the 30-day retention window (A-27 / D-72; the original measurement was over
+// 45 days before retention existed), 217 pages of 500, against a fixed 40-page
+// cap (20,000 rows) — every
 // cycle ended in `pagination_truncated`, and 0.2.7 died of the same thing
 // (`budget_exceeded`, five times, then `stopped_too_many_errors`). 0.4.6 fixed
 // the page count and still read 218 pages every cycle, because its watermark
@@ -177,7 +179,8 @@ describe('D-42: a production-sized window is read in one cycle', () => {
 
 describe('D-44 #1: the watermark is the previous cycle\'s certified window end', () => {
   test('three rounds at production volume: full, then incremental, with new rows every round', async () => {
-    // the real shape: 108,373 rows over 45 days, and traffic that does not stop
+    // the real shape: 108,373 rows inside the 30-day window (the old 45-day
+    // ledger trimmed to what D-72 keeps), and traffic that does not stop
     // between two cycles. 0.4.6 re-read 218 pages every round for exactly this
     // reason — its rule asked "does the store hold everything the gateway counts
     // in the window", and the rows written since the last pull never are.

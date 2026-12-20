@@ -123,15 +123,16 @@ describe('the offset window on a +08:00 gateway', () => {
     expect(summary.errors).toEqual([]);
     expect(summary.usage.mode).toBe('offset');
     // the period, read back as +08:00 local time, is the window that was meant:
-    // `to` is now (to the minute) and `from` is `days` earlier. Read as UTC the
-    // same string would be eight hours older, which is what the next test checks.
+    // `to` is now (to the minute) and `from` is the A-29 30-day floor. Read as
+    // UTC the same string would be eight hours older, which is what the next
+    // test checks.
     const range = ctx.collector.requestRange();
     // one count request for the certified window, one page read
     expect(gw.usageRequests).toHaveLength(2);
     expect(gw.pulls()).toHaveLength(1);
     const [head, tail] = gw.pulls()[0].split('..').map(parsePlus8);
     expect(Math.abs(Date.now() - tail)).toBeLessThan(60 * 1000);
-    expect(Math.abs((Date.now() - 45 * 86400 * 1000) - head)).toBeLessThan(120 * 1000);
+    expect(Math.abs((Date.now() - 30 * 86400 * 1000) - head)).toBeLessThan(120 * 1000);
     expect(gw.pulls()[0]).toBe(`${wallClock(head, 8 * 3600)}..${wallClock(tail, 8 * 3600)}`);
     expect(ctx.collector.lastUsageStats.tz).toBe('UTC+08:00');
     expect(ctx.collector.lastUsageStats.tz_source).toBe('read_at');

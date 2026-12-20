@@ -36,11 +36,11 @@ magpie plugin add github:tiderjian/magpie-quota
 magpie plugin add ./magpie-quota
 
 # B) 打包产物（`bun pm pack`，包内根目录统一为 package/）
-#    ./out/magpie-quota-1.4.2.tgz
-#    sha256 见产物旁的 magpie-quota-0.9.4.tgz.sha256（打包后由 sha256sum 生成，
+#    ./out/magpie-quota-1.4.4.tgz
+#    sha256 见产物旁的 magpie-quota-1.4.4.tgz.sha256（打包后由 sha256sum 生成，
 #    不写进包内文档：那样每次改文档都会改自己的指纹）
-magpie plugin add ./out/magpie-quota-1.4.2.tgz
-sha256sum -c ./out/magpie-quota-1.4.2.tgz.sha256
+magpie plugin add ./out/magpie-quota-1.4.4.tgz
+sha256sum -c ./out/magpie-quota-1.4.4.tgz.sha256
 
 # 2) 在 Settings → Plugins 里把它打开（或 magpie plugin on magpie-quota）
 #    打开后侧栏 Plugins 组多出「订阅额度」页面。
@@ -359,13 +359,15 @@ magpie plugin install magpie-quota-0.5.3.tgz
 - **症状**：`epoch=0` 只剩 8,781 行（12-06 01:42 → 12-07 01:42），原 45 天 108,373 行没了。
 - **原因**：0.4.6 引入的保留策略 `pruneRows(认证窗口起点 - 24h)`（`src/collect.js`，提交
   `c6a89f4`）；0.5.2 把窗口起点钉在纪元之后，同一条调用就变成「只留纪元前 24 小时」。
-- **修法**：`pruneRows(horizon, {keepBeforeUs})`——**有纪元时一行不删**（0.5.6 / D-55：
-  `horizon_applied=max(horizon, 纪元)` 只是记账值，真正挡住删除的是 `pruning_disabled=true`）；
-  每次尝试写入 `usage.prune`（`lower_bound` / `horizon_wanted` / `horizon_applied` / `clamped` /
-  `pruning_disabled` / `removed` / `kept_before_epoch` / `rule`），`/health.retention` 可查。
-  无纪元（例如 CLI 直接跑在一个转换后的快照上）仍按 0.4.6 规则删除，`removed` 回显真实行数。
-- **注意**：**已经被删的行不会自己回来**。要恢复旧历史只能从 76 上 0.5.2 之前的库备份恢复（本版
-  不碰真机，也不做迁移）。升级后新产生的行按 A-11 讨论的规则保留。
+- **修法（现行口径，A-27 / D-72，v1.4.3）**：0.5.6 / D-55 的「有纪元时一行不删」字段表已作废。
+  现在每轮采集后按 `horizon = now - 30 * 86400s` 清理四张时序表（`usage_rows` / `quota_samples` /
+  `credit_samples` / `runs`）中 `t < horizon` 的行，有纪元也照删；`accounts` / `quota_cards` / `meta`
+  不动，纪元列与 `dataSince` 不动。`/health.retention` 现行字段只有 `rule` / `horizon` / `removed` /
+  `at` / `removed_by_table`（有纪元时可带 `epoch`）；旧字段 `pruning_disabled` / `horizon_wanted` /
+  `horizon_applied` / `clamped` / `lower_bound` / `kept_before_epoch` 已不存在。
+  `removed > 0` 时向 `events.jsonl` 追加一条 `retention_prune`。
+- **注意**：**已经被删的行不会自己回来**。要恢复旧历史只能从 76 上此前的库备份恢复（本版不碰真机，
+  也不做迁移）。30 天前的数据现在按 A-27 持续清理，不再为纪元保留。
 
 ### 升级与回滚
 
@@ -380,14 +382,15 @@ magpie plugin install magpie-quota-0.5.2.tgz
 
 ### 它是什么
 
-一句话：**老数据留着，但不参与估算。** 纪元（epoch）是 `2026-12-07T01:42:21Z`
+一句话：**老数据不参与估算。** 纪元（epoch）是 `2026-12-07T01:42:21Z`
 —— 0.5.1 在真机上装好并打开持续直读的那一刻。此后只有这个时刻之后的读数、流水和
-额度卡能进估算；之前的照旧**留在库里**（`epoch = 0`），不删、不迁移走，做对照用。
+额度卡能进估算；之前的数据带 `epoch = 0` 留在库里做对照（不迁移；按 A-27 / D-72 的
+30 天保留，超过 30 天的采集行会被物理清理）。
 
 - 插件选项：`{"dataSince": "2026-12-07T01:42:21Z"}`（默认就是它，**不需要填**）。
 - 命令行：`bun src/cli.mjs estimate --snapshot ... --data-since 2026-12-07T01:42:21Z`。
 - 想重开纪元（例如换到一台新网关）就填一个更晚的时刻：所有行会被重新打标
-  （`epoch = 0/1`），一条都不删。
+  （`epoch = 0/1`），这一步只 UPDATE 不删行；30 天前的采集行仍按 A-27 / D-72 保留清理。
 
 ### 为什么（用户裁决）
 

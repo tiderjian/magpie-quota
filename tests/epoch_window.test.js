@@ -490,7 +490,7 @@ describe('A-11: the pull never asks for pre-epoch rows', () => {
     });
   }
 
-  test('the requested period starts at the epoch, not at now minus 45 days', () => {
+  test('the requested period starts at the epoch, not at now minus 30 days (A-29)', () => {
     const store = new Store(tempDir('epoch-collector'));
     const nowUs = COLLATE();
     const epochUs = nowUs - 3600e6; // an hour ago
@@ -500,10 +500,11 @@ describe('A-11: the pull never asks for pre-epoch rows', () => {
     // a period that starts before the epoch would reconcile a count the
     // estimator may not use (see `eraStart`)
     expect(win.from).toBeGreaterThanOrEqual(epochUs);
-    // and when the epoch is older than the range, the range is unchanged
+    // A-29 / D-74: with an epoch older than the window, the window is the
+    // 30-day sliding floor, not the old 45-day range
     const old = collectorWith(nowUs - 400 * 24 * 3600e6, store);
     expect(old.usagePeriod({ to: nowUs }).from).toBe(
-      Math.floor((nowUs - 45 * 24 * 3600e6) / 60e6) * 60e6,
+      Math.floor((nowUs - 30 * 24 * 3600e6) / 60e6) * 60e6,
     );
     store.close();
   });
